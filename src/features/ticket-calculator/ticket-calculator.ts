@@ -15,7 +15,12 @@ const regularGroup = {
   tier: "regular",
   label: "Bilet normalny",
 } as const;
-const ticketGroups = [regularGroup, ...ticketRules.eligibility] as const;
+const packageGroups = [
+  { id: "child-0-3", tier: "free", label: "Dziecko 0–3 lata" },
+  { id: "family", tier: "reduced", label: "Rodzina 2 + 2" },
+  { id: "group", tier: "reduced", label: "Grupowy (min. 15 osób)" },
+] as const;
+const ticketGroups = [regularGroup, ...ticketRules.eligibility, ...packageGroups] as const;
 
 export type TicketGroupId = (typeof ticketGroups)[number]["id"];
 export type TicketCounts = Partial<Record<TicketGroupId, number>>;
@@ -43,9 +48,16 @@ export function getTicketGroups(productId: TicketSelection["product"]) {
     }),
   );
 
-  return ticketGroups.filter(
-    (group) => !("underAge" in group) || group.underAge > minimumAge,
-  );
+  const rates =
+    product?.pricing.status === "reference-only" ? product.pricing.rates : [];
+  const hasPackageRates = rates.some((rate) => rate.group);
+  return ticketGroups.filter((group) => {
+    if (packageGroups.some(({ id }) => id === group.id))
+      return rates.some((rate) => rate.group === group.id);
+    if (hasPackageRates && ["companion", "companion-under-sixteen"].includes(group.id))
+      return false;
+    return !("underAge" in group) || group.underAge > minimumAge;
+  });
 }
 
 export function selectTicketProduct(
@@ -82,6 +94,8 @@ export function getVisitWeekday(date: string): Weekday | null {
 
 export type TicketLine = {
   tier: TicketTier;
+  group?: TicketGroupId;
+  label?: string;
   count: number;
   unitPriceGrosz: number;
   subtotalGrosz: number;
@@ -100,6 +114,7 @@ type QuoteProblem =
   | "ineligible-participants"
   | "unpaired-companions"
   | "needs-child-guardian"
+  | "group-minimum"
   | "missing-rate";
 
 export type TicketQuote = QuoteBase &
@@ -121,7 +136,8 @@ export function calculateTickets(
     product?.pricing.status === "reference-only" ? product.pricing.rates : [];
   const applicableRates = rates.filter(
     (rate) =>
-      weekday === null || !rate.weekdays || rate.weekdays.includes(weekday),
+      (!rate.verifiedDate || rate.verifiedDate === date) &&
+      (weekday === null || !rate.weekdays || rate.weekdays.includes(weekday)),
   );
   const groups = getTicketGroups(productId);
   const tierCounts: Record<TicketTier, number> = {
@@ -129,7 +145,8 @@ export function calculateTickets(
     reduced: 0,
     free: 0,
   };
-  for (const { id, tier } of groups) tierCounts[tier] += counts[id] ?? 0;
+  for (const { id, tier } of groups)
+    tierCounts[tier] += (counts[id] ?? 0) * (id === "family" ? 4 : 1);
 
   const participantCount = Object.values(tierCounts).reduce(
     (sum, count) => sum + count,
@@ -156,18 +173,41 @@ export function calculateTickets(
     (counts.companion ?? 0) + (counts["companion-under-sixteen"] ?? 0);
   if (companions > participantCount - companions)
     return { ...base, status: "unpaired-companions" };
-  if (participantCount > 0 && participantCount === counts["under-three"])
+  if (participantCount > 0 && participantCount === (counts["under-three"] ?? 0) + (counts["child-0-3"] ?? 0))
     return { ...base, status: "needs-child-guardian" };
   if (!date) return { ...base, status: "choose-date" };
   if (weekday === null) return { ...base, status: "invalid-date" };
   if (participantCount === 0) return { ...base, status: "no-participants" };
 
   const lines: TicketLine[] = [];
+  if ((counts.group ?? 0) > 0 && (counts.group ?? 0) < 15)
+    return { ...base, status: "group-minimum" };
+
+  for (const { id, tier, label } of groups) {
+    const count = counts[id] ?? 0;
+    if (count === 0) continue;
+    const rate = applicableRates.find((candidate) => candidate.group === id);
+    if (!rate) {
+      if (packageGroups.some((group) => group.id === id))
+        return { ...base, status: "missing-rate" };
+      continue;
+    }
+
+    tierCounts[tier] -= count * (id === "family" ? 4 : 1);
+    lines.push({
+      tier,
+      group: id,
+      label,
+      count,
+      unitPriceGrosz: rate.amountGrosz,
+      subtotalGrosz: count * rate.amountGrosz,
+    });
+  }
   for (const tier of ["regular", "reduced", "free"] as const) {
     const count = tierCounts[tier];
     if (count === 0) continue;
 
-    const eligible = applicableRates.filter((rate) => rate.tier === tier);
+    const eligible = applicableRates.filter((rate) => rate.tier === tier && !rate.group);
     const specific = eligible.filter((rate) => rate.weekdays);
     const matching = specific.length > 0 ? specific : eligible;
     const unitPriceGrosz =
