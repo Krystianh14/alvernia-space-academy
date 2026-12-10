@@ -8,6 +8,18 @@ import {
   PDFRawStream,
 } from "pdf-lib";
 
+test("limits passport dates to the proposed campaign period", async ({
+  page,
+}) => {
+  await page.goto("/?passport=kiosk", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Robot", exact: true }).click();
+  await page.getByRole("button", { name: "Dalej" }).click();
+
+  const date = page.getByLabel("Data ekspedycji", { exact: true });
+  await expect(date).toHaveAttribute("min", "2027-01-18");
+  await expect(date).toHaveAttribute("max", "2027-02-28");
+});
+
 test("personalizes and downloads a private two-page passport, then resets", async ({
   page,
 }, testInfo) => {
@@ -76,6 +88,14 @@ test("personalizes and downloads a private two-page passport, then resets", asyn
     page.getByText("Wybierz prawidłową datę ekspedycji.", { exact: true }),
   ).toBeVisible();
   await page.getByLabel("Imię lub pseudonim").fill("Łucja Żółć");
+  await expect(page.getByLabel("Data ekspedycji")).toHaveAttribute(
+    "min",
+    "2027-01-18",
+  );
+  await expect(page.getByLabel("Data ekspedycji")).toHaveAttribute(
+    "max",
+    "2027-02-28",
+  );
   await page.getByLabel("Data ekspedycji").fill("2027-01-21");
   await page.getByRole("radio", { name: "Lodowy błękit" }).check();
   await expect(page.getByText("Łucja Żółć", { exact: true })).toBeVisible();

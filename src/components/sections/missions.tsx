@@ -23,7 +23,7 @@ export function Missions() {
         <SectionHeading
           id="missions-title"
           label="Misje szkoleniowe"
-          title="Trzy światy. Jedna przygoda"
+          title="Trzy światy Jedna przygoda"
         />
       </div>
       <div className="mission-route" aria-hidden="true">

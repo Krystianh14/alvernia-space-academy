@@ -249,7 +249,7 @@ function PlannerResult({
       </ol>
       <p className="form-note">
         Sprawdź dostępne wejścia i kolejność w kasie. Przyjedź{" "}
-        {visitInformation.arrivalBeforeMinutes} min przed godziną na bilecie.
+        {visitInformation.arrivalBeforeMinutes} min przed godziną wejścia.
       </p>
       {plan.needsAgeConfirmation.length > 0 && (
         <p className="form-note form-feedback">
@@ -263,12 +263,7 @@ function PlannerResult({
           {names(plan.needsCompanion)}.
         </p>
       )}
-      {plan.hasTemporaryExhibition && (
-        <p className="form-note">
-          Mars Colonization to wystawa czasowa. Sprawdź dostępność na dzień
-          wizyty.
-        </p>
-      )}
+
       <a
         className="action action--outline"
         href="#ekspedycja"

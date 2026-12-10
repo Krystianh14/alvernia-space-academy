@@ -4,7 +4,7 @@ export const landingCopy = {
   hero: {
     eyebrow: "Alvernia Space Academy",
     title: ["Ferie nie", "z tej planety"],
-    body: "Pod kopułami w Nieporazie film otacza cię ze wszystkich stron, roboty czekają na Marsie, a za kulisami słychać, jak powstaje kino. Wybierz misję dla swojej załogi.",
+    body: "Pod kopułami w Nieporazie film otacza cię ze wszystkich stron, roboty czekają na Marsie, a za kulisami słychać, jak powstaje kino. Wybierz misję dla swojej załogi!",
     campaignLabel:
       "Autorska koncepcja kampanii • proponowany termin: 18 stycznia – 28 lutego 2027",
     primaryAction: "Wybierz ekspedycję",
@@ -26,7 +26,7 @@ export const landingCopy = {
     mars: {
       title: "Mars Colonization",
       lead: "Roboty dotarły na Marsa pierwsze.",
-      body: "Wejdź do scenografii marsjańskiej kolonii i spotkaj humanoidy AGIBOT. Twoja załoga dostaje zadanie: ustalić, czy w bazie da się zamieszkać. Organizator zapowiada pierwsze misje na 2 stycznia 2027.",
+      body: "Wejdź do scenografii marsjańskiej kolonii i spotkaj humanoidy AGIBOT. Twoja załoga dostaje zadanie: ustalić, czy w bazie da się zamieszkać.",
       link: { label: "Poznaj misję na Marsie", href: offerSources.mars },
     },
     filmworld: {
@@ -41,7 +41,7 @@ export const landingCopy = {
     benefits: [
       {
         title: "Seans dla młodszych odkrywców",
-        body: "The Stellars to propozycja dla dzieci w wieku 3–8 lat. Kino 360° wpuszcza widzów od ukończenia 3 lat.",
+        body: "The Stellars to propozycja dla dzieci w wieku 3–8 lat.",
       },
       {
         title: "Godzina albo całe popołudnie",
@@ -83,12 +83,8 @@ export const landingCopy = {
   },
   passport: {
     title: "Paszport odkrywcy",
-    body: "Trzy misje, trzy miejsca na stemple. Dodaj portret i pseudonim, a potem zabierz na misję własny paszport do wydruku.",
+    body: "Trzy misje - trzy miejsca na stemple. Dodaj portret i pseudonim, a potem zabierz na misję własny paszport odkrywcy.",
     status: "Pamiątka z ekspedycji",
-    privacy:
-      "Kreator przetwarza portret i pseudonim lokalnie. Pobrany PDF zapisujesz na swoim urządzeniu.",
-    stampNote:
-      "Wzór paszportu przewiduje miejsca na stemple. Projekt nie potwierdza punktów stemplowania na miejscu.",
   },
   practical: {
     title: "Przed startem",
@@ -100,7 +96,7 @@ export const landingCopy = {
       },
       {
         title: "Godzina wejścia",
-        body: "Przyjedź 15 minut przed godziną z biletu. Na Kino 360° i Mars Colonization sprawdź osobne godziny w kasie.",
+        body: "Przyjedź 15 minut przed godziną wejścia.",
         link: {
           label: "Zobacz godziny i plan wizyty",
           href: offerSources.visit,
