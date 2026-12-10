@@ -105,17 +105,34 @@ export function PassportCreator() {
     heading.current?.focus();
   }
 
-  function moveForward(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (
-      step === 1 &&
-      (!validName(normalizeName(details.name)) ||
-        !formatExpeditionDate(details.date))
-    ) {
-      setError("Podaj prawidłowe imię lub pseudonim oraz datę ekspedycji.");
+  function navigate(next: number) {
+    if (next === step) return;
+    if (next > 0 && !source) {
+      goTo(0);
+      setError("Dodaj zdjęcie lub wybierz awatar, aby przejść dalej.");
       return;
     }
-    if (source && step < 3) goTo(step + 1);
+    if (next > 1) {
+      const name = normalizeName(details.name);
+      const message = !name
+        ? "Wpisz imię lub pseudonim."
+        : !validName(name)
+          ? "Sprawdź imię lub pseudonim. Użyj do 36 znaków zgodnie z podpowiedzią przy polu."
+          : !formatExpeditionDate(details.date)
+            ? "Wybierz prawidłową datę ekspedycji."
+            : "";
+      if (message) {
+        goTo(1);
+        setError(message);
+        return;
+      }
+    }
+    goTo(next);
+  }
+
+  function moveForward(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (step < 3) navigate(step + 1);
   }
 
   async function preparePdf() {
@@ -179,22 +196,29 @@ export function PassportCreator() {
             aria-label="Etapy tworzenia paszportu"
           >
             {steps.map((label, index) => (
-              <li
-                key={label}
-                aria-current={index === step ? "step" : undefined}
-                data-complete={index < step || undefined}
-              >
-                <span aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {label}
+              <li key={label} data-complete={index < step || undefined}>
+                <button
+                  type="button"
+                  aria-current={index === step ? "step" : undefined}
+                  onClick={() => navigate(index)}
+                >
+                  <span aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {label}
+                </button>
               </li>
             ))}
           </ol>
-          <form onSubmit={moveForward} autoComplete="off">
+          <form onSubmit={moveForward} autoComplete="off" noValidate>
             <h3 ref={heading} tabIndex={-1}>
               {steps[step]}
             </h3>
+            {error && (
+              <p className="passport-error" role="alert">
+                {error}
+              </p>
+            )}
             <motion.div
               key={step}
               initial={!reduced ? { opacity: 0.88, y: 7 } : false}
@@ -371,11 +395,6 @@ export function PassportCreator() {
                 </>
               )}
             </motion.div>
-            {error && (
-              <p className="passport-error" role="alert">
-                {error}
-              </p>
-            )}
             <div className="passport-controls passport-actions">
               {step > 0 && (
                 <button

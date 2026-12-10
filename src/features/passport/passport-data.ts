@@ -16,7 +16,18 @@ export type ThemeId = keyof typeof themes;
 export type PassportDetails = { name: string; date: string; theme: ThemeId };
 
 export const portraitPixels = { width: 360, height: 434 };
-export const initialCrop = { zoom: 1, x: 0, y: 0, spaceBackground: false };
+export const portraitBackgrounds = [
+  { id: "original", label: "Oryginalne" },
+  { id: "blurred", label: "Rozmyte" },
+  { id: "space", label: "Kosmiczne" },
+] as const;
+
+export const initialCrop = {
+  zoom: 1,
+  x: 0,
+  y: 0,
+  background: "original" as (typeof portraitBackgrounds)[number]["id"],
+};
 export type Crop = typeof initialCrop;
 
 // Normalized coordinates on the approved A4 interior proof, top-left origin.

@@ -50,6 +50,89 @@ export function portraitSourceSize(source: PortraitSource) {
     : { width: source.width, height: source.height };
 }
 
+const portraitLayers = new WeakMap<
+  HTMLCanvasElement,
+  { foreground: HTMLCanvasElement; blur: HTMLCanvasElement }
+>();
+const stars = [
+  [33, 53],
+  [72, 116],
+  [314, 75],
+  [332, 167],
+  [36, 308],
+  [303, 358],
+  [89, 396],
+];
+
+function drawSpace(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+) {
+  const light = ctx.createLinearGradient(0, 0, width, height);
+  light.addColorStop(0, "#0b1428");
+  light.addColorStop(0.55, "#182b4b");
+  light.addColorStop(1, "#101c36");
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = "#b9d4ef70";
+  for (const [x, y] of stars) {
+    ctx.beginPath();
+    ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawMaskedPhoto(
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D,
+  source: PortraitSource,
+  bounds: ReturnType<typeof cropDimensions>,
+  mode: Exclude<Crop["background"], "original">,
+) {
+  const { width, height } = portraitPixels;
+  let layers = portraitLayers.get(canvas);
+  if (!layers) {
+    const foreground = document.createElement("canvas");
+    foreground.width = width;
+    foreground.height = height;
+    const blur = document.createElement("canvas");
+    blur.width = 24;
+    blur.height = 29;
+    layers = { foreground, blur };
+    portraitLayers.set(canvas, layers);
+  }
+  const front = layers.foreground.getContext("2d");
+  const soft = layers.blur.getContext("2d");
+  if (!front || !soft) return;
+  const { x, y, w, h } = bounds;
+  if (mode === "space") {
+    drawSpace(ctx, width, height);
+  } else {
+    // Scale down before upsampling so the effect also works without Canvas filter.
+    const sx = layers.blur.width / width;
+    const sy = layers.blur.height / height;
+    soft.clearRect(0, 0, layers.blur.width, layers.blur.height);
+    soft.drawImage(source, x * sx, y * sy, w * sx, h * sy);
+    ctx.drawImage(layers.blur, 0, 0, width, height);
+  }
+
+  front.clearRect(0, 0, width, height);
+  front.drawImage(source, x, y, w, h);
+  front.save();
+  front.globalCompositeOperation = "destination-in";
+  front.translate(width / 2, height * 0.46);
+  front.scale(150, 178);
+  const mask = front.createRadialGradient(0, 0, 0, 0, 0, 1);
+  mask.addColorStop(0, "#000");
+  mask.addColorStop(mode === "space" ? 0.72 : 0.79, "#000");
+  mask.addColorStop(1, "#0000");
+  front.fillStyle = mask;
+  front.fillRect(-2, -2, 4, 4);
+  front.restore();
+  ctx.drawImage(layers.foreground, 0, 0);
+}
+
 export function drawPortrait(
   canvas: HTMLCanvasElement,
   source: PortraitSource,
@@ -69,14 +152,11 @@ export function drawPortrait(
   ctx.clip();
   ctx.fillStyle = "#132039";
   ctx.fillRect(0, 0, width, height);
-  ctx.save();
-  if (crop.spaceBackground) {
-    ctx.beginPath();
-    ctx.ellipse(width / 2, height * 0.46, 135, 159, 0, 0, Math.PI * 2);
-    ctx.clip();
+  if (crop.background === "original") {
+    ctx.drawImage(source, bounds.x, bounds.y, bounds.w, bounds.h);
+  } else {
+    drawMaskedPhoto(canvas, ctx, source, bounds, crop.background);
   }
-  ctx.drawImage(source, bounds.x, bounds.y, bounds.w, bounds.h);
-  ctx.restore();
 
   if (helmet) {
     ctx.translate(width / 2, height * 0.46);

@@ -1595,7 +1595,12 @@ fieldset legend {
   list-style: none;
 }
 
-.passport-progress li {
+.passport-progress li button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  cursor: pointer;
   border-top: 2px solid #bcc7d74d;
   padding-block: 8px 3px;
   color: var(--muted);
@@ -1604,18 +1609,18 @@ fieldset legend {
   overflow-wrap: anywhere;
 }
 
-.passport-progress li > span {
+.passport-progress button > span {
   display: block;
   font: 0.72rem var(--mono);
   margin-bottom: 4px;
 }
 
-.passport-progress li[aria-current] {
+.passport-progress button[aria-current] {
   border-color: var(--gold);
   color: var(--gold);
 }
 
-.passport-progress li[data-complete] {
+.passport-progress li[data-complete] button {
   border-color: var(--ice);
   color: var(--white);
 }
@@ -1870,5 +1875,44 @@ fieldset legend {
 @media (max-width: 760px) {
   .passport-step-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.passport-visit-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.passport-visit-options > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #080d163d;
+}
+
+.passport-visit-options svg {
+  flex: none;
+  color: var(--gold);
+}
+
+.passport-visit-options h3 {
+  font: 700 0.88rem/1.35 var(--body);
+}
+
+.passport-visit-options p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .passport-progress button:hover {
+    color: var(--gold);
   }
 }

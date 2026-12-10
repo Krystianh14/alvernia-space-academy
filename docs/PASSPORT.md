@@ -2,9 +2,9 @@
 Kreator jest dostępny z sekcji Paszport odkrywcy przez przycisk „Stwórz paszport”.
 ## Przepływ
 
-1. **Wybór portretu.** JPG, PNG i WebP do 12 MB, świadome włączenie kamery albo jeden z trzech autorskich awatarów. Suwaki ustawiają skalę oraz pozycję kadru. Portret można też przeciągać palcem lub myszą i zresetować kadr jednym przyciskiem. Kamera pokazuje obrys pomocniczy. Opcjonalne kosmiczne tło maskuje zdjęcie elipsą na granatowym tle. Można nałożyć hełm, zmienić zdjęcie lub usunąć portret.
+1. **Wybór portretu.** JPG, PNG i WebP do 12 MB, świadome włączenie kamery albo jeden z trzech autorskich awatarów. Suwaki ustawiają skalę oraz pozycję kadru. Portret można też przeciągać palcem lub myszą i zresetować kadr jednym przyciskiem. Kamera pokazuje obrys pomocniczy. Można zachować oryginalne tło, rozmyć otoczenie lub wybrać granatową kompozycję kosmiczną. Miękka maska pozostawia środek portretu ostry. Podgląd i PDF używają tego samego renderera Canvas. Można nałożyć hełm, zmienić zdjęcie lub usunąć portret.
 2. **Personalizacja.** Imię lub pseudonim do 36 znaków, data ekspedycji i jeden z trzech motywów koloru nadruku. Wnętrze aktualizuje się na żywo.
-3. **Podgląd paszportu.** Przełączanie między wnętrzem a okładkami. Przycisk Wstecz zachowuje wybory do momentu resetu.
+3. **Podgląd paszportu.** Przełączanie między wnętrzem a okładkami. Przyciski etapów i Wstecz zachowują wybory do momentu resetu. Przejście do podglądu wymaga poprawnego imienia lub pseudonimu i daty.
 4. **PDF i druk.** Pobierz PDF lub otwórz go w przeglądarce do wydruku. Wybierz ustawienia zgodne z instrukcją, odetnij pasy i złóż arkusz wzdłuż znacznika. Podpis złóż ręcznie.
 
 ## Zatwierdzony układ paszportu

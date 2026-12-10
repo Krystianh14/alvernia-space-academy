@@ -1,6 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { PDFDocument } from "pdf-lib";
+import {
+  decodePDFRawStream,
+  PDFDocument,
+  PDFName,
+  PDFNumber,
+  PDFRawStream,
+} from "pdf-lib";
 
 test("personalizes and downloads a private two-page passport, then resets", async ({
   page,
@@ -27,29 +33,67 @@ test("personalizes and downloads a private two-page passport, then resets", asyn
   await page.getByRole("checkbox", { name: "Nałóż hełm astronauty" }).check();
   await page.getByLabel("Skala", { exact: true }).press("ArrowRight");
   await page.getByLabel("Położenie w pionie").press("ArrowUp");
-  await page.getByRole("checkbox", { name: "Kosmiczne tło" }).check();
+  const background = page.getByLabel("Tło portretu");
+  await expect(background).toHaveValue("original");
   await page.getByRole("button", { name: "Zresetuj kadr" }).click();
   await expect(page.getByLabel("Położenie w pionie")).toHaveValue("0");
   await expect(page.getByLabel("Skala", { exact: true })).toHaveValue("1");
-  await expect(
-    page.getByRole("checkbox", { name: "Kosmiczne tło" }),
-  ).toBeChecked();
-  const portrait = page.getByRole("img", { name: "Wybrany portret" });
-  await expect
-    .poll(() =>
-      portrait.evaluate((node: HTMLCanvasElement) =>
-        Array.from(node.getContext("2d")!.getImageData(23, 23, 1, 1).data),
-      ),
-    )
-    .toEqual([19, 32, 57, 255]);
-  await page.getByRole("button", { name: "Dalej" }).click();
 
+  const portrait = page.getByRole("img", { name: "Wybrany portret" });
+  const sample = (x: number, y: number) =>
+    portrait.evaluate(
+      (node: HTMLCanvasElement, point) =>
+        Array.from(
+          node.getContext("2d")!.getImageData(point.x, point.y, 1, 1).data,
+        ).slice(0, 3),
+      { x, y },
+    );
+  const originalCenter = await sample(180, 200);
+  const originalEdge = await sample(91, 393);
+  await background.selectOption("blurred");
+  await expect.poll(() => sample(91, 393)).not.toEqual(originalEdge);
+  expect(await sample(180, 200)).toEqual(originalCenter);
+  const blurredCorner = await sample(23, 23);
+  await background.selectOption("space");
+  await expect.poll(() => sample(23, 23)).not.toEqual(blurredCorner);
+  expect(await sample(180, 200)).toEqual(originalCenter);
+  await page.getByLabel("Skala", { exact: true }).press("ArrowRight");
+  await page.getByLabel("Położenie w pionie").press("ArrowUp");
+  const zoom = await page.getByLabel("Skala", { exact: true }).inputValue();
+  const vertical = await page.getByLabel("Położenie w pionie").inputValue();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  const previewTab = page.getByRole("button", { name: "Podgląd paszportu" });
+  await previewTab.click();
+  await expect(
+    page.getByText("Wpisz imię lub pseudonim.", { exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Imię lub pseudonim").fill("Łucja Żółć");
+  await previewTab.click();
+  await expect(
+    page.getByText("Wybierz prawidłową datę ekspedycji.", { exact: true }),
+  ).toBeVisible();
   await page.getByLabel("Imię lub pseudonim").fill("Łucja Żółć");
   await page.getByLabel("Data ekspedycji").fill("2027-01-21");
   await page.getByRole("radio", { name: "Lodowy błękit" }).check();
   await expect(page.getByText("Łucja Żółć", { exact: true })).toBeVisible();
   await expect(page.getByText("21.01.2027", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Dalej" }).click();
+  await previewTab.click();
+  await expect(
+    page.getByRole("heading", { name: "Podgląd paszportu" }),
+  ).toBeFocused();
+  await page.getByRole("button", { name: "Personalizacja" }).click();
+  await expect(page.getByLabel("Imię lub pseudonim")).toHaveValue("Łucja Żółć");
+  await expect(page.getByLabel("Data ekspedycji")).toHaveValue("2027-01-21");
+  await page.getByRole("button", { name: "Wybór portretu" }).click();
+  await expect(background).toHaveValue("space");
+  await expect(page.getByLabel("Skala", { exact: true })).toHaveValue(zoom);
+  await expect(page.getByLabel("Położenie w pionie")).toHaveValue(vertical);
+  await expect(
+    page.getByRole("checkbox", { name: "Nałóż hełm astronauty" }),
+  ).toBeChecked();
+  await previewTab.click();
+  const previewEdge = await sample(23, 23);
+  const previewCenter = await sample(180, 200);
   await page.getByRole("button", { name: "Okładki" }).click();
   await expect(
     page.getByAltText("Okładki paszportu z emblematem kopuł"),
@@ -67,6 +111,25 @@ test("personalizes and downloads a private two-page passport, then resets", asyn
   await download.saveAs(document);
   const pdf = await PDFDocument.load(await readFile(document));
   expect(pdf.getPageCount()).toBe(2);
+  const embedded = pdf.context
+    .enumerateIndirectObjects()
+    .map(([, object]) => object)
+    .find(
+      (object): object is PDFRawStream =>
+        object instanceof PDFRawStream &&
+        object.dict.lookup(PDFName.of("Subtype")) === PDFName.of("Image") &&
+        object.dict.lookup(PDFName.of("Width"), PDFNumber).asNumber() === 360 &&
+        object.dict.lookup(PDFName.of("Height"), PDFNumber).asNumber() ===
+          434 &&
+        object.dict.lookup(PDFName.of("ColorSpace")) ===
+          PDFName.of("DeviceRGB"),
+    );
+  expect(embedded).toBeDefined();
+  const pixels = decodePDFRawStream(embedded!).decode();
+  const pdfPixel = (x: number, y: number) =>
+    Array.from(pixels.slice((y * 360 + x) * 3, (y * 360 + x) * 3 + 3));
+  expect(pdfPixel(23, 23)).toEqual(previewEdge);
+  expect(pdfPixel(180, 200)).toEqual(previewCenter);
   for (const sheet of pdf.getPages()) {
     expect((sheet.getWidth() * 25.4) / 72).toBeCloseTo(210, 0);
     expect((sheet.getHeight() * 25.4) / 72).toBeCloseTo(297, 0);

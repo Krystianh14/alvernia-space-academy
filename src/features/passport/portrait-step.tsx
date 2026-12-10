@@ -8,6 +8,7 @@ import {
   initialCrop,
   passportAssets,
   portraitPixels,
+  portraitBackgrounds,
   type Crop,
 } from "./passport-data";
 import { PortraitCanvas } from "./passport-preview";
@@ -236,15 +237,24 @@ export function PortraitStep({
               />{" "}
               Nałóż hełm astronauty
             </label>
-            <label className="passport-check">
-              <input
-                type="checkbox"
-                checked={crop.spaceBackground}
-                onChange={(event) =>
-                  onCrop({ ...crop, spaceBackground: event.target.checked })
-                }
-              />
-              Kosmiczne tło
+            <label className="field">
+              Tło portretu
+              <select
+                value={crop.background}
+                onChange={(event) => {
+                  const background = portraitBackgrounds.find(
+                    ({ id }) => id === event.target.value,
+                  );
+                  if (background)
+                    onCrop({ ...crop, background: background.id });
+                }}
+              >
+                {portraitBackgrounds.map(({ id, label }) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
             </label>
             <button
               type="button"
@@ -252,7 +262,7 @@ export function PortraitStep({
               onClick={() =>
                 onCrop({
                   ...initialCrop,
-                  spaceBackground: crop.spaceBackground,
+                  background: crop.background,
                 })
               }
             >
