@@ -14,8 +14,11 @@ describe("passport personalization", () => {
     expect(validName("test\nname")).toBe(false);
   });
 
-  test("formats only existing civil dates", () => {
-    expect(formatExpeditionDate("2028-02-29")).toBe("29.02.2028");
+  test("formats only dates within the campaign period", () => {
+    expect(formatExpeditionDate("2027-01-18")).toBe("18.01.2027");
+    expect(formatExpeditionDate("2027-02-28")).toBe("28.02.2027");
+    expect(formatExpeditionDate("2027-01-17")).toBe("");
+    expect(formatExpeditionDate("2027-03-01")).toBe("");
     expect(formatExpeditionDate("2027-02-29")).toBe("");
   });
 

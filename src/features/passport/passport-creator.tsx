@@ -11,6 +11,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { interfaceEase } from "@/features/cinematic-motion/animated-value";
 import { useReducedMotion } from "@/features/cinematic-motion/use-reduced-motion";
+import { campaignTiming } from "@/data/offer";
 import {
   formatExpeditionDate,
   initialCrop,
@@ -235,8 +236,8 @@ export function PassportCreator({
                   Data ekspedycji
                   <input
                     type="date"
-                    min="1900-01-01"
-                    max="9999-12-31"
+                    min={campaignTiming.startDate}
+                    max={campaignTiming.endDate}
                     required
                     value={details.date}
                     onChange={(event) =>

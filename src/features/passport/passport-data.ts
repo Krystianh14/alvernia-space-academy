@@ -1,3 +1,5 @@
+import { campaignTiming } from "@/data/offer";
+
 export const passportAssets = "/passport";
 
 export const avatars = [
@@ -56,6 +58,8 @@ export function formatExpeditionDate(date: string): string {
     time.toISOString().slice(0, 10) !== date ||
     date < "1900-01-01"
   )
+    return "";
+  if (date < campaignTiming.startDate || date > campaignTiming.endDate)
     return "";
   const [year, month, day] = date.split("-");
   return `${day}.${month}.${year}`;
