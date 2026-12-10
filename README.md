@@ -13,10 +13,10 @@ Autorska koncepcja sezonowej kampanii Alvernia Planet, przygotowywana w ramach z
 Next.js App Router, TypeScript, Tailwind CSS, Motion, GSAP, Lucide, Vitest, Playwright; planowane wdrożenie Vercel.
 
 ## Stan
-Koncepcja oraz [projekt wizualny Figma V1](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) zatwierdzone wraz z uzgodnionymi zmianami wyboru ekspedycji, które zostaną wykonane bezpośrednio w Next.js. Dynamiczne odliczanie dni w Hero zaplanowano na etap implementacji. M03-01 w toku: przygotowano szkielet aplikacji; instalacja npm, lockfile, lokalne uruchomienie i build nie zostały jeszcze zweryfikowane. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
+Koncepcja oraz [projekt wizualny Figma V1](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) zatwierdzone wraz z uzgodnionymi zmianami wyboru ekspedycji, które zostaną wykonane bezpośrednio w Next.js. Dynamiczne odliczanie dni w Hero zaplanowano na etap implementacji. M03-01 w toku: przygotowano szkielet aplikacji; autor potwierdził instalację, uruchomienie, lint, typecheck i build na Node 26.11.1; lockfile zapisano. Po aktualizacji do bieżącego wydania 26 LTS i zależności należy powtórzyć weryfikację. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
 
 ## Uruchomienie lokalne (M03-01)
-Wymagany Node.js 22 LTS i npm, Git oraz VS Code. Na pierwszej instalacji:
+Wymagany Node.js 26 LTS i npm, Git oraz VS Code. Na pierwszej instalacji:
 
 ```bash
 npm install

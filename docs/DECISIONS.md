@@ -15,6 +15,7 @@
 - Feature branches + Pull Requests; bez gałęzi develop.
 - Codex i lokalne VS Code; Vercel po zgodzie na publikację.
 - Kod EN, treści strony PL, dokumentacja PL.
-- Node.js 22 LTS jako robocza baza środowiska; wersje zależności utrwalić po instalacji npm. Vitest, Playwright i CI w #5.
+- Node.js 26 LTS (26.x) jako zatwierdzona baza środowiska; najnowsze stabilne wersje zgodne z peer dependencies, aktualizacje i testy lokalne. Zastępuje wcześniejszy wybór Node 22. Vitest, Playwright i CI w #5.
 
 - Zatwierdzono pełną lokalną instalację wszystkich funkcjonalności trzech zestawów kompatybilnych z Codexem; nie dodajemy ich jako zależności produkcyjnych. Weryfikacja wykrycia i próba współpracy są wymagane przed zamknięciem #4.
+- Polityka aktualizacji: najnowsze stabilne kompatybilne wersje, nie wersje beta/canary i nie wymuszać konfliktów. Aktualny lockfile pozostaje punktem wyjścia, a nowe wersje potwierdzamy testami.

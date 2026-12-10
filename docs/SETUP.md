@@ -2,7 +2,7 @@
 Gałąź: feature/M03-01-project-setup. Kod startowy, nie docelowy landing page.
 
 ## Weryfikacja
-1. Sprawdź node --version (rekomendowana linia 22 LTS) i npm --version.
+1. Sprawdź node --version (linia 26 LTS, najnowsza poprawka bezpieczeństwa) i npm --version.
 2. npm install — wygeneruj package-lock.json i zachowaj go w repozytorium. Sprawdź peer dependencies oraz npm audit; nie używaj --force ani --legacy-peer-deps jako obejścia.
 3. npm run format (pierwsza normalizacja), npm run lint, npm run typecheck, npm run format:check, npm run build.
 4. npm run dev lub npm run start po buildzie; sprawdź http://localhost:3000 i konsolę.
@@ -23,4 +23,10 @@ W poprzednim projekcie użytkownika przygotowano wspólny plik instrukcji w loka
 Koordynacja narzędzi jest w AGENTS.md. Nie uznawaj instalacji za wykonaną na podstawie samych linków, instrukcji lub sklonowanych repozytoriów.
 
 ## Stan weryfikacji
-Kod startowy przygotowany na GitHubie. W środowisku przygotowującym zmiany npm registry zwrócił EAI_AGAIN (DNS); instalacja, lockfile, lint, typecheck, build i uruchomienie pozostają niezweryfikowane. Nie uznawać #4 za ukończone.
+Autor potwierdził lokalne npm install, uruchomienie strony, lint, typecheck, format i build Next.js 16.5.1 na Node 26.11.1; lockfile znajduje się w repozytorium. Zaktualizowano deklarowany runtime do 26.x, w tym metadane engines w lockfile (bez zmiany rozwiązanych wersji). Instalacja najnowszej poprawki Node 26, aktualizacja pakietów, ponowne testy, smoke test i integracja skilli pozostają otwarte. Nie uznawać #4 za ukończone.
+
+## Aktualizacja zależności
+- Node.js 26 LTS, aktualna poprawka bezpieczeństwa (26.15.0 wg wydania z 09.12.2026), Vercel wspiera 26.x. Źródła: https://nodejs.org/en/blog/release/v26.15.0/ oraz https://vercel.com/changelog/node-js-26-lts-is-now-generally-available-on-vercel.
+- Po synchronizacji gałęzi i aktualizacji lokalnego Node uruchom npm outdated, npm update, npm install -D @types/node@26 typescript@~6.0.0, npm ls --depth=0, npm audit. Są to kroki do wykonania i sprawdzenia lokalnie, nie wykonane aktualizacje.
+- Nie wymuszaj majorów. W bieżącym lockfile eslint-config-next 16.5.1 i typescript-eslint 8.75.0 deklarują TypeScript <6.1.0; eslint-plugin-react 7.37.5, eslint-plugin-import 2.32.0 i eslint-plugin-jsx-a11y 6.10.2 nie deklarują ESLint 10. TypeScript 7 i ESLint 10 pozostają poza zakresem, dopóki rzeczywiste zależności ich nie wspierają. Po npm update sprawdź ponownie peer dependencies; jeśli aktualizacja TS 6 wymaga migracji, wykonaj ją i zweryfikuj przed zatwierdzeniem.
+- Bez --force, --legacy-peer-deps i npm audit fix --force. Po aktualizacji npm ci, format, lint, typecheck, format:check, build i smoke test; commit package.json i package-lock.json razem. Nie deklaruj pomyślnych testów bez wykonania.

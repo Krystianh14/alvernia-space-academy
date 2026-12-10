@@ -30,7 +30,9 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [ ] Pełna lokalna instalacja skilli i zasobów Emil Kowalski Skills dla Codexa.
 - [ ] Pełna lokalna instalacja skilli i zasobów gstack dla Codexa.
 - [ ] Weryfikacja wykrycia, wersji i kompletności skilli oraz próbne zadanie sprawdzające współpracę; koordynacja w AGENTS.md.
-- [ ] ESLint, Prettier, skrypty, npm install i package-lock.json.
+- [x] Pierwsza lokalna instalacja i commit package-lock.json; potwierdzony build na Node 26.11.1.
+- [x] Zatwierdzony standard Node.js 26 LTS (26.x) i aktualizacja deklaracji runtime.
+- [ ] Najnowsza poprawka Node 26 LTS; aktualizacja kompatybilnych zależności i typów Node/TS; ponowny lockfile i weryfikacja.
 - [ ] Lokalny lint, typecheck, format, build, smoke test i PR.
 - [ ] Vitest, Playwright i CI.
 
