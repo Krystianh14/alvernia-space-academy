@@ -1,4 +1,4 @@
-import { PassportCreator } from "@/features/passport/passport-creator";
+import { PassportLauncher } from "@/features/passport/passport-launcher";
 import Image from "next/image";
 import { Fingerprint, House, Printer } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -16,12 +16,11 @@ export function Passport() {
       <div className="container passport-inner">
         <figure className="passport-art">
           <Image
-            unoptimized
             src="/images/passport/explorer-passport-preview.webp"
             alt="Granatowa książeczka z symbolem orbity i trzema pustymi miejscami na stemple"
             width={900}
             height={900}
-            sizes="(max-width: 760px) 100vw, 520px"
+            sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 46vw, 520px"
           />
           <figcaption className="art-credit">
             {landingCopy.hero.artCredit}
@@ -55,15 +54,15 @@ export function Passport() {
               <div>
                 <h3>Stwórz paszport na miejscu</h3>
                 <p>
-                  Na miejscu będzie dostępne stanowisko, na którym zrobisz
-                  zdjęcie i wydrukujesz swój paszport.
+                  W koncepcji wydarzenia przewidujemy stanowisko do zdjęć i
+                  wydruku paszportu.
                 </p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <PassportCreator />
+      <PassportLauncher />
     </section>
   );
 }

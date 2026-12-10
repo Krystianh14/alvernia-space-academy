@@ -16,39 +16,6 @@ export function startLandingSequences() {
       const mobile = Boolean(context.conditions?.mobile);
       const hero = page.querySelector(".hero");
       if (hero) {
-        if (hero.getBoundingClientRect().top >= -12 && !location.hash) {
-          gsap
-            .timeline({
-              defaults: { ease, clearProps: clear },
-              autoRemoveChildren: true,
-            })
-            .fromTo(
-              ".hero-picture img",
-              { scale: 1.09 },
-              { scale: 1, duration: 1.05, clearProps: "transform" },
-              0,
-            )
-            .fromTo(
-              ".hero-atmosphere",
-              { opacity: 0.3 },
-              { opacity: 1, duration: 0.95 },
-              0,
-            )
-            .fromTo(".hero-eyebrow", { y: 7 }, { y: 0, duration: 0.38 }, 0)
-            .fromTo(
-              ".hero h1",
-              { y: 12, opacity: 0.88 },
-              { y: 0, opacity: 1, duration: 0.54 },
-              0.045,
-            )
-            .fromTo(
-              ".hero-copy, .hero .button-row",
-              { y: 8, opacity: 0.89 },
-              { y: 0, opacity: 1, duration: 0.45, stagger: 0.055 },
-              0.15,
-            );
-        }
-
         gsap
           .timeline({
             defaults: { ease: "none" },
@@ -122,21 +89,16 @@ export function startLandingSequences() {
 
       const route = page.querySelector(".missions");
       if (route) {
-        gsap.fromTo(
-          ".mission-route-progress",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            immediateRender: false,
-            scrollTrigger: {
-              trigger: route,
-              start: "top 72%",
-              end: "bottom 68%",
-              scrub: true,
-            },
+        gsap.to(".mission-route-progress", {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: route,
+            start: "top 72%",
+            end: "bottom 68%",
+            scrub: true,
           },
-        );
+        });
       }
 
       for (const [index, mission] of Array.from(

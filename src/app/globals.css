@@ -2059,3 +2059,44 @@ fieldset legend {
     color: var(--white);
   }
 }
+
+/* The first shot runs without loading the scroll choreography. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-picture img {
+    animation: hero-camera-in 1.05s var(--ease);
+  }
+  .hero-atmosphere {
+    animation: hero-light-in 0.95s var(--ease);
+  }
+  .hero-eyebrow {
+    animation: hero-copy-in 0.38s var(--ease) backwards;
+  }
+  .hero h1 {
+    animation: hero-copy-in 0.54s var(--ease) 45ms backwards;
+  }
+  .hero-copy {
+    animation: hero-copy-in 0.45s var(--ease) 150ms backwards;
+  }
+  .hero .button-row {
+    animation: hero-copy-in 0.45s var(--ease) 205ms backwards;
+  }
+}
+
+@keyframes hero-camera-in {
+  from {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes hero-light-in {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0.88;
+    transform: translateY(9px);
+  }
+}

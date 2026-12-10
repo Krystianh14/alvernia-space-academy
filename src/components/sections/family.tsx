@@ -8,11 +8,10 @@ export function Family() {
       <div className="container narrative-split">
         <figure className="narrative-art">
           <Image
-            unoptimized
             src="/images/family/under-one-dome.webp"
             alt=""
             fill
-            sizes="(max-width: 760px) 100vw, 600px"
+            sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 46vw, 600px"
           />
           <figcaption className="art-credit">
             {landingCopy.hero.artCredit}

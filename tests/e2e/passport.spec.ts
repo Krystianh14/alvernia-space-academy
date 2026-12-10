@@ -23,7 +23,7 @@ test("personalizes and downloads a private two-page passport, then resets", asyn
   await page.goto("/?passport=kiosk", { waitUntil: "commit" });
   await expect(
     page.getByRole("heading", { name: "Wybór portretu" }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 12_000 });
   const storageBefore = await page.evaluate(async () => ({
     local: Object.keys(localStorage),
     session: Object.keys(sessionStorage),
@@ -332,6 +332,12 @@ test("enlarges the passport in a zoomable modal without resetting personalizatio
     name: "Powiększony podgląd paszportu",
   });
   const close = modal.getByRole("button", { name: "Zamknij podgląd" });
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(
+    modal.getByRole("region", { name: "Dokument do przewijania" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
   await expect(modal.getByText("Łucja Żółć", { exact: true })).toBeVisible();
   await expect(modal.getByText("21.01.2027", { exact: true })).toBeVisible();

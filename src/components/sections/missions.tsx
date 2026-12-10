@@ -37,18 +37,16 @@ export function Missions() {
             <div className="container mission-inner">
               <figure className="mission-scene">
                 <Image
-                  unoptimized
                   src={`/images/missions/${art}-concept.webp`}
                   alt=""
                   fill
-                  sizes="(max-width: 700px) 100vw, 600px"
+                  sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 46vw, 600px"
                 />
                 <figcaption className="art-credit">Wizualizacja AI</figcaption>
               </figure>
               <div className="mission-body">
                 <div className="mission-label">
                   <Image
-                    unoptimized
                     src={`/images/missions/emblems/${art}.webp`}
                     className="mission-emblem"
                     alt=""

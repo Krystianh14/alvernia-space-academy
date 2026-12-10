@@ -3,6 +3,8 @@ import { cropDimensions, portraitPixels, type Crop } from "./passport-data";
 export type PortraitSource = HTMLImageElement | HTMLCanvasElement;
 export const supportedPhotos = "image/jpeg,image/png,image/webp";
 const maxPhotoBytes = 12 * 1024 * 1024;
+const maxPhotoPixels = 32_000_000;
+const retainedPhotoSide = 1600;
 
 export async function decodeImage(url: string) {
   const image = new Image();
@@ -11,7 +13,7 @@ export async function decodeImage(url: string) {
   return image;
 }
 
-export async function loadPhoto(file: File) {
+export async function loadPhoto(file: File): Promise<PortraitSource> {
   if (
     !supportedPhotos.split(",").includes(file.type) ||
     !file.size ||
@@ -22,11 +24,24 @@ export async function loadPhoto(file: File) {
 
   const url = URL.createObjectURL(file);
   try {
-    try {
-      return await decodeImage(url);
-    } catch {
+    const source = await decodeImage(url).catch(() => {
       throw new Error("Nie udało się odczytać tego zdjęcia.");
+    });
+    const { naturalWidth: width, naturalHeight: height } = source;
+    if (width * height > maxPhotoPixels) {
+      throw new Error(
+        "Zdjęcie ma ponad 32 megapiksele. Wybierz mniejszy plik.",
+      );
     }
+    const scale = retainedPhotoSide / Math.max(width, height);
+    if (scale >= 1) return source;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Nie udało się przygotować portretu.");
+    context.drawImage(source, 0, 0, canvas.width, canvas.height);
+    return canvas;
   } finally {
     URL.revokeObjectURL(url);
   }

@@ -112,6 +112,25 @@ export function PassportPreview(props: PassportPreviewProps) {
         id={dialogId}
         className="passport-preview-dialog"
         aria-labelledby={titleId}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const items = event.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), [tabindex="0"]',
+          );
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (event.shiftKey && document.activeElement === first && last) {
+            event.preventDefault();
+            last.focus();
+          } else if (
+            !event.shiftKey &&
+            document.activeElement === last &&
+            first
+          ) {
+            event.preventDefault();
+            first.focus();
+          }
+        }}
         onCancel={(event) => {
           event.preventDefault();
           setVisible(false);
