@@ -44,6 +44,12 @@ export function capturePortrait(video: HTMLVideoElement) {
   return canvas;
 }
 
+export function portraitSourceSize(source: PortraitSource) {
+  return source instanceof HTMLImageElement
+    ? { width: source.naturalWidth, height: source.naturalHeight }
+    : { width: source.width, height: source.height };
+}
+
 export function drawPortrait(
   canvas: HTMLCanvasElement,
   source: PortraitSource,
@@ -53,11 +59,8 @@ export function drawPortrait(
   const { width, height } = portraitPixels;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Nie udało się przygotować portretu.");
-  const sourceWidth =
-    source instanceof HTMLImageElement ? source.naturalWidth : source.width;
-  const sourceHeight =
-    source instanceof HTMLImageElement ? source.naturalHeight : source.height;
-  const bounds = cropDimensions(sourceWidth, sourceHeight, crop);
+  const size = portraitSourceSize(source);
+  const bounds = cropDimensions(size.width, size.height, crop);
 
   ctx.clearRect(0, 0, width, height);
   ctx.save();
@@ -66,7 +69,14 @@ export function drawPortrait(
   ctx.clip();
   ctx.fillStyle = "#132039";
   ctx.fillRect(0, 0, width, height);
+  ctx.save();
+  if (crop.spaceBackground) {
+    ctx.beginPath();
+    ctx.ellipse(width / 2, height * 0.46, 135, 159, 0, 0, Math.PI * 2);
+    ctx.clip();
+  }
   ctx.drawImage(source, bounds.x, bounds.y, bounds.w, bounds.h);
+  ctx.restore();
 
   if (helmet) {
     ctx.translate(width / 2, height * 0.46);

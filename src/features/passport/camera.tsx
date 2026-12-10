@@ -74,14 +74,36 @@ export function PassportCamera({
 
   return (
     <div className="passport-camera">
-      <video
-        ref={video}
-        hidden={status !== "live"}
-        muted
-        playsInline
-        aria-label="Podgląd kamery"
-        onCanPlay={() => setReady(true)}
-      />
+      <div className="passport-camera-frame" hidden={status !== "live"}>
+        <video
+          ref={video}
+          muted
+          playsInline
+          aria-label="Podgląd kamery"
+          onCanPlay={() => setReady(true)}
+        />
+        <svg
+          className="passport-camera-guide"
+          viewBox="0 0 360 434"
+          aria-hidden="true"
+        >
+          <ellipse
+            cx="180"
+            cy="200"
+            rx="114"
+            ry="151"
+            fill="none"
+            stroke="white"
+            strokeWidth="2"
+            strokeDasharray="9 7"
+          />
+        </svg>
+      </div>
+      {status === "live" && (
+        <p className="form-note">
+          Ustaw twarz w obrysie i zostaw trochę miejsca nad głową.
+        </p>
+      )}
       {status === "idle" ? (
         <button
           type="button"

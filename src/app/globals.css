@@ -1715,11 +1715,48 @@ fieldset legend {
   background: #e7b76a16;
 }
 
-.passport-camera video:not([hidden]) {
-  display: block;
-  width: min(100%, 300px);
+.passport-camera-frame {
+  position: relative;
+  width: min(100%, 258px);
+  aspect-ratio: 360 / 434;
+  overflow: hidden;
   border-radius: 6px;
-  margin-bottom: 8px;
+  background: var(--space);
+}
+
+.passport-camera-frame video,
+.passport-camera-guide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.passport-camera-frame video {
+  object-fit: cover;
+}
+
+.passport-camera-guide {
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px #080d16);
+}
+
+.passport-camera .form-note {
+  margin-block: 6px 9px;
+}
+
+.passport-drag-portrait {
+  touch-action: none;
+  cursor: grab;
+}
+
+.passport-drag-portrait:active {
+  cursor: grabbing;
+}
+
+.passport-crop canvas + .form-note {
+  margin-top: 6px;
 }
 
 .passport-crop {

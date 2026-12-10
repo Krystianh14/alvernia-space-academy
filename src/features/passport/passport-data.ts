@@ -16,7 +16,7 @@ export type ThemeId = keyof typeof themes;
 export type PassportDetails = { name: string; date: string; theme: ThemeId };
 
 export const portraitPixels = { width: 360, height: 434 };
-export const initialCrop = { zoom: 1, x: 0, y: 0 };
+export const initialCrop = { zoom: 1, x: 0, y: 0, spaceBackground: false };
 export type Crop = typeof initialCrop;
 
 // Normalized coordinates on the approved A4 interior proof, top-left origin.
@@ -50,7 +50,11 @@ export function formatExpeditionDate(date: string): string {
   return `${day}.${month}.${year}`;
 }
 
-export function cropDimensions(width: number, height: number, crop: Crop) {
+export function cropDimensions(
+  width: number,
+  height: number,
+  crop: Pick<Crop, "zoom" | "x" | "y">,
+) {
   const scale =
     Math.max(portraitPixels.width / width, portraitPixels.height / height) *
     crop.zoom;

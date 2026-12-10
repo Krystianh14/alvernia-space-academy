@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type PointerEventHandler } from "react";
 import {
   formatExpeditionDate,
   normalizeName,
@@ -17,11 +17,17 @@ export function PortraitCanvas({
   crop,
   helmet,
   className,
+  onPointerDown,
+  onPointerMove,
+  onLostPointerCapture,
 }: {
   source: PortraitSource;
   crop: Crop;
   helmet: boolean;
   className?: string;
+  onPointerDown?: PointerEventHandler<HTMLCanvasElement>;
+  onPointerMove?: PointerEventHandler<HTMLCanvasElement>;
+  onLostPointerCapture?: PointerEventHandler<HTMLCanvasElement>;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -36,6 +42,9 @@ export function PortraitCanvas({
       height={portraitPixels.height}
       role="img"
       aria-label="Wybrany portret"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onLostPointerCapture={onLostPointerCapture}
     />
   );
 }

@@ -2,11 +2,19 @@ import Image from "next/image";
 import { Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PassportCamera } from "./camera";
-import { avatars, passportAssets, type Crop } from "./passport-data";
+import {
+  avatars,
+  cropDimensions,
+  initialCrop,
+  passportAssets,
+  portraitPixels,
+  type Crop,
+} from "./passport-data";
 import { PortraitCanvas } from "./passport-preview";
 import {
   decodeImage,
   loadPhoto,
+  portraitSourceSize,
   supportedPhotos,
   type PortraitSource,
 } from "./portrait";
@@ -31,6 +39,9 @@ export function PortraitStep({
   const [error, setError] = useState("");
   const [cameraKey, setCameraKey] = useState(0);
   const job = useRef(0);
+  const drag = useRef<{ id: number; x: number; y: number; crop: Crop } | null>(
+    null,
+  );
   useEffect(
     () => () => {
       job.current++;
@@ -117,7 +128,70 @@ export function PortraitStep({
       </div>
       {source && (
         <div className="passport-crop">
-          <PortraitCanvas source={source} crop={crop} helmet={helmet} />
+          <div>
+            <PortraitCanvas
+              className="passport-drag-portrait"
+              source={source}
+              crop={crop}
+              helmet={helmet}
+              onPointerDown={(event) => {
+                if (!event.isPrimary || event.button !== 0) return;
+                event.currentTarget.setPointerCapture(event.pointerId);
+                drag.current = {
+                  id: event.pointerId,
+                  x: event.clientX,
+                  y: event.clientY,
+                  crop,
+                };
+              }}
+              onPointerMove={(event) => {
+                const start = drag.current;
+                if (!start || start.id !== event.pointerId) return;
+                const view = event.currentTarget.getBoundingClientRect();
+                const size = portraitSourceSize(source);
+                const bounds = cropDimensions(
+                  size.width,
+                  size.height,
+                  start.crop,
+                );
+                const toAxis = (
+                  delta: number,
+                  available: number,
+                  initial: number,
+                ) =>
+                  available < 1
+                    ? initial
+                    : Math.max(
+                        -100,
+                        Math.min(
+                          100,
+                          Math.round(initial + (200 * delta) / available),
+                        ),
+                      );
+                onCrop({
+                  ...start.crop,
+                  x: toAxis(
+                    ((event.clientX - start.x) * portraitPixels.width) /
+                      view.width,
+                    bounds.w - portraitPixels.width,
+                    start.crop.x,
+                  ),
+                  y: toAxis(
+                    ((event.clientY - start.y) * portraitPixels.height) /
+                      view.height,
+                    bounds.h - portraitPixels.height,
+                    start.crop.y,
+                  ),
+                });
+              }}
+              onLostPointerCapture={() => {
+                drag.current = null;
+              }}
+            />
+            <p className="form-note">
+              Powiększ i przeciągnij portret lub użyj suwaków.
+            </p>
+          </div>
           <div className="passport-sliders">
             <label className="field">
               Skala
@@ -162,6 +236,28 @@ export function PortraitStep({
               />{" "}
               Nałóż hełm astronauty
             </label>
+            <label className="passport-check">
+              <input
+                type="checkbox"
+                checked={crop.spaceBackground}
+                onChange={(event) =>
+                  onCrop({ ...crop, spaceBackground: event.target.checked })
+                }
+              />
+              Kosmiczne tło
+            </label>
+            <button
+              type="button"
+              className="action action--outline"
+              onClick={() =>
+                onCrop({
+                  ...initialCrop,
+                  spaceBackground: crop.spaceBackground,
+                })
+              }
+            >
+              Zresetuj kadr
+            </button>
             <button
               type="button"
               className="action action--inline"

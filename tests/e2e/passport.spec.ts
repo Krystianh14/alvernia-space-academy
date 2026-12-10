@@ -26,6 +26,22 @@ test("personalizes and downloads a private two-page passport, then resets", asyn
   await page.getByRole("button", { name: "Łazik marsjański" }).click();
   await page.getByRole("checkbox", { name: "Nałóż hełm astronauty" }).check();
   await page.getByLabel("Skala", { exact: true }).press("ArrowRight");
+  await page.getByLabel("Położenie w pionie").press("ArrowUp");
+  await page.getByRole("checkbox", { name: "Kosmiczne tło" }).check();
+  await page.getByRole("button", { name: "Zresetuj kadr" }).click();
+  await expect(page.getByLabel("Położenie w pionie")).toHaveValue("0");
+  await expect(page.getByLabel("Skala", { exact: true })).toHaveValue("1");
+  await expect(
+    page.getByRole("checkbox", { name: "Kosmiczne tło" }),
+  ).toBeChecked();
+  const portrait = page.getByRole("img", { name: "Wybrany portret" });
+  await expect
+    .poll(() =>
+      portrait.evaluate((node: HTMLCanvasElement) =>
+        Array.from(node.getContext("2d")!.getImageData(23, 23, 1, 1).data),
+      ),
+    )
+    .toEqual([19, 32, 57, 255]);
   await page.getByRole("button", { name: "Dalej" }).click();
 
   await page.getByLabel("Imię lub pseudonim").fill("Łucja Żółć");
@@ -169,7 +185,12 @@ test("captures a synthetic camera portrait and stops the stream", async ({
   });
   await page.goto("/?passport=kiosk");
   await page.getByRole("button", { name: "Włącz kamerę" }).click();
+  await expect(
+    page.getByText("Ustaw twarz w obrysie", { exact: false }),
+  ).toBeVisible();
+  await expect(page.locator(".passport-camera-guide")).toBeVisible();
   await page.getByRole("button", { name: "Zrób zdjęcie" }).click();
+  await expect(page.locator(".passport-camera-guide")).toBeHidden();
   await expect(
     page.getByRole("img", { name: "Wybrany portret" }),
   ).toBeVisible();
@@ -180,4 +201,42 @@ test("captures a synthetic camera portrait and stops the stream", async ({
           .passportTestStream.active,
     ),
   ).toBe(false);
+});
+
+test("repositions the cropped portrait on both axes with a pointer", async ({
+  page,
+  isMobile,
+  context,
+}) => {
+  await page.goto("/?passport=kiosk", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Astronauta", exact: true }).click();
+  await page.getByLabel("Skala", { exact: true }).press("End");
+  const portrait = page.getByRole("img", { name: "Wybrany portret" });
+  await portrait.scrollIntoViewIfNeeded();
+  const box = (await portrait.boundingBox())!;
+  const x = Math.round(box.x + box.width / 2);
+  const y = Math.round(box.y + box.height / 2);
+  if (isMobile) {
+    const client = await context.newCDPSession(page);
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x, y }],
+    });
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [{ x: x + 24, y: y + 24 }],
+    });
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await client.detach();
+  } else {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 24, y + 24, { steps: 4 });
+    await page.mouse.up();
+  }
+  await expect(page.getByLabel("Położenie w poziomie")).not.toHaveValue("0");
+  await expect(page.getByLabel("Położenie w pionie")).not.toHaveValue("0");
 });
