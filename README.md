@@ -63,3 +63,28 @@ Tryb obserwowania zmian uruchomisz poleceniem `npm run test:watch`. Raport HTML 
 - [Zadania](https://github.com/Krystianh14/alvernia-space-academy/issues)
 
 Repozytorium prywatne. Publikacja po akceptacji autora, sprawdzeniu praw do materiałów oraz weryfikacji oferty. Termin kampanii 18.01–28.02.2027 jest propozycją, nie potwierdzonym wydarzeniem.
+
+## Zdjęcia Alvernia Planet
+
+Na potrzeby zadania rekrutacyjnego wykorzystaliśmy fotografie obiektu i atrakcji z oficjalnej strony [Alvernia Planet](https://alverniaplanet.com/). Poniższe fotografie są osadzone bezpośrednio ze strony organizatora. Zimowa wizualizacja kampanii i emblematy misji powstały osobno na potrzeby projektu.
+
+- [Kopuły Alvernia Planet](https://alverniaplanet.com/galeria/Ogolne/webp/kopuly_7.webp)
+- [Wnętrze Kina 360°](https://alverniaplanet.com/galeria/K360/K360_2-1600.webp)
+- [Robot z wystawy Mars Colonization](https://alverniaplanet.com/mars-colonization/roboty/robot-720.webp)
+- [Kopuła z blue screenem na trasie FILMWORLD](https://alverniaplanet.com/galeria/Sciezka_filmowa/webp/K10_ozdoby.webp)
+- [Wjazd i parking](https://alverniaplanet.com/jak-dojechac/dojazd-wjazd.webp)
+
+<details>
+<summary>Podgląd pięciu fotografii</summary>
+
+<img src="https://alverniaplanet.com/galeria/Ogolne/webp/kopuly_7.webp" alt="Kopuły Alvernia Planet" width="320" />
+
+<img src="https://alverniaplanet.com/galeria/K360/K360_2-1600.webp" alt="Wnętrze Kina 360°" width="320" />
+
+<img src="https://alverniaplanet.com/mars-colonization/roboty/robot-720.webp" alt="Robot z wystawy Mars Colonization" width="320" />
+
+<img src="https://alverniaplanet.com/galeria/Sciezka_filmowa/webp/K10_ozdoby.webp" alt="Kopuła z blue screenem na trasie FILMWORLD" width="320" />
+
+<img src="https://alverniaplanet.com/jak-dojechac/dojazd-wjazd.webp" alt="Wjazd i parking" width="320" />
+
+</details>
