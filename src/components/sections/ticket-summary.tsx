@@ -26,8 +26,13 @@ const tierLabels = {
 const days = ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."];
 
 function rateLabel(rate: PublishedRate) {
+  const groups: Record<string, string> = {
+    school: "Dziecko 4–18 lat", student: "Student", pension: "Senior",
+    disability: "Osoba z niepełnosprawnością", family: "Rodzina 2 + 2",
+    group: "Grupowy (min. 15 osób)", "child-0-3": "Dziecko 0–3 lata",
+  };
   const weekdays = rate.weekdays?.map((day) => days[day - 1]).join(", ");
-  return [tierLabels[rate.tier], weekdays].filter(Boolean).join(" · ");
+  return [rate.group ? groups[rate.group] : tierLabels[rate.tier], weekdays].filter(Boolean).join(" · ");
 }
 
 export function TicketSummary({
@@ -51,6 +56,7 @@ export function TicketSummary({
     "unpaired-companions":
       "Dodaj osoby, którym towarzyszą opiekunowie lub asystenci.",
     "needs-child-guardian": "Dodaj opiekuna dla dziecka poniżej 3 lat.",
+    "group-minimum": "Bilet grupowy jest dostępny od 15 osób.",
     "missing-rate": copy.priceUnavailable,
   };
   const estimate = quote.status === "estimate" ? asPln(quote.totalGrosz) : null;
@@ -60,7 +66,8 @@ export function TicketSummary({
       quote.status !== "estimate" ||
       !quote.lines.some(
         (line) =>
-          line.tier === rate.tier && line.unitPriceGrosz === rate.amountGrosz,
+          line.tier === rate.tier && line.group === rate.group &&
+          line.unitPriceGrosz === rate.amountGrosz,
       ),
   );
   const separateTickets =
@@ -91,10 +98,10 @@ export function TicketSummary({
       </p>
       {quote.status === "estimate" ? (
         <dl className="ticket-breakdown">
-          {quote.lines.map(({ tier, count, unitPriceGrosz, subtotalGrosz }) => (
-            <div key={tier}>
+          {quote.lines.map(({ tier, group, label, count, unitPriceGrosz, subtotalGrosz }) => (
+            <div key={group ?? tier}>
               <dt>
-                {tierLabels[tier]}{" "}
+                {label ?? tierLabels[tier]}{" "}
                 <small>
                   {count} × {asPln(unitPriceGrosz)}
                 </small>
@@ -117,7 +124,7 @@ export function TicketSummary({
             {rates.map((rate, index) => (
               <div key={index}>
                 <dt>{rateLabel(rate)}</dt>
-                <dd>{asPln(rate.amountGrosz)} / os.</dd>
+                <dd>{asPln(rate.amountGrosz)}{rate.group !== "family" && " / os."}</dd>
               </div>
             ))}
           </dl>
@@ -152,7 +159,9 @@ export function TicketSummary({
       )}
       <p className="form-note">
         {quote.status === "estimate"
-          ? copy.estimateNote
+          ? product?.name === ticketProducts.filmworldAndCinema.name
+            ? "Cena orientacyjna według cennika z grudnia 2026. Aktualną cenę i dostępność sprawdź w kasie."
+            : copy.estimateNote
           : "Wybór dnia służy planowaniu wizyty. Aktualną cenę i dostępność potwierdzisz w kasie."}
       </p>
       <TicketConditions product={product} />
