@@ -52,17 +52,19 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [ ] Po uzyskaniu zgód zoptymalizować zdjęcia rzeczywiste i sprawdzić ich alty.
 
 ## M05 — Landing page
-- [ ] Tokeny design systemu i komponenty bazowe.
-- [ ] Nawigacja desktop/mobile.
-- [ ] Hero.
-- [ ] Dynamiczne odliczanie dni do rozpoczęcia ferii (Europe/Warsaw); po osiągnięciu 0 ukryć cały blok.
-- [ ] Wprowadzenie.
-- [ ] Trzy misje.
-- [ ] Sekcja promująca paszport (bez kreatora).
-- [ ] Korzyści dla rodzin.
-- [ ] Informacje praktyczne.
-- [ ] FAQ.
-- [ ] Końcowe CTA i stopka.
+- [x] Tokeny design systemu i komponenty bazowe.
+- [x] Nawigacja desktop/mobile.
+- [x] Hero.
+- [x] Dynamiczne odliczanie w Europe/Warsaw z testem ukrycia bloku o północy.
+- [x] Wprowadzenie.
+- [x] Trzy misje, z tymczasowymi kompozycjami AI.
+- [x] Sekcja promująca paszport (bez kreatora).
+- [x] Korzyści dla rodzin.
+- [x] Informacje praktyczne.
+- [x] FAQ.
+- [x] Końcowe CTA i stopka.
+- [x] Warstwa wizualna planera i wyboru ekspedycji. Logika planu i wyceny w M06.
+- [x] Porównanie kompozycji w Figmie i zrzuty Chromium [desktop 1440](screenshots/m05-desktop-1440.jpg) / [mobile 390](screenshots/m05-mobile-390.jpg). Brak poziomego overflow na 320, 390, 768 i 1440 px.
 
 ## M06 — Interaktywność
 - [ ] Planer rodzinnej wizyty.

@@ -3,7 +3,7 @@ import { offerSources, officialBookingUrl } from "./offer";
 export const landingCopy = {
   hero: {
     eyebrow: "Alvernia Space Academy",
-    title: "Ferie nie z tej planety",
+    title: ["Ferie nie", "z tej planety"],
     body: "Pod kopułami w Nieporazie film otacza cię ze wszystkich stron, roboty czekają na Marsie, a za kulisami słychać, jak powstaje kino. Wybierz misję dla swojej załogi.",
     campaignLabel:
       "Autorska koncepcja kampanii • proponowany termin: 18 stycznia – 28 lutego 2027",
