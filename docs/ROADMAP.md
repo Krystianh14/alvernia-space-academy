@@ -1,0 +1,96 @@
+# Roadmap — Ferie nie z tej planety
+
+Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub Issues grupują powiązane prace. Statusy aktualizujemy po weryfikacji. Nie ustalamy sztucznego terminu oddania.
+
+## M01 — Analiza i koncepcja (zakończona)
+- [x] Analiza zadania rekrutacyjnego i wybór wariantu B.
+- [x] Wybór technologii.
+- [x] Koncepcja wydarzenia i trzy misje.
+- [x] Grupa docelowa i cele biznesowe.
+- [x] Zakres funkcjonalności, paszport na końcu.
+- [x] Zatwierdzenie kierunku artystycznego.
+
+## M02 — UI/UX (w toku)
+- [x] Wstępny design system.
+- [x] Wstępny wireframe.
+- [x] Pierwszy projekt Figma.
+- [ ] Dopracować Hero i nawigację: usunąć zbędny napis daty/lokalizacji, poprawić łamanie nagłówka; uprościć nazwę akademii.
+- [ ] Dopracować sekcje misji i pozostałe treści.
+- [ ] Wybór ekspedycji: dropdown pakietu, prosty kalendarz, liczniki uczestników, równe odstępy.
+- [ ] Przygotować desktop, tablet i mobile.
+- [ ] Zatwierdzić projekt i zapisać link do Figmy.
+
+## M03 — Środowisko
+- [x] Repozytorium i dokumentacja startowa.
+- [ ] Zainicjalizować Next.js App Router + TS.
+- [ ] Tailwind, Motion i Lucide.
+- [ ] Zweryfikować i włączyć trzy zestawy narzędzi Codexa.
+- [ ] ESLint, Prettier, skrypty.
+- [ ] Vitest, Playwright i CI.
+
+## M04 — Materiały i treści
+- [ ] Pozyskać zdjęcia obiektu i atrakcji z prawem do użycia.
+- [ ] Stworzyć spójne wizualizacje AI i oznaczyć je.
+- [ ] Przygotować emblematy misji.
+- [ ] Zweryfikować oficjalne pakiety, ceny i zasady biletów (także dzieci).
+- [ ] Zweryfikować wiek, czasy, kolejność atrakcji i informacje praktyczne.
+- [ ] Przygotować finalne polskie teksty.
+- [ ] Zoptymalizować grafiki i udokumentować źródła.
+
+## M05 — Landing page
+- [ ] Tokeny design systemu i komponenty bazowe.
+- [ ] Nawigacja desktop/mobile.
+- [ ] Hero.
+- [ ] Wprowadzenie.
+- [ ] Trzy misje.
+- [ ] Sekcja promująca paszport (bez kreatora).
+- [ ] Korzyści dla rodzin.
+- [ ] Informacje praktyczne.
+- [ ] FAQ.
+- [ ] Końcowe CTA i stopka.
+
+## M06 — Interaktywność
+- [ ] Planer rodzinnej wizyty.
+- [ ] Dropdown pakietów.
+- [ ] Kalendarz dnia wizyty.
+- [ ] Liczniki dorosłych i dzieci.
+- [ ] Logika cen zależna od danych i dnia.
+- [ ] Walidacja, stany błędów i brak danych.
+- [ ] Przekierowanie do oficjalnej kasy, bez płatności własnych.
+
+## M07 — Motion i responsywność
+- [ ] Filmowe wejście Hero.
+- [ ] Parallax i cząsteczki.
+- [ ] Animowana trasa misji.
+- [ ] Przejścia kolorystyczne sekcji.
+- [ ] Mikrointerakcje.
+- [ ] prefers-reduced-motion.
+- [ ] Weryfikacja mobile/tablet i płynności.
+
+## M08 — Paszport odkrywcy (dopiero po M05–M07)
+- [ ] Projekt dokumentu i układu druku.
+- [ ] Projekt kreatora.
+- [ ] Upload zdjęcia.
+- [ ] Kamera, zgody przeglądarki i fallback.
+- [ ] Kadrowanie i nakładki.
+- [ ] Pseudonim i motyw.
+- [ ] Podgląd na żywo.
+- [ ] PDF i druk.
+- [ ] Pola na fizyczne pieczątki.
+- [ ] Tryb stanowiska: reset i zwolnienie kamery.
+- [ ] Test prywatności i błędów.
+
+## M09 — QA i wydanie
+- [ ] Testy jednostkowe.
+- [ ] Testy E2E.
+- [ ] Testy przeglądarek i urządzeń.
+- [ ] Audyt dostępności.
+- [ ] Lighthouse: cel 95+ w czterech kategoriach.
+- [ ] SEO, Open Graph i oznaczenie prototypu.
+- [ ] Review kodu.
+- [ ] Vercel — dopiero po zgodzie na publikację.
+- [ ] Finalne README z instrukcją uruchomienia.
+- [ ] Scenariusz prezentacji rekrutacyjnej.
+
+## Workflow
+Backlog → Ready → In progress → Review → Done. Maksymalnie 1–2 zadania aktywne. Gałęzie feature/Mxx-nazwa, conventional commits; PR z checklistą, testami i screenami. Po ukończeniu aktualizować roadmapę i Issues. Milestone'y M01–M09 są logiczne, nie oznaczają natywnych obiektów GitHub Milestones.
