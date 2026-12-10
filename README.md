@@ -60,6 +60,7 @@ Wybierz czas, wiek najmłodszego dziecka i zainteresowania, aby zobaczyć orient
 - [Oferta i źródła](docs/OFFER.md)
 - [Rejestr grafiki](docs/ASSETS.md)
 - [Architektura](docs/ARCHITECTURE.md)
+- [Animacje i weryfikacja M07](docs/MOTION.md)
 - [Kryteria akceptacji](docs/ACCEPTANCE_CRITERIA.md)
 - [Paszport](docs/PASSPORT.md)
 - [Decyzje](docs/DECISIONS.md)

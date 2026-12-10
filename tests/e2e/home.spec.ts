@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("opens the homepage and shows the campaign content", async ({ page }) => {
-  const response = await page.goto("/", { waitUntil: "domcontentloaded" });
+  const response = await page.goto("/", { waitUntil: "commit" });
   expect(response?.status()).toBe(200);
 
   const main = page.getByRole("main");
@@ -18,7 +18,7 @@ test("fits within the mobile viewport without horizontal scrolling", async ({
   isMobile,
 }) => {
   test.skip(!isMobile, "Mobile viewport only");
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/", { waitUntil: "commit" });
   await expect(page.getByRole("main")).toBeVisible();
 
   const { scrollWidth, clientWidth } = await page
@@ -35,7 +35,7 @@ test("navigates to a section and opens its FAQ by keyboard", async ({
   page,
   isMobile,
 }) => {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/", { waitUntil: "commit" });
   const nav = page.getByRole("navigation", { name: "Nawigacja główna" });
   if (isMobile) {
     const menu = page.getByRole("button", { name: "Menu" });
@@ -62,7 +62,7 @@ test("navigates to a section and opens its FAQ by keyboard", async ({
 test("keeps ticket counters independent and directs to the official checkout", async ({
   page,
 }) => {
-  await page.goto("/#ekspedycja", { waitUntil: "domcontentloaded" });
+  await page.goto("/#ekspedycja", { waitUntil: "commit" });
   const section = page.getByRole("region", {
     name: "Wybierz swoją ekspedycję",
   });
@@ -83,8 +83,9 @@ test("keeps ticket counters independent and directs to the official checkout", a
 });
 
 test("hides the entire countdown at midnight in Warsaw", async ({ page }) => {
-  await page.clock.install({ time: new Date("2027-01-17T22:59:50Z") });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.clock.install({ time: new Date("2027-01-17T22:58:00Z") });
+  await page.clock.pauseAt(new Date("2027-01-17T22:59:50Z"));
+  await page.goto("/", { waitUntil: "commit" });
   const countdown = page.locator(".hero-countdown");
   await expect(countdown).toContainText("1 dzień");
   await page.clock.fastForward(10_000);

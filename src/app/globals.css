@@ -300,7 +300,9 @@ main[tabindex="-1"]:focus {
 .hero-scene,
 .hero-picture,
 .hero-picture img,
-.hero-atmosphere {
+.hero-atmosphere,
+.hero-horizon,
+.hero-stars {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -316,6 +318,7 @@ main[tabindex="-1"]:focus {
   transform-origin: 70% center;
 }
 .hero-picture img {
+  transform-origin: 70% center;
   object-fit: cover;
   object-position: 70% center;
 }
@@ -501,7 +504,6 @@ main[tabindex="-1"]:focus {
 .mission-scene img,
 .narrative-art img {
   object-fit: cover;
-  transition: transform 450ms var(--ease);
 }
 .mission-scene .art-credit,
 .narrative-art .art-credit {
@@ -977,9 +979,6 @@ fieldset legend {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
-  .mission:hover .mission-scene img {
-    transform: scale(1.035);
-  }
   .stepper button:not(:disabled):hover {
     background: #e7b76a26;
   }
@@ -1144,8 +1143,8 @@ fieldset legend {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0s !important;
+    animation-duration: 0s !important;
   }
-  .mission:hover .mission-scene img,
   .action:active {
     transform: none;
   }
@@ -1409,4 +1408,155 @@ fieldset legend {
   display: block;
   color: var(--muted);
   font-size: 0.72rem;
+}
+
+/* M07: ambient layers stay within their existing section bounds. */
+.hero-stars {
+  opacity: 0.62;
+  background:
+    radial-gradient(circle at 54% 17%, #b8d7f0 1px, transparent 2px),
+    radial-gradient(circle at 63% 10%, #f9d79c 1px, transparent 2px),
+    radial-gradient(circle at 70% 22%, #b6d2fc 1px, transparent 2px),
+    radial-gradient(circle at 79% 12%, #f1e8fb 1px, transparent 2px),
+    radial-gradient(circle at 85% 20%, #8cc4dc 1px, transparent 2px),
+    radial-gradient(circle at 92% 9%, #ebc88e 1px, transparent 2px);
+}
+
+.hero-horizon {
+  background: radial-gradient(ellipse at 68% 96%, #86d8ef13, transparent 48%);
+}
+
+.missions {
+  position: relative;
+}
+
+.mission-route {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: max(7px, calc((100% - 1260px) / 2));
+  width: 1px;
+  background: linear-gradient(
+    transparent,
+    #86d8ef28 15%,
+    #ffc18428 52%,
+    #c4b8ff28 88%,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mission-route-progress {
+  height: 100%;
+  transform: scaleY(0);
+  transform-origin: top;
+  background: linear-gradient(
+    transparent,
+    var(--ice) 22%,
+    #ffc184 55%,
+    #c4b8ff 83%,
+    transparent
+  );
+  opacity: 0.65;
+}
+
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.closing-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.85;
+  background: radial-gradient(ellipse at 76% 85%, #8875e821, transparent 65%);
+  pointer-events: none;
+}
+
+.animated-value {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.desktop-nav a,
+.mobile-menu-links > a {
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition:
+    color 160ms var(--ease),
+    text-decoration-color 160ms var(--ease);
+}
+
+.field :is(select, input) {
+  transition:
+    border-color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+
+.field :is(select, input):focus-visible {
+  border-color: var(--ice);
+}
+
+.expedition-controls {
+  position: relative;
+}
+
+.package-handoff {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.faq-items details[open] .faq-answer,
+.ticket-eligibility[open] > :is(p, dl) {
+  animation: disclosure-reveal 180ms var(--ease);
+}
+
+@keyframes disclosure-reveal {
+  from {
+    opacity: 0.82;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mission-scene {
+    transition: box-shadow 210ms var(--ease);
+  }
+  .mission:is(:hover, :focus-within) .mission-scene {
+    box-shadow: 0 0 0 1px
+      color-mix(in srgb, var(--motion-accent) 48%, transparent);
+  }
+  .field :is(select, input):hover {
+    border-color: var(--ice);
+  }
+  .desktop-nav a:hover,
+  .mobile-menu-links > a:not(.action):hover {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-stars {
+    background:
+      radial-gradient(circle at 49% 9%, #b8d7f0 1px, transparent 2px),
+      radial-gradient(circle at 81% 13%, #f9d79c 1px, transparent 2px),
+      radial-gradient(circle at 91% 5%, #b6d2fc 1px, transparent 2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-items details[open] .faq-answer,
+  .ticket-eligibility[open] > :is(p, dl) {
+    animation: none;
+  }
 }

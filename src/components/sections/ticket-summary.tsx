@@ -1,3 +1,4 @@
+import { AnimatedValue } from "@/features/cinematic-motion/animated-value";
 import { ActionLink } from "@/components/ui/action-link";
 import { landingCopy } from "@/data/landing-copy";
 import type { TicketProduct } from "@/data/offer";
@@ -50,7 +51,12 @@ export function TicketSummary({
       <div className="ticket-summary-header">
         <div>
           <p className="eyebrow">{copy.estimateLabel}</p>
-          <h3>{estimate ?? "Podsumowanie"}</h3>
+          <h3>
+            <AnimatedValue
+              className="animated-value"
+              value={estimate ?? "Podsumowanie"}
+            />
+          </h3>
         </div>
         <p className="ticket-total">
           Uczestnicy: <strong>{quote.participantCount}</strong>

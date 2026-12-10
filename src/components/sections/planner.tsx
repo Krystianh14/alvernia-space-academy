@@ -1,3 +1,7 @@
+import { useHydrated } from "@/components/ui/use-hydrated";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/features/cinematic-motion/use-reduced-motion";
+import { interfaceEase } from "@/features/cinematic-motion/animated-value";
 import { useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -35,6 +39,7 @@ export function Planner({
   onChooseProduct: (product: TicketProductId) => void;
 }) {
   const copy = landingCopy.planner;
+  const hydrated = useHydrated();
   const [time, setTime] = useState("");
   const [age, setAge] = useState("");
   const [interests, setInterests] = useState<VisitInterest[]>([]);
@@ -86,6 +91,7 @@ export function Planner({
             <label className="field">
               {copy.timeLabel}
               <select
+                disabled={!hydrated}
                 value={time}
                 onChange={(event) => setTime(event.target.value)}
                 required
@@ -103,6 +109,7 @@ export function Planner({
             <label className="field">
               {copy.agesLabel}
               <select
+                disabled={!hydrated}
                 value={age}
                 onChange={(event) => setAge(event.target.value)}
                 required
@@ -120,6 +127,7 @@ export function Planner({
           </div>
           <fieldset
             className="interests"
+            disabled={!hydrated}
             aria-describedby={
               needsInterest ? "planner-interest-error" : undefined
             }
@@ -152,7 +160,11 @@ export function Planner({
             </div>
           </fieldset>
           <div className="planner-submit">
-            <button type="submit" className="action action--primary">
+            <button
+              type="submit"
+              className="action action--primary"
+              disabled={!hydrated}
+            >
               {copy.action}
               <ArrowRight size={17} aria-hidden="true" />
             </button>
@@ -190,10 +202,20 @@ function PlannerResult({
   plan: VisitPlan;
   onChooseProduct: (product: TicketProductId) => void;
 }) {
+  const reduced = useReducedMotion();
   const names = (ids: VisitPlan["needsAgeConfirmation"]) =>
     ids.map((id) => attractions[id].name).join(", ");
   return (
-    <section className="planner-result" aria-labelledby="planner-result-title">
+    <motion.section
+      className="planner-result"
+      aria-labelledby="planner-result-title"
+      initial={reduced === false ? { y: 7, opacity: 0.87 } : false}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{
+        duration: reduced === false ? 0.23 : 0,
+        ease: interfaceEase,
+      }}
+    >
       <p className="eyebrow">Proponowany plan</p>
       <h4 id="planner-result-title">{plan.productName}</h4>
       <p className="form-note">
@@ -258,6 +280,6 @@ function PlannerResult({
         Przenieś pakiet do kalkulatora{" "}
         <ArrowRight size={17} aria-hidden="true" />
       </a>
-    </section>
+    </motion.section>
   );
 }

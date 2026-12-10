@@ -1,3 +1,10 @@
+import { useHydrated } from "@/components/ui/use-hydrated";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/features/cinematic-motion/use-reduced-motion";
+import {
+  AnimatedValue,
+  interfaceEase,
+} from "@/features/cinematic-motion/animated-value";
 import { Minus, Plus } from "lucide-react";
 import { landingCopy } from "@/data/landing-copy";
 import { campaignTiming, ticketProducts } from "@/data/offer";
@@ -19,6 +26,7 @@ const tierLabels = {
 
 type ExpeditionFieldsProps = {
   selection: TicketSelection;
+  transfer: number;
   date: string;
   onChangeDate: (date: string) => void;
   onChooseProduct: (product: TicketSelection["product"]) => void;
@@ -27,11 +35,14 @@ type ExpeditionFieldsProps = {
 
 export function ExpeditionFields({
   selection,
+  transfer,
   date,
   onChangeDate,
   onChooseProduct,
   onChangeCount,
 }: ExpeditionFieldsProps) {
+  const hydrated = useHydrated();
+  const reduced = useReducedMotion();
   const { product, counts, removedParticipants } = selection;
   const selectedProduct = product ? ticketProducts[product] : undefined;
   const copy = landingCopy.expedition;
@@ -46,10 +57,21 @@ export function ExpeditionFields({
   return (
     <div className="expedition-grid">
       <div className="expedition-controls">
+        {transfer > 0 && !reduced && (
+          <motion.div
+            key={transfer}
+            aria-hidden="true"
+            className="package-handoff"
+            initial={{ opacity: 0.75 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.62, ease: interfaceEase }}
+          />
+        )}
         <div className="two-fields">
           <label className="field">
             {copy.productLabel}
             <select
+              disabled={!hydrated}
               value={product}
               onChange={(event) => {
                 const value = event.currentTarget.value;
@@ -71,6 +93,7 @@ export function ExpeditionFields({
               {copy.dateLabel}
               <input
                 type="date"
+                disabled={!hydrated}
                 min={campaignTiming.startDate}
                 max={campaignTiming.endDate}
                 value={date}
@@ -91,7 +114,7 @@ export function ExpeditionFields({
         {removalNotice && (
           <p className="form-note form-feedback">{removalNotice}</p>
         )}
-        <fieldset className="participant-fields">
+        <fieldset className="participant-fields" disabled={!hydrated}>
           <legend>{copy.participantsLabel}</legend>
           <div className="participant-list">
             {rules.map(({ id, label, tier }) => (
@@ -123,7 +146,10 @@ export function ExpeditionFields({
                     <Minus size={16} aria-hidden="true" />
                   </button>
                   <output aria-label={`Liczba: ${label}`} aria-live="off">
-                    {counts[id] ?? 0}
+                    <AnimatedValue
+                      className="animated-value"
+                      value={counts[id] ?? 0}
+                    />
                   </output>
                   <button
                     aria-label={`Zwiększ liczbę: ${label}`}

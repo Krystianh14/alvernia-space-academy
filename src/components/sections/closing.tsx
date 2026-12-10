@@ -7,6 +7,7 @@ export function Closing() {
   const { body, action } = landingCopy.closing;
   return (
     <section className="section closing" aria-labelledby="closing-title">
+      <div className="closing-light" aria-hidden="true" />
       <div className="container narrative-split closing-inner">
         <div>
           <SectionHeading
