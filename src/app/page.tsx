@@ -1,15 +1,31 @@
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { Hero } from "@/components/sections/hero";
+import { Introduction } from "@/components/sections/introduction";
+import { Missions } from "@/components/sections/missions";
+import { Family } from "@/components/sections/family";
+import { Planner } from "@/components/sections/planner";
+import { Expedition } from "@/components/sections/expedition";
+import { Passport } from "@/components/sections/passport";
+import { Practical } from "@/components/sections/practical";
+import { Closing } from "@/components/sections/closing";
+
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-4 px-6 py-12">
-      <p className="text-sm font-medium text-amber-300">
-        ALVERNIA SPACE ACADEMY
-      </p>
-      <h1 className="text-4xl font-semibold">Ferie nie z tej planety</h1>
-      <p className="text-slate-300">
-        Środowisko startowe projektu. Docelowy landing page powstanie w
-        kolejnych etapach.
-      </p>
-      <p className="text-sm text-slate-400">Autorska koncepcja rekrutacyjna.</p>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="tresc" tabIndex={-1}>
+        <Hero />
+        <Introduction />
+        <Missions />
+        <Passport />
+        <Family />
+        <Planner />
+        <Expedition />
+        <Practical />
+        <Closing />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

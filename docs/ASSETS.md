@@ -29,3 +29,19 @@ Powyższe alty dla oczekujących zdjęć zatwierdzić po wyborze pliku. Zgody na
 ## Kontrola przed użyciem
 
 Wyszukiwarka UI/UX Pro Max wskazała opisowe alty dla zdjęć informacyjnych, właściwe rozmiary obrazów i responsywne skalowanie. Przy M05 podać wymiary lub utrzymać proporcje w CSS, ustawić `sizes` dla obrazów responsywnych i opóźniać ładowanie zdjęć niżej na stronie. Hero używa jednego wariantu na viewport. Sprawdzić czytelność nagłówka oraz kadry przy 320, 390 i 1440 px. Zdjęcia misji i dojazdu wymagają osobnego sprawdzenia po pozyskaniu. Do czasu zgody można wdrożyć sekcje z własną grafiką dekoracyjną, podanymi treściami i emblematami.
+
+## Ilustracje tymczasowe użyte w M05
+
+Przy implementacji porównano kompozycję z planszami Figmy bezpośrednio w Chrome. Hero korzysta z istniejących kadrów M04. Wersja desktop zachowuje naprzemienne kadry misji i wspólny blok informacji praktycznych z FAQ. Planer dodano po sekcji rodzinnej, przed wyborem ekspedycji.
+
+Do czasu uzyskania zgód na materiały fotograficzne strona używa autorskich wizualizacji wygenerowanych w ImageGen 10.12.2026. Wszystkie są skompresowane do WebP 900 × 540 i mają widoczny podpis o pochodzeniu. Stan: pliki gotowe do demonstracji. Zachowano listę zdjęć oczekujących z M04.
+
+| Sekcja | Plik | Motyw |
+| --- | --- | --- |
+| Kino 360° | `missions/cinema-360-concept.webp` | Fikcyjna kopuła projekcyjna z niebieską spiralą galaktyki |
+| Mars Colonization | `missions/mars-colonization-concept.webp` | Fikcyjna astronautka w pustynnym marsjańskim krajobrazie |
+| FILMWORLD | `missions/filmworld-concept.webp` | Fikcyjny plan zdjęciowy z kamerą w fioletowym świetle |
+| Korzyści dla rodzin | `family/under-one-dome.webp` | Fikcyjna rodzina oglądająca projekcję |
+| Końcowe CTA | `closing/winter-orbit.webp` | Sylwetki na śniegu pod rozświetlonym sierpem |
+
+Kadry pełnią funkcję dekoracyjną obok tekstowych nagłówków i opisów. Ich puste alty zapobiegają powtarzaniu treści podczas nawigacji czytnikiem.
