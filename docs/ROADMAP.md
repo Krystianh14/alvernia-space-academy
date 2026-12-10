@@ -41,12 +41,15 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 
 ## M04 — Materiały i treści
 - [ ] Pozyskać zdjęcia obiektu i atrakcji z prawem do użycia.
-- [ ] Stworzyć spójne wizualizacje AI i oznaczyć je.
-- [ ] Przygotować emblematy misji.
-- [ ] Zweryfikować oficjalne pakiety, ceny i zasady biletów (także dzieci).
-- [ ] Zweryfikować wiek, czasy, kolejność atrakcji i informacje praktyczne.
-- [ ] Przygotować finalne polskie teksty.
-- [ ] Zoptymalizować grafiki i udokumentować źródła.
+- [x] Przygotować i oznaczyć wizualizacje AI Hero i paszportu.
+- [x] Przygotować trzy emblematy misji.
+- [x] Spisać pakiety, opublikowane ceny, ulgi i zasady wstępu. Udokumentować luki w [rejestrze oferty](OFFER.md).
+- [x] Ustalić czasy, publiczne zasady wieku, kolejność z kasy i informacje praktyczne.
+- [ ] Potwierdzić w kasie stawki na datę i warunki udziału dzieci w misji z robotami.
+- [x] Przygotować [polskie treści](../src/data/landing-copy.ts) do implementacji.
+- [ ] Porównać teksty i kadry z Figmą podczas implementacji.
+- [x] Zoptymalizować wygenerowane grafiki i zapisać [rejestr źródeł i altów](ASSETS.md).
+- [ ] Po uzyskaniu zgód zoptymalizować zdjęcia rzeczywiste i sprawdzić ich alty.
 
 ## M05 — Landing page
 - [ ] Tokeny design systemu i komponenty bazowe.
