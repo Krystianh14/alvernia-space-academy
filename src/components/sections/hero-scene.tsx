@@ -1,38 +1,6 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-
 export function HeroScene() {
-  const scene = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!scene.current) return;
-    const media = gsap.matchMedia();
-    media.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        const timeline = gsap.timeline();
-        timeline
-          .fromTo(
-            ".hero-picture",
-            { scale: 1.035 },
-            { scale: 1, duration: 1.65, ease: "power2.out" },
-          )
-          .fromTo(
-            ".hero-atmosphere",
-            { opacity: 0.15 },
-            { opacity: 0.75, duration: 1.2 },
-            0.08,
-          );
-      },
-      scene.current,
-    );
-    return () => media.revert();
-  }, []);
-
   return (
-    <div className="hero-scene" ref={scene} aria-hidden="true">
+    <div className="hero-scene" aria-hidden="true">
       <picture className="hero-picture">
         <source
           media="(max-width: 700px)"
@@ -48,6 +16,8 @@ export function HeroScene() {
         />
       </picture>
       <div className="hero-atmosphere" />
+      <div className="hero-horizon" />
+      <div className="hero-stars" />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/features/cinematic-motion/use-reduced-motion";
 import { useRef, useState } from "react";
 
 type NavLink = { href: string; label: string };
@@ -42,7 +43,7 @@ export function MobileMenu({
         aria-label="Menu"
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((current) => !current)}
       >
         {open ? (
           <X size={20} aria-hidden="true" />
@@ -55,9 +56,12 @@ export function MobileMenu({
         {open && (
           <motion.div
             className="mobile-menu-links"
-            initial={reducedMotion ? false : { y: -6 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
+            initial={reducedMotion === false ? { y: -6, opacity: 0.88 } : false}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{
+              duration: reducedMotion === false ? 0.17 : 0,
+              ease: [0.2, 0.8, 0.2, 1],
+            }}
           >
             {links.map(({ href, label }) => (
               <a href={href} key={href} onClick={() => goToSection(href)}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatedValue } from "@/features/cinematic-motion/animated-value";
 import { Clock3 } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { campaignTiming } from "@/data/offer";
@@ -32,7 +33,7 @@ export function CampaignCountdown({ label }: { label: string }) {
       <Clock3 size={18} aria-hidden="true" />
       <span className="hero-countdown-label">{label}</span>
       <strong>
-        <span>{number}</span> {unit}
+        <AnimatedValue className="animated-value" value={number} /> {unit}
       </strong>
     </p>
   );

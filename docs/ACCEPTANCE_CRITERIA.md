@@ -1,6 +1,6 @@
 # Definition of Done
 - Zatwierdzony layout i działające CTA/nawigacja; brak atrap przycisków w wydaniu.
-- Wszystkie sekcje czytelne na 320, 390, 768 i 1440 px, brak poziomego overflow.
+- Wszystkie sekcje czytelne na 320, 390, 768, 1024, 1440 i 1920 px, brak poziomego overflow.
 - Obsługa klawiaturą i widoczny focus; kontrast, alternatywy tekstowe, reduced motion; audyt WCAG 2.2 AA jako cel.
 - Hero: odliczanie dni według Europe/Warsaw, aktualizacja o zmianie dnia, polska odmiana; przy 0 lub mniej cały blok znika bez pustego odstępu. Testy przed startem, w dniu startu i po starcie.
 - Kalkulator testowany dla dni roboczych/weekendów, pakietów, liczników każdej rzeczywistej grupy taryfowej/ulgowej i brakujących cen; brak podwójnego naliczenia; dane potwierdzone źródłem.

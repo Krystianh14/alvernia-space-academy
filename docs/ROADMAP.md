@@ -76,13 +76,14 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Przekierowanie do oficjalnej kasy, bez płatności własnych.
 
 ## M07 — Motion i responsywność
-- [ ] Filmowe wejście Hero.
-- [ ] Parallax i cząsteczki.
-- [ ] Animowana trasa misji.
-- [ ] Przejścia kolorystyczne sekcji.
-- [ ] Mikrointerakcje.
-- [ ] prefers-reduced-motion.
-- [ ] Weryfikacja mobile/tablet/desktop, odstępów i wyrównania wyboru ekspedycji oraz płynności.
+- [x] Filmowe wejście Hero.
+- [x] Parallax i cząsteczki.
+- [x] Animowana trasa misji.
+- [x] Przejścia kolorystyczne sekcji.
+- [x] Mikrointerakcje.
+- [x] prefers-reduced-motion.
+- [x] Weryfikacja przy 320, 390, 768, 1024, 1440 i 1920 px, łącznie z trzema silnikami, dotykiem, wyrównaniem formularzy oraz pomiarem płynności.
+- [Raport, zrzuty i wyniki M07](MOTION.md).
 
 ## M08 — Paszport odkrywcy (dopiero po M05–M07)
 - [ ] Projekt dokumentu i układu druku.

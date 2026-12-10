@@ -11,6 +11,7 @@ import { Expedition } from "./expedition";
 import { Planner } from "./planner";
 
 export function VisitTools() {
+  const [transfer, setTransfer] = useState(0);
   const [date, setDate] = useState("");
   const [selection, setSelection] = useState(initialTicketSelection);
 
@@ -20,9 +21,15 @@ export function VisitTools() {
 
   return (
     <>
-      <Planner onChooseProduct={chooseProduct} />
+      <Planner
+        onChooseProduct={(product) => {
+          chooseProduct(product);
+          setTransfer((value) => value + 1);
+        }}
+      />
       <Expedition
         selection={selection}
+        transfer={transfer}
         onChooseProduct={chooseProduct}
         date={date}
         onChangeDate={(nextDate) => {

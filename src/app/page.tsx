@@ -1,3 +1,4 @@
+import { CinematicMotion } from "@/features/cinematic-motion/cinematic-motion";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Hero } from "@/components/sections/hero";
@@ -22,6 +23,7 @@ export default function Home() {
         <VisitTools />
         <Practical />
         <Closing />
+        <CinematicMotion />
       </main>
       <SiteFooter />
     </>

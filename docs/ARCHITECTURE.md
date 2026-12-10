@@ -3,6 +3,7 @@ Next.js App Router / TypeScript / Tailwind / Motion / GSAP / Lucide; Vitest, Pla
 ## Moduły
 - src/app: routing, layout, metadata i strona główna.
 - src/components: layout, UI, sekcje.
+- src/features/cinematic-motion: sekwencje GSAP ładowane na żądanie i współdzielone animacje dynamicznych wartości. Szczegóły w [raporcie M07](MOTION.md).
 - src/features/countdown: obliczanie dni i aktualizacja widoku.
 - src/features/visit-planner: reguły i UI planera.
 - src/features/ticket-calculator: czysta funkcja wyceny, formularz, walidacja.

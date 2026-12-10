@@ -26,6 +26,9 @@ export function Missions() {
           title="Trzy światy. Jedna przygoda."
         />
       </div>
+      <div className="mission-route" aria-hidden="true">
+        <div className="mission-route-progress" />
+      </div>
       {missions.map(({ id, name, art }) => {
         const mission = landingCopy.missions[id];
         const info = attractions[id];
