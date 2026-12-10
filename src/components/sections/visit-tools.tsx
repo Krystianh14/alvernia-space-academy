@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  getTicketGroups,
+  changeTicketQuantity,
   initialTicketSelection,
   selectTicketProduct,
   type TicketSelection,
@@ -11,10 +11,11 @@ import { Expedition } from "./expedition";
 import { Planner } from "./planner";
 
 export function VisitTools() {
+  const [date, setDate] = useState("");
   const [selection, setSelection] = useState(initialTicketSelection);
 
   function chooseProduct(product: TicketSelection["product"]) {
-    setSelection((current) => selectTicketProduct(current, product));
+    setSelection((current) => selectTicketProduct(current, product, date));
   }
 
   return (
@@ -23,20 +24,17 @@ export function VisitTools() {
       <Expedition
         selection={selection}
         onChooseProduct={chooseProduct}
+        date={date}
+        onChangeDate={(nextDate) => {
+          setDate(nextDate);
+          setSelection((current) =>
+            selectTicketProduct(current, current.product, nextDate),
+          );
+        }}
         onChangeCount={(id, change) =>
-          setSelection((current) => {
-            if (
-              !getTicketGroups(current.product).some((group) => group.id === id)
-            )
-              return current;
-            return {
-              ...current,
-              counts: {
-                ...current.counts,
-                [id]: Math.max(0, (current.counts[id] ?? 0) + change),
-              },
-            };
-          })
+          setSelection((current) =>
+            changeTicketQuantity(current, id, change, date),
+          )
         }
       />
     </>

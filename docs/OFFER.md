@@ -1,6 +1,6 @@
 # M04 — oferta i źródła
 
-Stan weryfikacji: 10.12.2026. Data 18.01–28.02.2027 jest terminem **autorskiej koncepcji**. Stawki z kart ofertowych służą wyłącznie jako wartości orientacyjne. W tym sprawdzeniu nie potwierdzono stawek i wolnych miejsc dla konkretnego dnia kampanii. FAQ operatora podaje, że rozkład wejść indywidualnych trafia do sprzedaży z miesięcznym wyprzedzeniem.
+Stan weryfikacji: 10.12.2026. Data 18.01–28.02.2027 jest terminem **autorskiej koncepcji**. Stawki z kart ofertowych służą wyłącznie jako wartości orientacyjne. Model zawiera także stawki z kasy, w tym wybrane wpisy przypisane do konkretnych dni. Kampanijna dostępność i końcowa cena wymagają potwierdzenia. FAQ operatora podaje, że rozkład wejść indywidualnych trafia do sprzedaży z miesięcznym wyprzedzeniem.
 
 ## Produkty indywidualne
 
@@ -8,9 +8,9 @@ Stan weryfikacji: 10.12.2026. Data 18.01–28.02.2027 jest terminem **autorskiej
 | --- | --- | --- | --- |
 | Kino 360° | 1 seans | ok. 30 min, Explore trwa 27 min | 49 zł normalny, 39 zł ulgowy — karta atrakcji |
 | FILMWORLD | 1 trasa z przewodnikiem | 75 min | 79 zł normalny, 69 zł ulgowy — karta atrakcji |
-| FILMWORLD + Kino 360° | trasa i 1 seans | 75 min + ok. 30 min samych atrakcji; czas całego pakietu niepotwierdzony | brak zweryfikowanej ceny pakietu |
-| Roboty na Marsie i Kino 360° | Mars Colonization i 1 seans | ok. 120 min | strona główna podaje 139 zł/os. pon.–czw. i 159 zł/os. pt.–niedz.; nie opisuje taryfy dla tych kwot |
-| Roboty na Marsie, Kino 360° i FILMWORLD | trzy atrakcje, w tym 1 seans | ok. 180 min | brak zweryfikowanej ceny biletu na datę |
+| FILMWORLD + Kino 360° | trasa i 1 seans | 75 min + ok. 30 min samych atrakcji; czas całego pakietu niepotwierdzony | Taryfa normalna, ulgowa i bezpłatna z kasy |
+| Roboty na Marsie i Kino 360° | Mars Colonization i 1 seans | ok. 120 min | Kasa podaje stawki według rodzaju biletu, z rozróżnieniem na pon.–czw. i pt.–niedz. |
+| Roboty na Marsie, Kino 360° i FILMWORLD | trzy atrakcje, w tym 1 seans | ok. 180 min | Kasa podaje stawki według rodzaju biletu, z rozróżnieniem na pon.–czw. i pt.–niedz. |
 
 Źródła: [oficjalna kasa](https://bilety.alverniaplanet.com/rezerwacja/wydarzenie.html?d=3), [strona główna](https://alverniaplanet.com/), [Kino 360°](https://alverniaplanet.com/atrakcje/kino-360), [FILMWORLD](https://alverniaplanet.com/atrakcje/filmworld), [Mars Colonization](https://alverniaplanet.com/mars-colonization).
 
@@ -44,8 +44,14 @@ Kasa pokazuje też dwie wersje **FLEX** bez wybranej daty: Mars i Kino 360° za 
 
 Planer wykorzystuje wyłącznie zestawy występujące w kasie. Preferuje pakiet pokrywający więcej zaznaczonych zainteresowań, a przy remisie wybiera mniej atrakcji i mniej niepotwierdzonych warunków wieku. Oś czasu używa kolejności z karty produktu oraz orientacyjnych czasów. Przy nieznanym czasie pakietu pokazuje przybliżony czas samych atrakcji. Godzinę i kolejność wejść potwierdza organizator. Zalecenie przyjazdu 15 min wcześniej jest osobne względem czasu programu.
 
-Kalkulator używa dat kalendarzowych z proponowanego okresu 18.01–28.02.2027. Sumuje wydatki w groszach według taryf normalnej, ulgowej i bezpłatnej, a w interfejsie pokazuje kwoty PLN. Każdego uczestnika przypisuje się do jednej grupy. Jeśli uczestnik nie spełnia znanego minimum wieku, licznik tej grupy jest pomijany. Zmiana pakietu usuwa wcześniej dodane osoby z wykluczonej grupy i informuje o tym w formularzu.
+Kalkulator używa dat kalendarzowych z proponowanego okresu 18.01–28.02.2027. Sumuje wydatki w groszach według taryf normalnych, ulgowych, bezpłatnych i specjalnych, a w interfejsie pokazuje kwoty PLN. Każdego uczestnika przypisuje się do jednej grupy. Formularz pokazuje taryfy dostępne dla wybranego pakietu i dnia. Zmiana pakietu lub daty usuwa osoby z taryfy, która przestała być dostępna, i informuje o tym w formularzu.
 
-Jeśli wybranej kombinacji brakuje taryfy, kalkulator nie podaje sumy. Dla pakietu Mars + Kino 360° pokazuje 139 zł/os. pon.–czw. albo 159 zł/os. pt.–niedz. jako stawkę o nieokreślonej taryfie. FLEX pozostaje odrębnym produktem. Data pomaga zaplanować wizytę, a ostateczna cena, warunki udziału i dostępność pozostają w kasie.
+[offer.ts](../src/data/offer.ts) jest jedynym źródłem stawek używanych w kalkulatorze. Dla FILMWORLD + Kino 360° model zawiera wspólne stawki normalną i ulgową oraz osobną taryfę dziecięcą. Dla pakietów z Marsem model zawiera odrębne stawki dla dziecka 4–18 lat, studenta, seniora i osób z niepełnosprawnością oraz stawki rodzinne i grupowe. Kalkulator uwzględnia zakres pon.–czw. albo pt.–niedz. i stosuje wpisy z datą weryfikacji wyłącznie w tym dniu.
+
+Bilet Rodzina 2 + 2 jest jedną jednostką sprzedaży dla czterech uczestników. W kalkulatorze taryfa grupowa zaczyna się od 15 osób i jest liczona od osoby. Publiczny [plan wizyty](https://alverniaplanet.com/wizyta) podaje odrębne warunki dla rezerwacji grup zorganizowanych (30–50 osób). Warunki rezerwacji i dostępność taryfy należy potwierdzić w kasie.
+
+Nazwa 0–3 lat odpowiada taryfie z kasy. W pakiecie z Kinem 360° może ona dotyczyć tylko dziecka, które ma ukończone 3 lata, i tylko gdy model zawiera odpowiednią stawkę. Przy samym FILMWORLD kalkulator stosuje regulaminowy bezpłatny wstęp dla dzieci poniżej 3 lat. Uprawnienia opiekunów i asystentów opisano w panelu informacyjnym.
+
+Podsumowanie zawiera wyłącznie wybrane bilety. Brak stawki dla wybranej pozycji wyklucza podanie pełnej sumy. FLEX pozostaje odrębnym produktem. Ostateczną cenę, warunki udziału i dostępność potwierdza kasa.
 
 Przeniesienie planu ustawia tylko pakiet i kieruje do formularza biletowego. Wybory są przechowywane w pamięci bieżącej strony. Przycisk do kasy otwiera stały adres, bez przekazywania wyborów z formularzy.

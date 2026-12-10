@@ -12,36 +12,6 @@ export function TicketConditions({ product }: { product?: TicketProduct }) {
   const cinemaAge = attractions.cinema.age;
   return (
     <div className="ticket-conditions">
-      <p className="form-note">
-        Ulgi wymagają dokumentu. Bezpłatny wstęp zależy od uprawnień i zasad
-        atrakcji.
-      </p>
-      <details className="ticket-eligibility">
-        <summary>Pokaż ważne informacje</summary>
-        {includesCinema && cinemaAge.status === "confirmed" && (
-          <p className="form-note">
-            Pakiet zawiera jeden seans Kina 360°. Udział od ukończenia{" "}
-            {cinemaAge.minimumAge} lat. Osoby poniżej{" "}
-            {attractions.cinema.companionRequiredUnder} lat wchodzą z opiekunem.
-          </p>
-        )}
-        {includesMars && (
-          <p className="form-note">
-            Przed zakupem potwierdź dostępność wystawy Mars Colonization i
-            zasady udziału dzieci.
-          </p>
-        )}
-        {includesFilmworld && (
-          <p className="form-note">
-            Organizator nie podaje minimalnego wieku dla FILMWORLD. Osoby
-            niepełnoletnie zwiedzają z opiekunem.
-          </p>
-        )}
-        <p className="form-note">
-          Warunki udziału potwierdź u organizatora, a aktualną dostępność i ceny
-          w oficjalnej kasie.
-        </p>
-      </details>
       <details className="ticket-eligibility">
         <summary>Uprawnienia do ulg i bezpłatnego wstępu</summary>
         <p className="form-note">
@@ -65,6 +35,40 @@ export function TicketConditions({ product }: { product?: TicketProduct }) {
         <p className="form-note">
           {ticketRules.freeEntryNote}{" "}
           <a href={offerSources[ticketRules.source]}>Regulamin obiektu</a>
+        </p>
+      </details>
+      <details className="ticket-eligibility">
+        <summary>Ważne informacje o wizycie</summary>
+        {includesCinema && cinemaAge.status === "confirmed" && (
+          <p className="form-note">
+            Pakiet zawiera jeden seans Kina 360°. Udział od ukończenia{" "}
+            {cinemaAge.minimumAge} lat. Osoby poniżej{" "}
+            {attractions.cinema.companionRequiredUnder} lat wchodzą z opiekunem.
+          </p>
+        )}
+        {includesMars && (
+          <p className="form-note">
+            Przed zakupem potwierdź dostępność wystawy Mars Colonization i
+            zasady udziału dzieci.
+          </p>
+        )}
+        {includesFilmworld && (
+          <p className="form-note">
+            Organizator nie podaje minimalnego wieku dla FILMWORLD. Osoby
+            niepełnoletnie zwiedzają z opiekunem.
+          </p>
+        )}
+        {product?.pricing.status === "reference-only" &&
+          product.pricing.rates.some((rate) => rate.group === "child-0-3") && (
+            <p className="form-note">
+              Przy pakiecie z Kinem 360° opcja 0–3 lat dotyczy wyłącznie dzieci
+              po ukończeniu 3 lat. Przy FILMWORLD bezpłatny wstęp z regulaminu
+              dotyczy dzieci poniżej 3 lat.
+            </p>
+          )}
+        <p className="form-note">
+          Warunki udziału potwierdź u organizatora, a aktualną dostępność i ceny
+          w oficjalnej kasie.
         </p>
       </details>
     </div>

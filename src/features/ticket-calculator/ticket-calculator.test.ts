@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import {
   calculateTickets,
+  changeTicketQuantity,
+  getTicketGroups,
   getVisitWeekday,
   selectTicketProduct,
   type TicketSelection,
@@ -20,17 +22,18 @@ describe("ticket calculator", () => {
       totalGrosz: 17600,
       lines: [
         {
-          tier: "regular",
+          id: "regular",
           count: 2,
           unitPriceGrosz: 4900,
           subtotalGrosz: 9800,
         },
         {
-          tier: "reduced",
-          count: 2,
+          id: "school",
+          count: 1,
           unitPriceGrosz: 3900,
-          subtotalGrosz: 7800,
+          subtotalGrosz: 3900,
         },
+        { id: "student", count: 1, unitPriceGrosz: 3900, subtotalGrosz: 3900 },
       ],
     });
   });
@@ -40,31 +43,52 @@ describe("ticket calculator", () => {
       calculateTickets("filmworld", "2027-02-28", {
         regular: 1,
         school: 1,
-        "under-three": 1,
+        "child-0-3": 1,
       }),
     ).toMatchObject({
       status: "estimate",
       participantCount: 3,
       totalGrosz: 14800,
       lines: expect.arrayContaining([
-        { tier: "free", count: 1, unitPriceGrosz: 0, subtotalGrosz: 0 },
+        expect.objectContaining({
+          id: "child-0-3",
+          count: 1,
+          unitPriceGrosz: 0,
+          subtotalGrosz: 0,
+        }),
       ]),
     });
   });
 
   test("uses each package tariff and the selected day", () => {
     expect(
-      calculateTickets("filmworldAndCinema", "2027-01-18", { regular: 1, school: 1 }),
+      calculateTickets("filmworldAndCinema", "2027-01-18", {
+        regular: 1,
+        school: 1,
+      }),
     ).toMatchObject({ status: "estimate", totalGrosz: 20800 });
     expect(
-      calculateTickets("marsAndCinema", "2027-01-20", { regular: 1, student: 1 }),
+      calculateTickets("marsAndCinema", "2027-01-20", {
+        regular: 1,
+        student: 1,
+      }),
     ).toMatchObject({ status: "estimate", totalGrosz: 26800 });
     expect(
-      calculateTickets("allAttractions", "2027-01-23", { family: 1, "child-0-3": 1 }),
-    ).toMatchObject({ status: "estimate", totalGrosz: 62800, participantCount: 5 });
+      calculateTickets("allAttractions", "2027-01-23", {
+        family: 1,
+        "child-0-3": 1,
+      }),
+    ).toMatchObject({
+      status: "estimate",
+      totalGrosz: 62800,
+      participantCount: 5,
+    });
     expect(
-      calculateTickets("marsAndCinema", "2027-01-20", { regular: 1, "child-0-3": 1 }),
-    ).toMatchObject({ status: "missing-rate" });
+      calculateTickets("marsAndCinema", "2027-01-20", {
+        regular: 1,
+        "child-0-3": 1,
+      }),
+    ).toMatchObject({ status: "ineligible-participants" });
     expect(
       calculateTickets("allAttractions", "2027-01-25", { group: 14 }),
     ).toMatchObject({ status: "group-minimum" });
@@ -73,11 +97,11 @@ describe("ticket calculator", () => {
     ).toMatchObject({ status: "estimate", totalGrosz: 208500 });
   });
 
-  test("rejects known ineligible children, invalid quantities and unaccompanied groups", () => {
+  test("rejects known ineligible children, invalid quantities and children without a guardian", () => {
     expect(
       calculateTickets("cinema", "2027-01-18", {
         regular: 1,
-        "under-three": 1,
+        "child-0-3": 1,
       }),
     ).toMatchObject({
       status: "ineligible-participants",
@@ -87,21 +111,14 @@ describe("ticket calculator", () => {
       calculateTickets("cinema", "2027-01-18", { regular: -1 }).status,
     ).toBe("ineligible-participants");
     expect(
-      calculateTickets("filmworld", "2027-01-18", { "under-three": 1 }).status,
+      calculateTickets("filmworld", "2027-01-18", { "child-0-3": 1 }).status,
     ).toBe("needs-child-guardian");
-    expect(
-      calculateTickets("filmworld", "2027-01-18", {
-        regular: 1,
-        companion: 1,
-        "companion-under-sixteen": 1,
-      }).status,
-    ).toBe("unpaired-companions");
   });
 
   test("clears forbidden counters when changing the package and keeps eligible counters", () => {
     const state: TicketSelection = {
       product: "filmworld",
-      counts: { regular: 1, student: 1, "under-three": 2 },
+      counts: { regular: 1, student: 1, "child-0-3": 2 },
       removedParticipants: 0,
     };
     const next = selectTicketProduct(state, "cinema");
@@ -118,9 +135,70 @@ describe("ticket calculator", () => {
       totalGrosz: 8800,
     });
     expect(selectTicketProduct(next, "filmworld").counts).not.toHaveProperty(
-      "under-three",
+      "child-0-3",
     );
-    expect(state.counts["under-three"]).toBe(2);
+    expect(state.counts["child-0-3"]).toBe(2);
+  });
+
+  test("uses a family as one sale unit and the group rate per person", () => {
+    const monday = calculateTickets("marsAndCinema", "2027-01-18", {
+      family: 2,
+      group: 15,
+      student: 1,
+    });
+    const friday = calculateTickets("marsAndCinema", "2027-01-22", {
+      family: 2,
+      group: 15,
+      student: 1,
+    });
+    expect(monday).toMatchObject({
+      status: "estimate",
+      participantCount: 24,
+      totalGrosz: 278600,
+      lines: [
+        { id: "student", count: 1, unitPriceGrosz: 12900 },
+        { id: "family", count: 2, unitPriceGrosz: 43600, subtotalGrosz: 87200 },
+        {
+          id: "group",
+          count: 15,
+          unitPriceGrosz: 11900,
+          subtotalGrosz: 178500,
+        },
+      ],
+    });
+    expect(friday).toMatchObject({
+      status: "estimate",
+      participantCount: 24,
+      totalGrosz: 322600,
+    });
+  });
+
+  test("limits special tickets by package and child fares by date", () => {
+    expect(getTicketGroups("cinema", "2027-01-23").map(({ id }) => id)).toEqual(
+      ["regular", "school", "student", "pension", "disability"],
+    );
+    const state: TicketSelection = {
+      product: "allAttractions",
+      counts: { family: 1, "child-0-3": 1 },
+      removedParticipants: 0,
+    };
+    expect(
+      selectTicketProduct(state, "allAttractions", "2027-01-24"),
+    ).toMatchObject({
+      counts: { family: 1 },
+      removedParticipants: 1,
+    });
+    expect(
+      selectTicketProduct(state, "cinema", "2027-01-23").removedParticipants,
+    ).toBe(5);
+    expect(
+      changeTicketQuantity(state, "child-0-3", 1, "2027-01-23").counts[
+        "child-0-3"
+      ],
+    ).toBe(2);
+    const group = changeTicketQuantity(state, "group", 1);
+    expect(group.counts.group).toBe(15);
+    expect(changeTicketQuantity(group, "group", -1).counts.group).toBe(0);
   });
 
   test("validates the full campaign date range and rejects invalid civil dates", () => {

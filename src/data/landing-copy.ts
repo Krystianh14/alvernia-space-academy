@@ -69,7 +69,7 @@ export const landingCopy = {
     title: "Wybierz ekspedycję",
     body: "Wybierz pakiet, planowany dzień i liczbę osób w odpowiednich taryfach. W kasie Alvernia Planet sprawdzisz aktualne terminy i ceny.",
     productLabel: "Pakiet",
-    dateLabel: "Planowany dzień wizyty",
+    dateLabel: "Dzień wizyty",
     participantsLabel: "Uczestnicy według taryfy",
     estimateLabel: "Koszt orientacyjny",
     estimateNote:

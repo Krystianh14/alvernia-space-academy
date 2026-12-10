@@ -14,7 +14,7 @@ export function Expedition(props: ComponentProps<typeof ExpeditionFields>) {
         <SectionHeading
           id="expedition-title"
           label="Bilety i pakiety"
-          title="Wybierz swoją ekspedycję."
+          title="Wybierz swoją ekspedycję"
         />
         <ExpeditionFields {...props} />
       </div>

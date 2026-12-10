@@ -5,27 +5,27 @@ import {
   ticketRules,
   type PublishedRate,
   type TicketProduct,
-  type TicketProductId,
-  type TicketTier,
   type Weekday,
 } from "@/data/offer";
 
-const regularGroup = {
-  id: "regular",
-  tier: "regular",
-  label: "Bilet normalny",
-} as const;
-const packageGroups = [
-  { id: "child-0-3", tier: "free", label: "Dziecko 0–3 lata" },
-  { id: "family", tier: "reduced", label: "Rodzina 2 + 2" },
-  { id: "group", tier: "reduced", label: "Grupowy (min. 15 osób)" },
-] as const;
-const ticketGroups = [regularGroup, ...ticketRules.eligibility, ...packageGroups] as const;
+export const groupMinimum = 15;
 
-export type TicketGroupId = (typeof ticketGroups)[number]["id"];
+const ticketGroups = [
+  { id: "regular", tier: "regular", label: "Dorosły" },
+  { id: "child-0-3", tier: "free", label: "Dziecko – 0–3 lat" },
+  { id: "school", tier: "reduced", label: "Dziecko 4–18 lat" },
+  { id: "student", tier: "reduced", label: "Student" },
+  { id: "pension", tier: "reduced", label: "Senior" },
+  { id: "disability", tier: "reduced", label: "Osoby z niepełnosprawnością" },
+  { id: "family", tier: "special", label: "Rodzina 2 + 2" },
+  { id: "group", tier: "special", label: `Grupowy (min. ${groupMinimum} os.)` },
+] as const;
+
+type TicketGroup = (typeof ticketGroups)[number];
+export type TicketGroupId = TicketGroup["id"];
 export type TicketCounts = Partial<Record<TicketGroupId, number>>;
 export type TicketSelection = {
-  product: TicketProductId | "";
+  product: keyof typeof ticketProducts | "";
   counts: TicketCounts;
   removedParticipants: number;
 };
@@ -36,45 +36,93 @@ export const initialTicketSelection: TicketSelection = {
   removedParticipants: 0,
 };
 
-export function getTicketGroups(productId: TicketSelection["product"]) {
+function getRates(
+  productId: TicketSelection["product"],
+): readonly PublishedRate[] {
   const product: TicketProduct | undefined = productId
     ? ticketProducts[productId]
     : undefined;
-  const minimumAge = Math.max(
-    0,
-    ...(product?.includes ?? []).map((id) => {
-      const age = attractions[id].age;
-      return age.status === "confirmed" ? age.minimumAge : 0;
-    }),
-  );
+  return product?.pricing.status === "reference-only"
+    ? product.pricing.rates
+    : [];
+}
 
-  const rates =
-    product?.pricing.status === "reference-only" ? product.pricing.rates : [];
-  const hasPackageRates = rates.some((rate) => rate.group);
+function usesFreeEntryRule(productId: TicketSelection["product"]) {
+  const product: TicketProduct | undefined = productId
+    ? ticketProducts[productId]
+    : undefined;
+  return (
+    product &&
+    product.includes.every((id) => {
+      const age = attractions[id].age;
+      return age.status !== "confirmed" || age.minimumAge < 3;
+    })
+  );
+}
+
+function matchesGroup(rate: PublishedRate, group: TicketGroup) {
+  return rate.group
+    ? rate.group === group.id
+    : rate.tier === group.tier && group.tier !== "free";
+}
+
+export function getTicketGroups(
+  productId: TicketSelection["product"],
+  date = "",
+) {
+  const rates = getRates(productId);
+  const weekday = getVisitWeekday(date);
+  if (!productId) return ticketGroups.filter(({ id }) => id === "regular");
   return ticketGroups.filter((group) => {
-    if (packageGroups.some(({ id }) => id === group.id))
-      return rates.some((rate) => rate.group === group.id);
-    if (hasPackageRates && ["companion", "companion-under-sixteen"].includes(group.id))
-      return false;
-    return !("underAge" in group) || group.underAge > minimumAge;
+    if (group.id === "child-0-3" && usesFreeEntryRule(productId)) return true;
+    return rates.some(
+      (rate) =>
+        matchesGroup(rate, group) &&
+        (!rate.verifiedDate ||
+          (weekday !== null && rate.verifiedDate === date)) &&
+        (weekday === null || !rate.weekdays || rate.weekdays.includes(weekday)),
+    );
   });
 }
+
+const participantsPerUnit = (id: TicketGroupId) => (id === "family" ? 4 : 1);
 
 export function selectTicketProduct(
   state: TicketSelection,
   product: TicketSelection["product"],
+  date = "",
 ): TicketSelection {
-  if (state.product === product) return state;
-
   const counts = { ...state.counts };
-  const allowed = new Set(getTicketGroups(product).map(({ id }) => id));
+  const allowed = new Set(getTicketGroups(product, date).map(({ id }) => id));
   let removedParticipants = 0;
   for (const { id } of ticketGroups) {
     if (allowed.has(id)) continue;
-    removedParticipants += counts[id] ?? 0;
+    removedParticipants += (counts[id] ?? 0) * participantsPerUnit(id);
     delete counts[id];
   }
   return { product, counts, removedParticipants };
+}
+
+export function changeTicketQuantity(
+  state: TicketSelection,
+  id: TicketGroupId,
+  change: 1 | -1,
+  date = "",
+) {
+  if (!getTicketGroups(state.product, date).some((group) => group.id === id))
+    return state;
+  const count = state.counts[id] ?? 0;
+  const next =
+    id === "group" && count <= groupMinimum
+      ? change === -1
+        ? 0
+        : Math.max(groupMinimum, count + 1)
+      : Math.max(0, count + change);
+  return {
+    ...state,
+    counts: { ...state.counts, [id]: next },
+    removedParticipants: 0,
+  };
 }
 
 export function getVisitWeekday(date: string): Weekday | null {
@@ -93,17 +141,11 @@ export function getVisitWeekday(date: string): Weekday | null {
 }
 
 export type TicketLine = {
-  tier: TicketTier;
-  group?: TicketGroupId;
-  label?: string;
+  id: TicketGroupId;
+  label: string;
   count: number;
-  unitPriceGrosz: number;
-  subtotalGrosz: number;
-};
-
-type QuoteBase = {
-  participantCount: number;
-  referenceRates: readonly PublishedRate[];
+  unitPriceGrosz: number | null;
+  subtotalGrosz: number | null;
 };
 
 type QuoteProblem =
@@ -112,16 +154,14 @@ type QuoteProblem =
   | "invalid-date"
   | "no-participants"
   | "ineligible-participants"
-  | "unpaired-companions"
   | "needs-child-guardian"
   | "group-minimum"
   | "missing-rate";
 
-export type TicketQuote = QuoteBase &
-  (
-    | { status: "estimate"; lines: readonly TicketLine[]; totalGrosz: number }
-    | { status: QuoteProblem }
-  );
+export type TicketQuote = {
+  participantCount: number;
+  lines: readonly TicketLine[];
+} & ({ status: "estimate"; totalGrosz: number } | { status: QuoteProblem });
 
 export function calculateTickets(
   productId: TicketSelection["product"],
@@ -129,33 +169,13 @@ export function calculateTickets(
   counts: TicketCounts,
 ): TicketQuote {
   const weekday = getVisitWeekday(date);
-  const product: TicketProduct | undefined = productId
-    ? ticketProducts[productId]
-    : undefined;
-  const rates =
-    product?.pricing.status === "reference-only" ? product.pricing.rates : [];
-  const applicableRates = rates.filter(
-    (rate) =>
-      (!rate.verifiedDate || rate.verifiedDate === date) &&
-      (weekday === null || !rate.weekdays || rate.weekdays.includes(weekday)),
-  );
-  const groups = getTicketGroups(productId);
-  const tierCounts: Record<TicketTier, number> = {
-    regular: 0,
-    reduced: 0,
-    free: 0,
-  };
-  for (const { id, tier } of groups)
-    tierCounts[tier] += (counts[id] ?? 0) * (id === "family" ? 4 : 1);
-
-  const participantCount = Object.values(tierCounts).reduce(
-    (sum, count) => sum + count,
+  const groups = getTicketGroups(productId, date);
+  const selected = groups.filter(({ id }) => (counts[id] ?? 0) > 0);
+  const participantCount = selected.reduce(
+    (total, { id }) => total + (counts[id] ?? 0) * participantsPerUnit(id),
     0,
   );
-  const base = {
-    participantCount,
-    referenceRates: applicableRates.length ? applicableRates : rates,
-  };
+  const base = { participantCount, lines: [] };
   const allowed = new Set(groups.map(({ id }) => id));
   if (
     ticketGroups.some(({ id }) => {
@@ -168,69 +188,64 @@ export function calculateTickets(
     })
   )
     return { ...base, status: "ineligible-participants" };
-  if (!product) return { ...base, status: "choose-product" };
-  const companions =
-    (counts.companion ?? 0) + (counts["companion-under-sixteen"] ?? 0);
-  if (companions > participantCount - companions)
-    return { ...base, status: "unpaired-companions" };
-  if (participantCount > 0 && participantCount === (counts["under-three"] ?? 0) + (counts["child-0-3"] ?? 0))
-    return { ...base, status: "needs-child-guardian" };
+  if (!productId) return { ...base, status: "choose-product" };
   if (!date) return { ...base, status: "choose-date" };
   if (weekday === null) return { ...base, status: "invalid-date" };
   if (participantCount === 0) return { ...base, status: "no-participants" };
-
-  const lines: TicketLine[] = [];
-  if ((counts.group ?? 0) > 0 && (counts.group ?? 0) < 15)
+  if (
+    (counts["child-0-3"] ?? 0) > 0 &&
+    !(
+      counts.regular ||
+      counts.pension ||
+      counts.family ||
+      counts.student ||
+      counts.disability ||
+      counts.group
+    )
+  )
+    return { ...base, status: "needs-child-guardian" };
+  if (counts.group && counts.group < groupMinimum)
     return { ...base, status: "group-minimum" };
 
-  for (const { id, tier, label } of groups) {
-    const count = counts[id] ?? 0;
-    if (count === 0) continue;
-    const rate = applicableRates.find((candidate) => candidate.group === id);
-    if (!rate) {
-      if (packageGroups.some((group) => group.id === id))
-        return { ...base, status: "missing-rate" };
-      continue;
-    }
-
-    tierCounts[tier] -= count * (id === "family" ? 4 : 1);
-    lines.push({
-      tier,
-      group: id,
-      label,
-      count,
-      unitPriceGrosz: rate.amountGrosz,
-      subtotalGrosz: count * rate.amountGrosz,
-    });
-  }
-  for (const tier of ["regular", "reduced", "free"] as const) {
-    const count = tierCounts[tier];
-    if (count === 0) continue;
-
-    const eligible = applicableRates.filter((rate) => rate.tier === tier && !rate.group);
-    const specific = eligible.filter((rate) => rate.weekdays);
-    const matching = specific.length > 0 ? specific : eligible;
+  const rates = getRates(productId).filter(
+    (rate) =>
+      (!rate.verifiedDate || rate.verifiedDate === date) &&
+      (!rate.weekdays || rate.weekdays.includes(weekday)),
+  );
+  const lines = selected.map((group) => {
+    const count = counts[group.id] ?? 0;
+    const matches = rates.filter((rate) => matchesGroup(rate, group));
+    const rate =
+      matches.find((rate) => rate.group && rate.verifiedDate) ??
+      matches.find((rate) => rate.group && rate.weekdays) ??
+      matches.find((rate) => rate.group) ??
+      matches.find((rate) => rate.weekdays) ??
+      matches[0];
     const unitPriceGrosz =
-      tier === "free"
+      rate?.amountGrosz ??
+      (group.id === "child-0-3" &&
+      usesFreeEntryRule(productId) &&
+      ticketRules.eligibility.some(({ id }) => id === "under-three")
         ? 0
-        : matching.length === 1
-          ? matching[0].amountGrosz
-          : undefined;
-
-    if (unitPriceGrosz === undefined)
-      return { ...base, status: "missing-rate" };
-    lines.push({
-      tier,
+        : null);
+    return {
+      id: group.id,
+      label: group.label,
       count,
       unitPriceGrosz,
-      subtotalGrosz: count * unitPriceGrosz,
-    });
-  }
+      subtotalGrosz: unitPriceGrosz === null ? null : count * unitPriceGrosz,
+    };
+  });
 
+  if (lines.some((line) => line.subtotalGrosz === null))
+    return { status: "missing-rate", participantCount, lines };
   return {
-    ...base,
     status: "estimate",
+    participantCount,
     lines,
-    totalGrosz: lines.reduce((total, line) => total + line.subtotalGrosz, 0),
+    totalGrosz: lines.reduce(
+      (total, line) => total + (line.subtotalGrosz ?? 0),
+      0,
+    ),
   };
 }

@@ -1,5 +1,4 @@
 import { Minus, Plus } from "lucide-react";
-import { useState } from "react";
 import { landingCopy } from "@/data/landing-copy";
 import { campaignTiming, ticketProducts } from "@/data/offer";
 import {
@@ -11,33 +10,37 @@ import {
 } from "@/features/ticket-calculator/ticket-calculator";
 import { TicketSummary } from "./ticket-summary";
 
-const tiers = [
-  { id: "regular", label: "Normalne" },
-  { id: "reduced", label: "Ulgowe" },
-  { id: "free", label: "Bezpłatne" },
-] as const;
+const tierLabels = {
+  regular: "Normalny",
+  reduced: "Ulgowy",
+  free: "Bezpłatny",
+  special: "Specjalny",
+};
 
 type ExpeditionFieldsProps = {
   selection: TicketSelection;
+  date: string;
+  onChangeDate: (date: string) => void;
   onChooseProduct: (product: TicketSelection["product"]) => void;
   onChangeCount: (id: TicketGroupId, change: 1 | -1) => void;
 };
 
 export function ExpeditionFields({
   selection,
+  date,
+  onChangeDate,
   onChooseProduct,
   onChangeCount,
 }: ExpeditionFieldsProps) {
-  const [date, setDate] = useState("");
   const { product, counts, removedParticipants } = selection;
   const selectedProduct = product ? ticketProducts[product] : undefined;
   const copy = landingCopy.expedition;
-  const rules = getTicketGroups(product);
+  const rules = getTicketGroups(product, date);
   const quote = calculateTickets(product, date, counts);
   const dateIsInvalid = date !== "" && getVisitWeekday(date) === null;
   const removalNotice =
     removedParticipants > 0
-      ? `Usunięto z kalkulacji uczestników poniżej 3 lat: ${removedParticipants}.`
+      ? `Usunięto z kalkulacji uczestników spoza dostępnych taryf: ${removedParticipants}.`
       : "";
 
   return (
@@ -71,7 +74,7 @@ export function ExpeditionFields({
                 min={campaignTiming.startDate}
                 max={campaignTiming.endDate}
                 value={date}
-                onChange={(event) => setDate(event.currentTarget.value)}
+                onChange={(event) => onChangeDate(event.currentTarget.value)}
                 aria-describedby={
                   dateIsInvalid ? "expedition-date-error" : undefined
                 }
@@ -90,46 +93,49 @@ export function ExpeditionFields({
         )}
         <fieldset className="participant-fields">
           <legend>{copy.participantsLabel}</legend>
-          {tiers.map(({ id: tier, label: tierLabel }) => {
-            const groups = rules.filter((group) => group.tier === tier);
-            if (!groups.length) return null;
-            return (
-              <div key={tier} className="participant-band">
-                <p>{tierLabel}</p>
-                <div className="participant-list">
-                  {groups.map(({ id, label }) => (
-                    <div className="participant" key={id}>
-                      <span id={`participant-${id}`}>{label}</span>
-                      <div
-                        className="stepper"
-                        role="group"
-                        aria-labelledby={`participant-${id}`}
-                      >
-                        <button
-                          aria-label={`Zmniejsz liczbę: ${label}`}
-                          type="button"
-                          disabled={!counts[id]}
-                          onClick={() => onChangeCount(id, -1)}
-                        >
-                          <Minus size={16} aria-hidden="true" />
-                        </button>
-                        <output aria-label={`Liczba: ${label}`} aria-live="off">
-                          {counts[id] ?? 0}
-                        </output>
-                        <button
-                          aria-label={`Zwiększ liczbę: ${label}`}
-                          type="button"
-                          onClick={() => onChangeCount(id, 1)}
-                        >
-                          <Plus size={16} aria-hidden="true" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+          <div className="participant-list">
+            {rules.map(({ id, label, tier }) => (
+              <div className="participant" key={id}>
+                <span>
+                  <span id={`participant-${id}`}>{label}</span>
+                  {id === "child-0-3" && (
+                    <small className="participant-age">
+                      {selectedProduct?.includes.some(
+                        (attraction) => attraction === "cinema",
+                      )
+                        ? "Tylko dla 3-latków"
+                        : "Przed ukończeniem 3 lat"}
+                    </small>
+                  )}
+                </span>
+                <span className="participant-tier">{tierLabels[tier]}</span>
+                <div
+                  className="stepper"
+                  role="group"
+                  aria-labelledby={`participant-${id}`}
+                >
+                  <button
+                    aria-label={`Zmniejsz liczbę: ${label}`}
+                    type="button"
+                    disabled={!counts[id]}
+                    onClick={() => onChangeCount(id, -1)}
+                  >
+                    <Minus size={16} aria-hidden="true" />
+                  </button>
+                  <output aria-label={`Liczba: ${label}`} aria-live="off">
+                    {counts[id] ?? 0}
+                  </output>
+                  <button
+                    aria-label={`Zwiększ liczbę: ${label}`}
+                    type="button"
+                    onClick={() => onChangeCount(id, 1)}
+                  >
+                    <Plus size={16} aria-hidden="true" />
+                  </button>
                 </div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </fieldset>
       </div>
       <TicketSummary
