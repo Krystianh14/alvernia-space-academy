@@ -21,12 +21,21 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Zatwierdzić projekt wizualny V1 i zapisać [link do Figmy](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0).
 - [x] Zatwierdzić uzgodnione zmiany wyboru ekspedycji; implementacja w #10, kontrola wizualna w #12. Plik Figma pozostaje bez zmian.
 
-## M03 — Środowisko
+## M03 — Środowisko (w toku)
 - [x] Repozytorium i dokumentacja startowa.
-- [ ] Zainicjalizować Next.js App Router + TS.
-- [ ] Tailwind, Motion i Lucide.
-- [ ] Zweryfikować i włączyć trzy zestawy narzędzi Codexa.
-- [ ] ESLint, Prettier, skrypty.
+- [x] Zatwierdzić decyzje techniczne M03-01.
+- [x] Next.js App Router + TS, instalacja i build potwierdzone.
+- [x] Tailwind, Motion, GSAP i Lucide — zależności zainstalowane.
+- [x] UI/UX Pro Max: 7 skilli i działająca wyszukiwarka.
+- [x] Emil Kowalski Skills: 22 skille.
+- [x] Gstack full global, działające narzędzia z checkoutu; ograniczenia opisane w SETUP.md.
+- [x] Wykrycie i próbne zadanie trzech zestawów; koordynacja w AGENTS.md. Ograniczenia pełnej weryfikacji i wykonawczego QA opisane w SETUP.md.
+- [x] Pierwsza lokalna instalacja i commit package-lock.json; potwierdzony build na Node 26.11.1.
+- [x] Zatwierdzony standard Node.js 26 LTS (26.x) i aktualizacja deklaracji runtime.
+- [x] Node 26.15.0, npm 11.21.3, TS 6.0.3 i zaktualizowany lockfile.
+- [x] Lokalny lint, typecheck, format, build i smoke test (potwierdzenie autora).
+- [x] Udokumentować ograniczenia Gstack i tymczasowe odroczenie ESLint 10.
+- [x] Przegląd kodu i dokumentacji PR #19; status scalenia potwierdza [Pull Request #19](https://github.com/Krystianh14/alvernia-space-academy/pull/19).
 - [ ] Vitest, Playwright i CI.
 
 ## M04 — Materiały i treści
