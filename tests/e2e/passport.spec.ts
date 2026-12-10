@@ -62,7 +62,10 @@ test("personalizes and downloads a private two-page passport, then resets", asyn
   const zoom = await page.getByLabel("Skala", { exact: true }).inputValue();
   const vertical = await page.getByLabel("Położenie w pionie").inputValue();
   await page.getByRole("button", { name: "Dalej" }).click();
-  const previewTab = page.getByRole("button", { name: "Podgląd paszportu" });
+  const previewTab = page.getByRole("button", {
+    name: "Podgląd paszportu",
+    exact: true,
+  });
   await previewTab.click();
   await expect(
     page.getByText("Wpisz imię lub pseudonim.", { exact: true }),
