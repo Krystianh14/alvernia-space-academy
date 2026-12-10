@@ -1,6 +1,6 @@
 # M04 — oferta i źródła
 
-Stan weryfikacji: 10.12.2026. Data 18.01–28.02.2027 jest terminem **autorskiej koncepcji**. Stawki z kart ofertowych służą wyłącznie jako wartości orientacyjne. W tym sprawdzeniu nie potwierdzono stawek i wolnych miejsc dla konkretnego dnia kampanii. FAQ operatora podaje, że rozkład wejść indywidualnych trafia do sprzedaży z miesięcznym wyprzedzeniem.
+Stan weryfikacji: 10.12.2026. Data 18.01–28.02.2027 jest terminem **autorskiej koncepcji**. Stawki z kart ofertowych służą wyłącznie jako wartości orientacyjne. Zweryfikowane taryfy dotyczą podanych poniżej seansów. Dostępność miejsc zmienia się w kasie. FAQ operatora podaje, że rozkład wejść indywidualnych trafia do sprzedaży z miesięcznym wyprzedzeniem.
 
 ## Produkty indywidualne
 
@@ -8,9 +8,21 @@ Stan weryfikacji: 10.12.2026. Data 18.01–28.02.2027 jest terminem **autorskiej
 | --- | --- | --- | --- |
 | Kino 360° | 1 seans | ok. 30 min, Explore trwa 27 min | 49 zł normalny, 39 zł ulgowy — karta atrakcji |
 | FILMWORLD | 1 trasa z przewodnikiem | 75 min | 79 zł normalny, 69 zł ulgowy — karta atrakcji |
-| FILMWORLD + Kino 360° | trasa i 1 seans | 75 min + ok. 30 min samych atrakcji; czas całego pakietu niepotwierdzony | brak zweryfikowanej ceny pakietu |
-| Roboty na Marsie i Kino 360° | Mars Colonization i 1 seans | ok. 120 min | strona główna podaje 139 zł/os. pon.–czw. i 159 zł/os. pt.–niedz.; nie opisuje taryfy dla tych kwot |
-| Roboty na Marsie, Kino 360° i FILMWORLD | trzy atrakcje, w tym 1 seans | ok. 180 min | brak zweryfikowanej ceny biletu na datę |
+| FILMWORLD + Kino 360° | trasa i 1 seans | 75 min + ok. 30 min samych atrakcji; czas całego pakietu niepotwierdzony | grudniowa cena orientacyjna 109 zł normalny, 99 zł ulgowy, 0 zł dzieci 0–3 |
+| Roboty na Marsie i Kino 360° | Mars Colonization i 1 seans | ok. 120 min | strona główna podaje 139 zł/os. pon.–czw. i 159 zł/os. pt.–niedz.; kasa potwierdza taryfę dorosłych w sprawdzonych terminach |
+| Roboty na Marsie, Kino 360° i FILMWORLD | trzy atrakcje, w tym 1 seans | ok. 180 min | 189 zł dorosły 25.01, 219 zł dorosły 23.01 |
+
+Ceny w złotych z ekranów wyboru biletów (czas lokalny). Dla rodziny podano cenę za 2+2, dla grupy cenę za osobę przy minimum 15 osobach.
+
+| Pakiet i termin | Dorosły | 0–3 lata | 4–18 lat | Student | Senior | Osoba z niepełnosprawnością | Rodzina 2+2 | Grupa 15+ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| FILMWORLD + Kino, 14.12.2026 15:00 i 19.12.2026 10:15 | 109 | 0 | 99 | 99 | 99 | 99 | — | — |
+| Mars + Kino, 20.01.2027 18:00 | 139 | — | 119 | 129 | 119 | 119 | 436 | 119 |
+| Mars + Kino, 24.01.2027 12:30 | 159 | 0 | 139 | 149 | 139 | 139 | 496 | 139 |
+| Wszystkie trzy, 23.01.2027 16:30 | 219 | 0 | 169 | 179 | 169 | 169 | 628 | 169 |
+| Wszystkie trzy, 25.01.2027 17:30 | 189 | 0 | 139 | 149 | 139 | 139 | 480 | 139 |
+
+Kreska oznacza taryfę niewidoczną na danym ekranie. W grudniu kasa rozdziela dzieci 4–13 i młodzież 14–18, obie kategorie po 99 zł. Przy wycenie ferii dla FILMWORLD + Kino wyświetl opis „Cena orientacyjna na podstawie cennika z grudnia 2026”. Taryfy styczniowe pochodzą z czterech zrzutów oficjalnej kasy przekazanych przez autora projektu.
 
 Źródła: [oficjalna kasa](https://bilety.alverniaplanet.com/rezerwacja/wydarzenie.html?d=3), [strona główna](https://alverniaplanet.com/), [Kino 360°](https://alverniaplanet.com/atrakcje/kino-360), [FILMWORLD](https://alverniaplanet.com/atrakcje/filmworld), [Mars Colonization](https://alverniaplanet.com/mars-colonization).
 
