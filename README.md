@@ -53,6 +53,8 @@ Tryb obserwowania zmian uruchomisz poleceniem `npm run test:watch`. Raport HTML 
 - [Roadmapa](docs/ROADMAP.md)
 - [Wymagania](docs/REQUIREMENTS.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
+- [Oferta i źródła](docs/OFFER.md)
+- [Rejestr grafiki](docs/ASSETS.md)
 - [Architektura](docs/ARCHITECTURE.md)
 - [Kryteria akceptacji](docs/ACCEPTANCE_CRITERIA.md)
 - [Paszport](docs/PASSPORT.md)
