@@ -13,3 +13,11 @@ Przewidziane: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (UX/UI), h
 
 ## Zatwierdzony workflow M03
 npm, Node.js 22 LTS jako baza, Next.js App Router i feature-based. Motion + GSAP: wybierz właściwe narzędzie do danego efektu, nie dubluj animacji. Kod i nazwy techniczne EN, treści i dokumentacja PL. Pracuj na feature branches, otwieraj PR do main, nie scalaj przed review. Nie zamykaj #4 przed lockfile i zweryfikowanym buildem. Instrukcja lokalna: docs/SETUP.md.
+
+## Pełna integracja narzędzi Codexa (zatwierdzona)
+Zainstaluj lokalnie komplet skilli i wymaganych zasobów przeznaczonych dla Codexa z każdego z trzech repozytoriów. Stosuj oficjalne instrukcje dla aktualnej wersji, sprawdź licencje, skrypty i zależności przed wykonaniem. Nie kopiuj pełnych repozytoriów do aplikacji Next.js ani nie dodawaj ich jako produkcyjnych zależności. Nie nadpisuj istniejących konfiguracji bez sprawdzenia. W razie kolizji nazw skilli zachowaj oba źródła i udokumentuj rozstrzygnięcie.
+- gstack: plan i kryteria akceptacji przed implementacją, review i QA po zmianach; nie zezwalaj automatycznie na merge, deploy lub operacje poza zakresem.
+- UI/UX Pro Max: przed projektowaniem/implementacją UI i podczas audytu; zachowaj zaakceptowaną Figmę.
+- Emil Kowalski Skills: przed implementacją animacji i mikrointerakcji, przy ich przeglądzie.
+- Używaj odpowiednich skilli do konkretnego zadania, nie uruchamiaj wszystkich bez potrzeby. Weryfikuj wyniki samodzielnie; nie podawaj skilli jako użytych, jeśli nie zostały rzeczywiście załadowane.
+- Zapisz wersje/commity, listę dostępnych skilli, sposób ich odkrycia przez Codexa i wyniki próbnego zadania (bez prywatnych ścieżek/sekretów). Braki lub niekompatybilność odnotuj i uzgodnij przed zamknięciem #4.

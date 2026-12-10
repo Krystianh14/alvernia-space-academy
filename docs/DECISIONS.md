@@ -16,3 +16,5 @@
 - Codex i lokalne VS Code; Vercel po zgodzie na publikację.
 - Kod EN, treści strony PL, dokumentacja PL.
 - Node.js 22 LTS jako robocza baza środowiska; wersje zależności utrwalić po instalacji npm. Vitest, Playwright i CI w #5.
+
+- Zatwierdzono pełną lokalną instalację wszystkich funkcjonalności trzech zestawów kompatybilnych z Codexem; nie dodajemy ich jako zależności produkcyjnych. Weryfikacja wykrycia i próba współpracy są wymagane przed zamknięciem #4.

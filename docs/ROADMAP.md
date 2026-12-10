@@ -26,7 +26,10 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Zatwierdzić decyzje techniczne M03-01.
 - [ ] Zainicjalizować Next.js App Router + TS; szkielet na gałęzi feature/M03-01-project-setup, instalacja i build do weryfikacji.
 - [ ] Tailwind, Motion, GSAP i Lucide.
-- [ ] Zweryfikować i włączyć trzy zestawy narzędzi Codexa.
+- [ ] Pełna lokalna instalacja skilli i zasobów UI/UX Pro Max dla Codexa.
+- [ ] Pełna lokalna instalacja skilli i zasobów Emil Kowalski Skills dla Codexa.
+- [ ] Pełna lokalna instalacja skilli i zasobów gstack dla Codexa.
+- [ ] Weryfikacja wykrycia, wersji i kompletności skilli oraz próbne zadanie sprawdzające współpracę; koordynacja w AGENTS.md.
 - [ ] ESLint, Prettier, skrypty, npm install i package-lock.json.
 - [ ] Lokalny lint, typecheck, format, build, smoke test i PR.
 - [ ] Vitest, Playwright i CI.
