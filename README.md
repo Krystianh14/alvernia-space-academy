@@ -13,7 +13,7 @@ Autorska koncepcja sezonowej kampanii Alvernia Planet, przygotowywana w ramach z
 Next.js App Router, TypeScript, Tailwind CSS, Motion, GSAP, Lucide, Vitest, Playwright; planowane wdrożenie Vercel.
 
 ## Stan
-Koncepcja oraz [projekt wizualny Figma V1](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) zatwierdzone wraz z uzgodnionymi zmianami wyboru ekspedycji, które zostaną wykonane bezpośrednio w Next.js. Dynamiczne odliczanie dni w Hero zaplanowano na etap implementacji. M03-01: szkielet aplikacji i środowisko zweryfikowane lokalnie przez autora na Node 26.15.0, npm 11.21.3, Next.js 16.5.1 i TypeScript 6.0.3. Potwierdzono npm ci, lint, typecheck, format:check, build i uruchomienie produkcyjne (potwierdzenie autora). Lockfile zapisany; trzy zestawy skilli zainstalowane, próba współpracy zaliczona na poziomie planowania, ograniczenia wykonawcze Gstack opisano w docs/SETUP.md. Testy automatyczne i CI pozostają w #5. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
+Koncepcja oraz [projekt wizualny Figma V1](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) zatwierdzone wraz z uzgodnionymi zmianami wyboru ekspedycji, które zostaną wykonane bezpośrednio w Next.js. Dynamiczne odliczanie dni w Hero zaplanowano na etap implementacji. M03-01: szkielet aplikacji i środowisko zweryfikowane lokalnie przez autora na Node 26.15.0, npm 11.21.3, Next.js 16.5.1 i TypeScript 6.0.3. Potwierdzono npm ci, lint, typecheck, format:check, build i uruchomienie produkcyjne (potwierdzenie autora). Lockfile zapisany; trzy zestawy skilli zainstalowane, próba współpracy zaliczona na poziomie planowania, ograniczenia wykonawcze Gstack opisano w docs/SETUP.md. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
 
 ## Uruchomienie lokalne (M03-01)
 Wymagany Node.js 26 LTS i npm, Git oraz VS Code. Instalacja z zapisanego lockfile:
@@ -35,6 +35,20 @@ npm run start
 ```
 
 Sprawdź stronę produkcyjną lokalnie. Po świadomej aktualizacji zależności zapisuj package.json i package-lock.json razem. Nie publikuj bez zgody. Szczegóły integracji narzędzi: [M03-01](docs/SETUP.md).
+
+## Testy (M03-02)
+
+Po `npm ci` uruchom:
+
+```bash
+npm test
+npm run test:watch
+npm run test:coverage
+npx playwright install chromium
+npm run test:e2e
+```
+
+Raport HTML pokrycia jest dostępny w `coverage/index.html`. Playwright uruchamia serwer na `127.0.0.1:3100` i sprawdza stronę w Chromium na desktopie oraz przy mobilnej szerokości 320 px. GitHub Actions uruchamia E2E po produkcyjnym buildzie.
 
 ## Dokumentacja
 - [Roadmapa](docs/ROADMAP.md)
