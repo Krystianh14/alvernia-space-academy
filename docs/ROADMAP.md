@@ -85,18 +85,20 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Weryfikacja przy 320, 390, 768, 1024, 1440 i 1920 px, łącznie z trzema silnikami, dotykiem, wyrównaniem formularzy oraz pomiarem płynności.
 - [Raport, zrzuty i wyniki M07](MOTION.md).
 
-## M08 — Paszport odkrywcy (dopiero po M05–M07)
-- [ ] Projekt dokumentu i układu druku.
-- [ ] Projekt kreatora.
-- [ ] Upload zdjęcia.
-- [ ] Kamera, zgody przeglądarki i fallback.
-- [ ] Kadrowanie i nakładki.
-- [ ] Pseudonim i motyw.
-- [ ] Podgląd na żywo.
-- [ ] PDF i druk.
-- [ ] Pola na fizyczne pieczątki.
-- [ ] Tryb stanowiska: reset i zwolnienie kamery.
-- [ ] Test prywatności i błędów.
+## M08 — Paszport odkrywcy
+- [x] Projekt dokumentu i układu druku.
+- [x] Projekt kreatora.
+- [x] Upload zdjęcia.
+- [x] Kamera, zgody przeglądarki i fallback.
+- [x] Kadrowanie i nakładki.
+- [x] Pseudonim i motyw.
+- [x] Podgląd na żywo.
+- [x] PDF i druk.
+- [x] Pola na fizyczne pieczątki.
+- [x] Tryb stanowiska: reset i zwolnienie kamery.
+- [x] Test prywatności i błędów.
+- [ ] Fizyczny wydruk próbny i złożenie na docelowej drukarce.
+- [Specyfikacja i weryfikacja M08](PASSPORT.md).
 
 ## M09 — QA i wydanie
 - [ ] Testy jednostkowe.

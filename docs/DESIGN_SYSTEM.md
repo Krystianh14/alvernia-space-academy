@@ -11,3 +11,7 @@ Rozbudowany efekt WOW: warstwowy Hero, trasa ekspedycji, odsłanianie fotografii
 Prawdziwe zdjęcia + autorskie wizualizacje AI, udokumentowane prawa i źródła. Nie przedstawiać AI jako autentycznej fotografii obiektu.
 ## Zatwierdzony projekt V1
 [Figma](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) — akceptacja autora wraz z uzgodnionymi zmianami wyboru ekspedycji. Poprawki będą wykonane w Next.js; kontrola responsywności pozostaje otwarta.
+
+## Interpunkcja nagłówków
+
+Nagłówki H1, H2 i H3 zapisujemy bez końcowej kropki, także w danych treści i kreatorze paszportu. Pytania zachowują znak zapytania. Interpunkcja opisów i odpowiedzi FAQ wynika z ich treści.

@@ -22,7 +22,7 @@ export function Family() {
           <SectionHeading
             id="family-title"
             label="Dla rodziców"
-            title="Razem pod jedną kopułą."
+            title="Razem pod jedną kopułą"
           />
           <ul className="family-benefits">
             {landingCopy.family.benefits.map(({ title, body }) => (

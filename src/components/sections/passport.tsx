@@ -1,3 +1,4 @@
+import { PassportCreator } from "@/features/passport/passport-creator";
 import Image from "next/image";
 import { Fingerprint } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -40,6 +41,7 @@ export function Passport() {
           <p className="form-note">{stampNote}</p>
         </div>
       </div>
+      <PassportCreator />
     </section>
   );
 }

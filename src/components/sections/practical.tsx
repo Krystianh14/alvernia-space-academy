@@ -19,7 +19,7 @@ export function Practical() {
         <SectionHeading
           id="practical-title"
           label="Przed wyjazdem"
-          title="Informacje praktyczne."
+          title="Informacje praktyczne"
         />
         <div className="practical-grid">
           <div className="practical-items">
