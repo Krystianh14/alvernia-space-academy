@@ -174,7 +174,23 @@ type DatedPricing =
     }
   | { status: "not-verified"; source: "booking" };
 
+type BookingSession = {
+  startsAtLocal: string;
+  // Kwoty z kasy w groszach. family2Plus2 obejmuje całą rodzinę.
+  pricesGrosz: {
+    adult: number;
+    child0To3?: number;
+    child4To18: number;
+    student: number;
+    senior: number;
+    disability: number;
+    family2Plus2?: number;
+    group15PlusPerPerson?: number;
+  };
+};
+
 type TicketProduct = {
+  verifiedSessions?: readonly BookingSession[];
   name: string;
   includes: readonly AttractionId[];
   durationMinutes: number | null;
@@ -213,14 +229,72 @@ export const ticketProducts = {
     sources: ["filmworld", "booking"],
   },
   filmworldAndCinema: {
+    verifiedSessions: [
+      {
+        startsAtLocal: "2026-12-14T15:00",
+        pricesGrosz: {
+          adult: 10900,
+          child0To3: 0,
+          child4To18: 9900,
+          student: 9900,
+          senior: 9900,
+          disability: 9900,
+        },
+      },
+      {
+        startsAtLocal: "2026-12-19T10:15",
+        pricesGrosz: {
+          adult: 10900,
+          child0To3: 0,
+          child4To18: 9900,
+          student: 9900,
+          senior: 9900,
+          disability: 9900,
+        },
+      },
+    ],
     name: "FILMWORLD + Kino 360°",
     includes: ["filmworld", "cinema"],
     durationMinutes: null,
     publishedSequence: ["filmworld", "cinema"],
-    pricing: { status: "not-verified", source: "booking" },
+    pricing: {
+      status: "reference-only",
+      source: "booking",
+      rates: [
+        { tier: "regular", amountGrosz: 10900 },
+        { tier: "reduced", amountGrosz: 9900 },
+      ],
+    },
     sources: ["booking"],
   },
   marsAndCinema: {
+    verifiedSessions: [
+      {
+        startsAtLocal: "2027-01-20T18:00",
+        pricesGrosz: {
+          adult: 13900,
+          child4To18: 11900,
+          student: 12900,
+          senior: 11900,
+          disability: 11900,
+          family2Plus2: 43600,
+          group15PlusPerPerson: 11900,
+        },
+      },
+      {
+        startsAtLocal: "2027-01-24T12:30",
+        pricesGrosz: {
+          adult: 15900,
+          child0To3: 0,
+          child4To18: 13900,
+          student: 14900,
+          senior: 13900,
+          disability: 13900,
+          family2Plus2: 49600,
+          group15PlusPerPerson: 13900,
+        },
+      },
+    ],
     name: "Roboty na Marsie i Kino 360°",
     includes: ["mars", "cinema"],
     durationMinutes: 120,
@@ -229,13 +303,41 @@ export const ticketProducts = {
       status: "reference-only",
       source: "home",
       rates: [
-        { tier: "unspecified", amountGrosz: 13900, weekdays: [1, 2, 3, 4] },
-        { tier: "unspecified", amountGrosz: 15900, weekdays: [5, 6, 7] },
+        { tier: "regular", amountGrosz: 13900, weekdays: [1, 2, 3, 4] },
+        { tier: "regular", amountGrosz: 15900, weekdays: [5, 6, 7] },
       ],
     },
     sources: ["home", "booking", "mars"],
   },
   allAttractions: {
+    verifiedSessions: [
+      {
+        startsAtLocal: "2027-01-23T16:30",
+        pricesGrosz: {
+          adult: 21900,
+          child0To3: 0,
+          child4To18: 16900,
+          student: 17900,
+          senior: 16900,
+          disability: 16900,
+          family2Plus2: 62800,
+          group15PlusPerPerson: 16900,
+        },
+      },
+      {
+        startsAtLocal: "2027-01-25T17:30",
+        pricesGrosz: {
+          adult: 18900,
+          child0To3: 0,
+          child4To18: 13900,
+          student: 14900,
+          senior: 13900,
+          disability: 13900,
+          family2Plus2: 48000,
+          group15PlusPerPerson: 13900,
+        },
+      },
+    ],
     name: "Roboty na Marsie, Kino 360° i FILMWORLD",
     includes: ["mars", "cinema", "filmworld"],
     durationMinutes: 180,
@@ -289,6 +391,6 @@ export const campaignTiming = {
   endDate: "2027-02-28",
   timeZone: visitInformation.timeZone,
   status: "concept",
-  dateSpecificPricesVerified: false,
+  dateSpecificPricesVerified: false, // Dotyczy pełnego zakresu kampanii.
   availabilityVerified: false,
 } as const;
