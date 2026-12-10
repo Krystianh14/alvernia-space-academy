@@ -13,7 +13,7 @@ Autorska koncepcja sezonowej kampanii Alvernia Planet, przygotowywana w ramach z
 Next.js App Router, TypeScript, Tailwind CSS, Motion, Lucide, Vitest, Playwright; planowane wdrożenie Vercel.
 
 ## Stan
-Koncepcja zatwierdzona; projekt Figma w toku. Kod aplikacji nie został jeszcze zainicjalizowany. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
+Koncepcja oraz [projekt wizualny Figma V1](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) zatwierdzone z wyjątkiem sekcji wyboru ekspedycji, która wymaga dopracowania. Dynamiczne odliczanie dni w Hero zaplanowano na etap implementacji. Kod aplikacji nie został jeszcze zainicjalizowany. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
 
 ## Dokumentacja
 - [Roadmapa](docs/ROADMAP.md)

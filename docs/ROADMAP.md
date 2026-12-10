@@ -14,11 +14,12 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Wstępny design system.
 - [x] Wstępny wireframe.
 - [x] Pierwszy projekt Figma.
-- [ ] Dopracować Hero i nawigację: usunąć zbędny napis daty/lokalizacji, poprawić łamanie nagłówka; uprościć nazwę akademii.
-- [ ] Dopracować sekcje misji i pozostałe treści.
-- [ ] Wybór ekspedycji: dropdown pakietu, prosty kalendarz, liczniki uczestników, równe odstępy.
+- [x] Zaakceptować Hero i nawigację V1 (decyzja autora; dynamiczne odliczanie w M05).
+- [x] Zaakceptować pozostałe sekcje V1 z wyjątkiem wyboru ekspedycji.
+- [ ] Wybór ekspedycji: dropdown pakietu, prosty kalendarz, liczniki uczestników według rzeczywistych grup taryfowych/ulgowych, równe odstępy.
 - [ ] Przygotować desktop, tablet i mobile.
-- [ ] Zatwierdzić projekt i zapisać link do Figmy.
+- [x] Zatwierdzić projekt wizualny V1 i zapisać [link do Figmy](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0).
+- [ ] Zatwierdzić poprawioną sekcję wyboru ekspedycji.
 
 ## M03 — Środowisko
 - [x] Repozytorium i dokumentacja startowa.
@@ -41,6 +42,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [ ] Tokeny design systemu i komponenty bazowe.
 - [ ] Nawigacja desktop/mobile.
 - [ ] Hero.
+- [ ] Dynamiczne odliczanie dni do rozpoczęcia ferii (Europe/Warsaw); po osiągnięciu 0 ukryć cały blok.
 - [ ] Wprowadzenie.
 - [ ] Trzy misje.
 - [ ] Sekcja promująca paszport (bez kreatora).
@@ -53,7 +55,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [ ] Planer rodzinnej wizyty.
 - [ ] Dropdown pakietów.
 - [ ] Kalendarz dnia wizyty.
-- [ ] Liczniki dorosłych i dzieci.
+- [ ] Liczniki uczestników według potwierdzonych grup taryfowych/ulgowych.
 - [ ] Logika cen zależna od danych i dnia.
 - [ ] Walidacja, stany błędów i brak danych.
 - [ ] Przekierowanie do oficjalnej kasy, bez płatności własnych.
