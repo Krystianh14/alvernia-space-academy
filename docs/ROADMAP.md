@@ -35,7 +35,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Node 26.15.0, npm 11.21.3, TS 6.0.3 i zaktualizowany lockfile.
 - [x] Lokalny lint, typecheck, format, build i smoke test (potwierdzenie autora).
 - [x] Udokumentować ograniczenia Gstack i tymczasowe odroczenie ESLint 10.
-- [ ] Review i merge PR #19.
+- [x] Przegląd kodu i dokumentacji PR #19; status scalenia potwierdza [Pull Request #19](https://github.com/Krystianh14/alvernia-space-academy/pull/19).
 - [ ] Vitest, Playwright i CI.
 
 ## M04 — Materiały i treści
