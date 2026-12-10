@@ -26,6 +26,7 @@ npm run dev
 Otwórz http://localhost:3000. Następnie zatrzymaj serwer i uruchom:
 
 ```bash
+npm run format
 npm run lint
 npm run typecheck
 npm run format:check
