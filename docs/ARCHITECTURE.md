@@ -1,8 +1,9 @@
-# Architektura — propozycja
-Next.js App Router / TypeScript / Tailwind / Motion / Lucide; Vitest, Playwright, Vercel. Wersje ustalić podczas bootstrapu i utrwalić lockfile.
+# Architektura — zatwierdzone założenia
+Next.js App Router / TypeScript / Tailwind / Motion / GSAP / Lucide; Vitest, Playwright, Vercel. npm, Node.js 22 LTS jako baza; wersje rozwiązać i utrwalić w package-lock.json po instalacji. Architektura feature-based, kod EN / strona i dokumentacja PL. Motion do animacji komponentów, GSAP do złożonych sekwencji i scroll; nie animować tej samej właściwości obydwoma bibliotekami. Sprzątać efekty i respektować reduced motion.
 ## Moduły
 - src/app: routing, layout, metadata i strona główna.
 - src/components: layout, UI, sekcje.
+- src/features/countdown: obliczanie dni i aktualizacja widoku.
 - src/features/visit-planner: reguły i UI planera.
 - src/features/ticket-calculator: czysta funkcja wyceny, formularz, walidacja.
 - src/features/passport: lokalne zdjęcie, kamera, crop, render, PDF/druk.

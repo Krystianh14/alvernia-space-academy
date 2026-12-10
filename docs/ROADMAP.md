@@ -21,12 +21,14 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Zatwierdzić projekt wizualny V1 i zapisać [link do Figmy](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0).
 - [x] Zatwierdzić uzgodnione zmiany wyboru ekspedycji; implementacja w #10, kontrola wizualna w #12. Plik Figma pozostaje bez zmian.
 
-## M03 — Środowisko
+## M03 — Środowisko (w toku)
 - [x] Repozytorium i dokumentacja startowa.
-- [ ] Zainicjalizować Next.js App Router + TS.
-- [ ] Tailwind, Motion i Lucide.
+- [x] Zatwierdzić decyzje techniczne M03-01.
+- [ ] Zainicjalizować Next.js App Router + TS; szkielet na gałęzi feature/M03-01-project-setup, instalacja i build do weryfikacji.
+- [ ] Tailwind, Motion, GSAP i Lucide.
 - [ ] Zweryfikować i włączyć trzy zestawy narzędzi Codexa.
-- [ ] ESLint, Prettier, skrypty.
+- [ ] ESLint, Prettier, skrypty, npm install i package-lock.json.
+- [ ] Lokalny lint, typecheck, format, build, smoke test i PR.
 - [ ] Vitest, Playwright i CI.
 
 ## M04 — Materiały i treści

@@ -10,3 +10,6 @@ Przewidziane: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (UX/UI), h
 - Nie wysyłaj danych paszportu, zdjęć ani pseudonimów poza przeglądarkę. Nie dodawaj zbędnej analityki.
 - Nie publikuj bez zgody; nie modyfikuj obcych repozytoriów ani nie commituj sekretów.
 - Po zmianie uruchom dostępne lint/typecheck/test/build, podaj wyniki i ograniczenia. Nie oznaczaj niewykonanych testów jako zaliczonych.
+
+## Zatwierdzony workflow M03
+npm, Node.js 22 LTS jako baza, Next.js App Router i feature-based. Motion + GSAP: wybierz właściwe narzędzie do danego efektu, nie dubluj animacji. Kod i nazwy techniczne EN, treści i dokumentacja PL. Pracuj na feature branches, otwieraj PR do main, nie scalaj przed review. Nie zamykaj #4 przed lockfile i zweryfikowanym buildem. Instrukcja lokalna: docs/SETUP.md.
