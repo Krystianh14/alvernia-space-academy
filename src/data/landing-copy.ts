@@ -9,7 +9,7 @@ export const landingCopy = {
       "Autorska koncepcja kampanii • proponowany termin: 18 stycznia – 28 lutego 2027",
     primaryAction: "Wybierz ekspedycję",
     secondaryAction: "Poznaj misje",
-    countdownLabel: "Do startu kampanii",
+    countdownLabel: "Do początku ferii pozostało",
     artCredit: "Wizualizacja koncepcyjna AI",
   },
   introduction: {
@@ -55,13 +55,13 @@ export const landingCopy = {
   },
   planner: {
     title: "Ułóż plan dla swojej załogi",
-    body: "Podaj czas na wizytę, wiek dzieci i to, co najbardziej was ciekawi. Zobaczysz propozycję atrakcji. Godzinę, kolejność i warunki udziału potwierdzisz u organizatora.",
+    body: "Podaj czas na wizytę, wiek najmłodszego uczestnika i to, co najbardziej was ciekawi. Zobaczysz propozycję atrakcji. Godzinę, kolejność i warunki udziału potwierdzisz u organizatora.",
     timeLabel: "Ile macie czasu?",
-    agesLabel: "Wiek dzieci",
+    agesLabel: "Wiek najmłodszego uczestnika",
     interestsLabel: "Co chcecie odkryć?",
     action: "Pokaż plan wizyty",
     emptyState:
-      "Nie znaleźliśmy planu dla tych ustawień. Zmień czas wizyty lub sprawdź atrakcje bezpośrednio u organizatora.",
+      "Nie znaleźliśmy planu dla tych ustawień. Wydłuż wizytę, wybierz inne zainteresowania lub zapytaj organizatora o atrakcje dla wieku dziecka.",
     agesUnverified:
       "Przed wyborem pakietu sprawdź warunki udziału najmłodszych u organizatora.",
   },
@@ -69,7 +69,7 @@ export const landingCopy = {
     title: "Wybierz ekspedycję",
     body: "Wybierz pakiet, planowany dzień i liczbę osób w odpowiednich taryfach. W kasie Alvernia Planet sprawdzisz aktualne terminy i ceny.",
     productLabel: "Pakiet",
-    dateLabel: "Planowany dzień wizyty",
+    dateLabel: "Dzień wizyty",
     participantsLabel: "Uczestnicy według taryfy",
     estimateLabel: "Koszt orientacyjny",
     estimateNote:

@@ -4,8 +4,7 @@ import { Hero } from "@/components/sections/hero";
 import { Introduction } from "@/components/sections/introduction";
 import { Missions } from "@/components/sections/missions";
 import { Family } from "@/components/sections/family";
-import { Planner } from "@/components/sections/planner";
-import { Expedition } from "@/components/sections/expedition";
+import { VisitTools } from "@/components/sections/visit-tools";
 import { Passport } from "@/components/sections/passport";
 import { Practical } from "@/components/sections/practical";
 import { Closing } from "@/components/sections/closing";
@@ -20,8 +19,7 @@ export default function Home() {
         <Missions />
         <Passport />
         <Family />
-        <Planner />
-        <Expedition />
+        <VisitTools />
         <Practical />
         <Closing />
       </main>

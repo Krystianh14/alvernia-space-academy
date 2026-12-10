@@ -331,11 +331,11 @@ main[tabindex="-1"]:focus {
     linear-gradient(
       90deg,
       #080d16 0%,
-      #080d16e8 16%,
-      #080d16a1 40%,
-      #080d1612 72%
+      #080d16b8 24%,
+      #080d1660 47%,
+      transparent 73%
     ),
-    linear-gradient(0deg, #080d16 0%, #080d1650 23%, transparent 58%);
+    linear-gradient(0deg, #080d16 0%, #080d1640 22%, transparent 57%);
 }
 .hero-inner {
   position: relative;
@@ -375,26 +375,37 @@ main[tabindex="-1"]:focus {
   margin-bottom: 27px;
 }
 .hero-countdown {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 9px;
+  column-gap: 12px;
+  row-gap: 4px;
   width: fit-content;
-  margin-top: 26px;
-  padding: 10px 12px;
-  background: #080d16bb;
-  border: 1px solid #e7b76a42;
-  border-radius: 5px;
-  color: var(--muted);
-  font-size: 0.78rem;
+  margin-top: 30px;
+  padding: 5px 16px;
+  border-inline-start: 2px solid var(--gold);
 }
+
+.hero-countdown-label {
+  color: #e1e8f3;
+  font-size: 0.81rem;
+  font-weight: 650;
+}
+
 .hero-countdown strong {
+  grid-column: 2;
   color: var(--gold);
-  font: 400 0.9rem/1.35 var(--mono);
+  font: 600 0.96rem/1 var(--heading);
   white-space: nowrap;
 }
+
+.hero-countdown strong span {
+  font-size: clamp(2.15rem, 3.2vw, 3.15rem);
+  font-variant-numeric: tabular-nums;
+}
+
 .hero-countdown svg {
   color: var(--gold);
-  flex: 0 0 auto;
 }
 .hero-credit {
   position: absolute;
@@ -559,6 +570,7 @@ main[tabindex="-1"]:focus {
   background: radial-gradient(ellipse at 5% 60%, #15243b75, transparent 65%);
 }
 .expedition {
+  padding-block: clamp(36px, 4vw, 56px);
   background: var(--midnight);
   border-block: 1px solid var(--line);
 }
@@ -747,12 +759,12 @@ fieldset legend {
 }
 .expedition-controls {
   display: grid;
-  gap: 19px;
+  gap: 12px;
   min-width: 0;
 }
 .expedition-controls .two-fields {
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 10px;
 }
 .expedition-controls .field {
   font-weight: 400;
@@ -764,17 +776,44 @@ fieldset legend {
   font-family: var(--body);
   background-color: #080d1640;
 }
+.expedition .section-heading {
+  max-width: none;
+  margin-bottom: clamp(16px, 2.4vw, 28px);
+}
+
+.expedition-grid {
+  gap: clamp(16px, 3vw, 40px);
+}
+
+.expedition-summary {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #080d1640;
+}
+
+.ticket-summary-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
 .expedition-summary h3 {
-  font-size: clamp(1.6rem, 3.25vw, 2.85rem);
-  margin-block: 12px 0;
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  margin: 3px 0 0;
 }
-.expedition-summary .form-note {
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  margin-block: 16px;
+
+.expedition-summary > .form-note {
+  margin-block: 10px;
 }
-.expedition-summary .section-description {
-  margin-top: 15px;
+
+@media (min-width: 761px) {
+  .expedition-controls .two-fields {
+    grid-template-columns: minmax(0, 1.7fr) minmax(125px, 1fr);
+  }
 }
 
 .passport {
@@ -1162,4 +1201,212 @@ fieldset legend {
     justify-content: center;
     padding-inline: 0;
   }
+}
+
+/* M06: visit planning and ticket calculation */
+.planner-result {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.planner-result h4 {
+  font: 700 1.35rem/1.2 var(--heading);
+}
+
+.planner-result .action,
+.planner-submit .action {
+  justify-self: start;
+  text-align: left;
+}
+
+.plan-duration,
+.ticket-total {
+  color: var(--white);
+  font-weight: 750;
+}
+
+.plan-timeline {
+  display: grid;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.plan-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  font-size: 0.87rem;
+}
+
+.plan-timeline li:not(:last-child)::after {
+  position: absolute;
+  top: calc(50% + 13px);
+  bottom: calc(-50% + 13px);
+  left: 13px;
+  border-left: 1px solid var(--line);
+  content: "";
+}
+
+.plan-index {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font: 400 0.75rem/1 var(--mono);
+}
+
+.plan-timeline small {
+  color: var(--muted);
+}
+
+.form-feedback {
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--gold);
+  color: var(--white);
+}
+
+.expedition-date-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ticket-breakdown dt small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.ticket-eligibility {
+  border-block: 1px solid var(--line);
+}
+
+.ticket-eligibility summary {
+  align-content: center;
+  min-height: 44px;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.ticket-eligibility dl {
+  display: grid;
+  gap: 9px;
+  margin-block: 12px;
+  font-size: 0.82rem;
+}
+
+.ticket-eligibility dd {
+  color: var(--muted);
+}
+
+.ticket-eligibility a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ticket-eligibility > p:last-child {
+  padding-bottom: 12px;
+}
+
+.ticket-total {
+  margin-top: 13px;
+}
+
+.ticket-breakdown {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.ticket-breakdown > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 12px;
+  align-items: center;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.ticket-breakdown dd,
+.ticket-total strong,
+.stepper output {
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper button {
+  transition:
+    background-color 140ms var(--ease),
+    transform 110ms var(--ease);
+}
+
+.stepper button:active:not(:disabled, :focus-visible) {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepper button:active:not(:disabled, :focus-visible) {
+    transform: none;
+  }
+}
+
+.expedition .participant {
+  grid-template-columns: minmax(0, 1fr) auto max-content;
+  gap: 6px;
+  padding-block: 0;
+}
+
+.participant-tier {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.ticket-conditions {
+  margin-top: 9px;
+}
+
+.ticket-conditions .ticket-eligibility {
+  border-block-end: 0;
+}
+
+.ticket-conditions .form-note + .form-note {
+  margin-top: 5px;
+}
+
+.ticket-conditions .form-note {
+  margin-block: 0;
+}
+
+@media (max-width: 480px) {
+  .expedition .participant {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 0 7px;
+  }
+
+  .participant-tier {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .expedition .stepper {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.participant-age {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
 }

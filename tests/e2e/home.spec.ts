@@ -64,22 +64,19 @@ test("keeps ticket counters independent and directs to the official checkout", a
 }) => {
   await page.goto("/#ekspedycja", { waitUntil: "domcontentloaded" });
   const section = page.getByRole("region", {
-    name: "Wybierz swoją ekspedycję.",
+    name: "Wybierz swoją ekspedycję",
   });
   await section
     .getByRole("combobox", { name: "Pakiet", exact: true })
     .selectOption("marsAndCinema");
-  await section.getByLabel("Planowany dzień wizyty").fill("2027-01-19");
+  await section.getByLabel("Dzień wizyty").fill("2027-01-19");
+  await section.getByText("Ważne informacje o wizycie").click();
   await expect(section.getByText(/Pakiet zawiera jeden seans/)).toBeVisible();
   await section
-    .getByRole("button", { name: "Zwiększ liczbę: Dzieci i młodzież szkolna" })
+    .getByRole("button", { name: "Zwiększ liczbę: Dziecko 4–18 lat" })
     .click();
-  await expect(
-    section.getByLabel("Liczba: Dzieci i młodzież szkolna"),
-  ).toHaveText("1");
-  await expect(section.getByLabel("Liczba: Studenci i doktoranci")).toHaveText(
-    "0",
-  );
+  await expect(section.getByLabel("Liczba: Dziecko 4–18 lat")).toHaveText("1");
+  await expect(section.getByLabel("Liczba: Student")).toHaveText("0");
   await expect(
     section.getByRole("link", { name: "Sprawdź terminy i ceny w kasie" }),
   ).toHaveAttribute("href", /^https:\/\/bilety\.alverniaplanet\.com\//);

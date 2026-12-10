@@ -1,15 +1,63 @@
-import { CalendarRange, Compass, Film, Orbit, Telescope } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import {
+  ArrowRight,
+  CalendarRange,
+  Compass,
+  Film,
+  Orbit,
+  Telescope,
+} from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { landingCopy } from "@/data/landing-copy";
+import {
+  attractions,
+  visitInformation,
+  type TicketProductId,
+} from "@/data/offer";
+import {
+  childAgeOptions,
+  recommendVisit,
+  visitInterests,
+  visitTimeOptions,
+  type VisitInterest,
+  type VisitPlan,
+} from "@/features/visit-planner/visit-planner";
 
-const interests = [
-  { name: "Kosmos", Icon: Telescope },
-  { name: "Roboty", Icon: Orbit },
-  { name: "Film", Icon: Film },
-];
+const interestChoices = [
+  { id: "space", Icon: Telescope },
+  { id: "robots", Icon: Orbit },
+  { id: "film", Icon: Film },
+] as const;
 
-export function Planner() {
+export function Planner({
+  onChooseProduct,
+}: {
+  onChooseProduct: (product: TicketProductId) => void;
+}) {
   const copy = landingCopy.planner;
+  const [time, setTime] = useState("");
+  const [age, setAge] = useState("");
+  const [interests, setInterests] = useState<VisitInterest[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const firstInterest = useRef<HTMLInputElement>(null);
+  const child = childAgeOptions.find((option) => option.value === age);
+  const needsInterest = submitted && interests.length === 0;
+  const plan =
+    submitted && time && child && interests.length > 0
+      ? recommendVisit({
+          availableMinutes: Number(time),
+          youngestAge: child.minimum,
+          interests,
+        })
+      : null;
+  const noPlan = submitted && time && child && !needsInterest && !plan;
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitted(true);
+    if (interests.length === 0) firstInterest.current?.focus();
+  }
+
   return (
     <section
       className="section planner"
@@ -23,13 +71,13 @@ export function Planner() {
             id="planner-title"
             label="Planer rodzinnej wizyty"
             title={copy.title}
-            description="Zacznij od czasu na wizytę, wieku dzieci i zainteresowań załogi."
+            description={copy.body}
           />
           <p className="section-aside">
             <Compass size={20} aria-hidden="true" /> {copy.agesUnverified}
           </p>
         </div>
-        <div className="control-panel">
+        <form className="control-panel" onSubmit={submit}>
           <div className="panel-title">
             <CalendarRange size={22} aria-hidden="true" />
             <h3>Twój plan wizyty</h3>
@@ -37,49 +85,179 @@ export function Planner() {
           <div className="two-fields">
             <label className="field">
               {copy.timeLabel}
-              <select defaultValue="">
+              <select
+                value={time}
+                onChange={(event) => setTime(event.target.value)}
+                required
+              >
                 <option value="" disabled>
                   Wybierz czas
                 </option>
-                <option value="60">Do 1 godziny</option>
-                <option value="120">Do 2 godzin</option>
-                <option value="180">Około 3 godzin</option>
+                {visitTimeOptions.map(({ value, label }) => (
+                  <option value={value} key={value}>
+                    {label}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="field">
               {copy.agesLabel}
-              <select defaultValue="">
+              <select
+                value={age}
+                onChange={(event) => setAge(event.target.value)}
+                required
+              >
                 <option value="" disabled>
-                  Wiek najmłodszego dziecka
+                  Wybierz wiek
                 </option>
-                <option value="under-3">Poniżej 3 lat</option>
-                <option value="3-7">3–7 lat</option>
-                <option value="8-12">8–12 lat</option>
-                <option value="13+">13 lat i więcej</option>
-                <option value="adults">Sami dorośli</option>
+                {childAgeOptions.map(({ value, label }) => (
+                  <option value={value} key={value}>
+                    {label}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
-          <fieldset className="interests">
+          <fieldset
+            className="interests"
+            aria-describedby={
+              needsInterest ? "planner-interest-error" : undefined
+            }
+          >
             <legend>{copy.interestsLabel}</legend>
             <div className="interest-options">
-              {interests.map(({ name, Icon }) => (
-                <label key={name}>
-                  <input type="checkbox" name="interest" value={name} />
+              {interestChoices.map(({ id, Icon }, index) => (
+                <label key={id}>
+                  <input
+                    ref={index === 0 ? firstInterest : undefined}
+                    type="checkbox"
+                    name="interest"
+                    value={id}
+                    checked={interests.includes(id)}
+                    onChange={(event) => {
+                      const checked = event.currentTarget.checked;
+                      setInterests((current) =>
+                        checked
+                          ? [...current, id]
+                          : current.filter((value) => value !== id),
+                      );
+                    }}
+                  />
                   <span>
                     <Icon size={16} aria-hidden="true" />
-                    {name}
+                    {visitInterests[id]}
                   </span>
                 </label>
               ))}
             </div>
           </fieldset>
-          <p className="form-note">
-            To podgląd formularza. Propozycje tras pojawią się w kolejnym
-            etapie.
+          <div className="planner-submit">
+            <button type="submit" className="action action--primary">
+              {copy.action}
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+          <p className="sr-only" role="status" aria-atomic="true">
+            {plan
+              ? `Proponowany plan: ${plan.productName}. Około ${plan.durationMinutes} minut${plan.durationIsAttractionsOnly ? " na atrakcje" : ""}.`
+              : needsInterest
+                ? "Wybierz co najmniej jedno zainteresowanie."
+                : noPlan
+                  ? copy.emptyState
+                  : ""}
           </p>
-        </div>
+          {needsInterest && (
+            <p className="form-note form-feedback" id="planner-interest-error">
+              Wybierz co najmniej jedno zainteresowanie.
+            </p>
+          )}
+          {noPlan && (
+            <p className="form-note form-feedback">{copy.emptyState}</p>
+          )}
+          {plan && (
+            <PlannerResult plan={plan} onChooseProduct={onChooseProduct} />
+          )}
+        </form>
       </div>
+    </section>
+  );
+}
+
+function PlannerResult({
+  plan,
+  onChooseProduct,
+}: {
+  plan: VisitPlan;
+  onChooseProduct: (product: TicketProductId) => void;
+}) {
+  const names = (ids: VisitPlan["needsAgeConfirmation"]) =>
+    ids.map((id) => attractions[id].name).join(", ");
+  return (
+    <section className="planner-result" aria-labelledby="planner-result-title">
+      <p className="eyebrow">Proponowany plan</p>
+      <h4 id="planner-result-title">{plan.productName}</h4>
+      <p className="form-note">
+        Ten wybór pasuje do dostępnego czasu i zainteresowań:{" "}
+        {plan.matchingInterests
+          .map((id) => visitInterests[id].toLowerCase())
+          .join(", ")}
+        .
+      </p>
+      <p className="plan-duration">
+        {plan.durationIsAttractionsOnly
+          ? `Około ${plan.durationMinutes} min na same atrakcje. Czas całego pakietu wymaga potwierdzenia.`
+          : `Orientacyjny czas: ${plan.durationMinutes} min.`}
+      </p>
+      <ol
+        className="plan-timeline"
+        aria-label="Orientacyjna kolejność atrakcji"
+      >
+        {plan.steps.map(({ id, label, durationMinutes }, index) => (
+          <li key={id}>
+            <span className="plan-index" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span>{label}</span>
+            <small>
+              {id === "filmworld" ? "" : "ok. "}
+              {durationMinutes} min
+            </small>
+          </li>
+        ))}
+      </ol>
+      <p className="form-note">
+        Sprawdź dostępne wejścia i kolejność w kasie. Przyjedź{" "}
+        {visitInformation.arrivalBeforeMinutes} min przed godziną na bilecie.
+      </p>
+      {plan.needsAgeConfirmation.length > 0 && (
+        <p className="form-note form-feedback">
+          Przed zakupem potwierdź wiek uczestników dla:{" "}
+          {names(plan.needsAgeConfirmation)}.
+        </p>
+      )}
+      {plan.needsCompanion.length > 0 && (
+        <p className="form-note">
+          Najmłodsze dziecko musi być z opiekunem w:{" "}
+          {names(plan.needsCompanion)}.
+        </p>
+      )}
+      {plan.hasTemporaryExhibition && (
+        <p className="form-note">
+          Mars Colonization to wystawa czasowa. Sprawdź dostępność na dzień
+          wizyty.
+        </p>
+      )}
+      <a
+        className="action action--outline"
+        href="#ekspedycja"
+        onClick={() => {
+          onChooseProduct(plan.productId);
+          document.getElementById("ekspedycja")?.focus({ preventScroll: true });
+        }}
+      >
+        Przenieś pakiet do kalkulatora{" "}
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
     </section>
   );
 }
