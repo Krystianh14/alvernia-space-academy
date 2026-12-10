@@ -161,9 +161,11 @@ export const ticketRules = {
 };
 
 export type PublishedRate = {
+  group?: string;
   amountGrosz: number;
-  tier: Exclude<TicketTier, "free"> | "unspecified";
+  tier: TicketTier | "unspecified";
   weekdays?: readonly Weekday[];
+  verifiedDate?: string;
 };
 
 type DatedPricing =
@@ -217,7 +219,15 @@ export const ticketProducts = {
     includes: ["filmworld", "cinema"],
     durationMinutes: null,
     publishedSequence: ["filmworld", "cinema"],
-    pricing: { status: "not-verified", source: "booking" },
+    pricing: {
+      status: "reference-only",
+      source: "booking",
+      rates: [
+        { tier: "regular", amountGrosz: 10900 },
+        { tier: "reduced", amountGrosz: 9900 },
+        { tier: "free", amountGrosz: 0, group: "child-0-3" },
+      ],
+    },
     sources: ["booking"],
   },
   marsAndCinema: {
@@ -227,10 +237,23 @@ export const ticketProducts = {
     publishedSequence: ["cinema", "mars"],
     pricing: {
       status: "reference-only",
-      source: "home",
+      source: "booking",
       rates: [
-        { tier: "unspecified", amountGrosz: 13900, weekdays: [1, 2, 3, 4] },
-        { tier: "unspecified", amountGrosz: 15900, weekdays: [5, 6, 7] },
+        { tier: "regular", amountGrosz: 13900, weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 11900, group: "school", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 11900, group: "pension", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 11900, group: "disability", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 12900, group: "student", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 43600, group: "family", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 11900, group: "group", weekdays: [1, 2, 3, 4] },
+        { tier: "regular", amountGrosz: 15900, weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 13900, group: "school", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 13900, group: "pension", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 13900, group: "disability", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 14900, group: "student", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 49600, group: "family", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 13900, group: "group", weekdays: [5, 6, 7] },
+        { tier: "free", amountGrosz: 0, group: "child-0-3", verifiedDate: "2027-01-24" },
       ],
     },
     sources: ["home", "booking", "mars"],
@@ -240,7 +263,28 @@ export const ticketProducts = {
     includes: ["mars", "cinema", "filmworld"],
     durationMinutes: 180,
     publishedSequence: ["mars", "cinema", "filmworld"],
-    pricing: { status: "not-verified", source: "booking" },
+    pricing: {
+      status: "reference-only",
+      source: "booking",
+      rates: [
+        { tier: "regular", amountGrosz: 18900, weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 13900, group: "school", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 13900, group: "pension", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 13900, group: "disability", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 14900, group: "student", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 48000, group: "family", weekdays: [1, 2, 3, 4] },
+        { tier: "reduced", amountGrosz: 13900, group: "group", weekdays: [1, 2, 3, 4] },
+        { tier: "regular", amountGrosz: 21900, weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 16900, group: "school", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 16900, group: "pension", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 16900, group: "disability", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 17900, group: "student", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 62800, group: "family", weekdays: [5, 6, 7] },
+        { tier: "reduced", amountGrosz: 16900, group: "group", weekdays: [5, 6, 7] },
+        { tier: "free", amountGrosz: 0, group: "child-0-3", verifiedDate: "2027-01-23" },
+        { tier: "free", amountGrosz: 0, group: "child-0-3", verifiedDate: "2027-01-25" },
+      ],
+    },
     sources: ["booking", "mars", "faq"],
   },
 } as const satisfies Readonly<Record<string, TicketProduct>>;
