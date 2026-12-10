@@ -71,7 +71,7 @@ test("recommends an age-compatible plan and transfers its package into the calcu
   await expect(page).toHaveURL(officialBookingUrl);
 });
 
-test("clears forbidden participants and only displays applicable reference rates when the total is unknown", async ({
+test("clears forbidden participants and updates the Mars estimate for the selected weekday", async ({
   page,
   isMobile,
 }) => {
@@ -104,13 +104,9 @@ test("clears forbidden participants and only displays applicable reference rates
     ),
   ).toBeVisible();
   await expect(expedition.locator(".ticket-total")).toHaveText("Uczestnicy: 1");
-  await expect(
-    expedition.getByRole("heading", { name: "Sprawdź cenę w kasie" }),
-  ).toBeVisible();
-  await expect(expedition.getByText("139 zł / os.")).toBeVisible();
+  await expect(expedition.getByRole("heading", { name: "139 zł" })).toBeVisible();
   await date.fill("2027-01-22");
-  await expect(expedition.getByText("159 zł / os.")).toBeVisible();
-  await expect(expedition.getByText("139 zł / os.")).toHaveCount(0);
+  await expect(expedition.getByRole("heading", { name: "159 zł" })).toBeVisible();
 
   await product.selectOption("filmworld");
   await expect(
@@ -127,22 +123,15 @@ test("clears forbidden participants and only displays applicable reference rates
   }
 });
 
-test("shows standalone prices and compact practical conditions for an unpriced bundle", async ({
+test("shows the December-based estimate and compact practical conditions", async ({
   page,
 }) => {
   await page.goto("/#ekspedycja", { waitUntil: "domcontentloaded" });
   const product = page.getByRole("combobox", { name: "Pakiet", exact: true });
   await product.selectOption("filmworldAndCinema");
   await page.getByLabel("Planowany dzień wizyty").fill("2027-01-19");
-  await expect(
-    page.getByRole("heading", { name: "Sprawdź cenę w kasie" }),
-  ).toBeVisible();
-  await expect(
-    page.getByText(/Normalny: 49\s+zł · Ulgowy: 39\s+zł/),
-  ).toBeVisible();
-  await expect(
-    page.getByText(/Normalny: 79\s+zł · Ulgowy: 69\s+zł/),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "109 zł" })).toBeVisible();
+  await expect(page.getByText(/Cena orientacyjna według cennika z grudnia/)).toBeVisible();
   await expect(page.locator("#expedition-date-range")).toHaveCount(0);
 
   const disclosure = page.getByText("Pokaż ważne informacje");
