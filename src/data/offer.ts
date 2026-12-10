@@ -16,8 +16,8 @@ export const offerVerifiedOn = "2026-12-10";
 export const officialBookingUrl = offerSources.booking;
 
 type OfferSource = keyof typeof offerSources;
-type AttractionId = "cinema" | "mars" | "filmworld";
-type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7; // ISO: Monday = 1
+export type AttractionId = "cinema" | "mars" | "filmworld";
+export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7; // ISO: Monday = 1
 export type TicketTier = "regular" | "reduced" | "free";
 type AgeRule =
   | { status: "confirmed"; minimumAge: number }
@@ -160,7 +160,7 @@ export const ticketRules = {
   freeEntryNote: string;
 };
 
-type PublishedRate = {
+export type PublishedRate = {
   amountGrosz: number;
   tier: Exclude<TicketTier, "free"> | "unspecified";
   weekdays?: readonly Weekday[];
@@ -174,7 +174,7 @@ type DatedPricing =
     }
   | { status: "not-verified"; source: "booking" };
 
-type TicketProduct = {
+export type TicketProduct = {
   name: string;
   includes: readonly AttractionId[];
   durationMinutes: number | null;

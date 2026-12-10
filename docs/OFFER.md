@@ -39,3 +39,13 @@ Kasa pokazuje też dwie wersje **FLEX** bez wybranej daty: Mars i Kino 360° za 
 - Pakiet obejmujący kino ma już jeden seans, więc nie doliczaj go ponownie. Czas pakietu ma pierwszeństwo przed sumą czasów atrakcji. Przy braku czasu pakietu można opisać sam czas atrakcji bez deklarowania godziny zakończenia.
 - Uprawnienia z regulaminu i dostępne taryfy produktu to osobne decyzje. Bezpłatny wstęp nie znosi ograniczeń udziału. Brak potwierdzenia wieku oznacza wskazanie do sprawdzenia u organizatora, bez zgadywania minimum.
 - Link wyjściowy do kasy jest stały. Data, liczba uczestników i dane paszportu pozostają w aplikacji.
+
+## Zachowanie wdrożone w M06
+
+Planer wykorzystuje wyłącznie zestawy występujące w kasie. Preferuje pakiet pokrywający więcej zaznaczonych zainteresowań, a przy remisie wybiera mniej atrakcji i mniej niepotwierdzonych warunków wieku. Oś czasu używa kolejności z karty produktu oraz orientacyjnych czasów. Przy nieznanym czasie pakietu pokazuje przybliżony czas samych atrakcji. Godzinę i kolejność wejść potwierdza organizator. Zalecenie przyjazdu 15 min wcześniej jest osobne względem czasu programu.
+
+Kalkulator używa dat kalendarzowych z proponowanego okresu 18.01–28.02.2027. Sumuje wydatki w groszach według taryf normalnej, ulgowej i bezpłatnej, a w interfejsie pokazuje kwoty PLN. Każdego uczestnika przypisuje się do jednej grupy. Jeśli uczestnik nie spełnia znanego minimum wieku, licznik tej grupy jest pomijany. Zmiana pakietu usuwa wcześniej dodane osoby z wykluczonej grupy i informuje o tym w formularzu.
+
+Jeśli wybranej kombinacji brakuje taryfy, kalkulator nie podaje sumy. Dla pakietu Mars + Kino 360° pokazuje 139 zł/os. pon.–czw. albo 159 zł/os. pt.–niedz. jako stawkę o nieokreślonej taryfie. FLEX pozostaje odrębnym produktem. Data pomaga zaplanować wizytę, a ostateczna cena, warunki udziału i dostępność pozostają w kasie.
+
+Przeniesienie planu ustawia tylko pakiet i kieruje do formularza biletowego. Wybory są przechowywane w pamięci bieżącej strony. Przycisk do kasy otwiera stały adres, bez przekazywania wyborów z formularzy.

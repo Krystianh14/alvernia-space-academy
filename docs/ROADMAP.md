@@ -67,13 +67,13 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Porównanie kompozycji w Figmie i zrzuty Chromium [desktop 1440](screenshots/m05-desktop-1440.jpg) / [mobile 390](screenshots/m05-mobile-390.jpg). Brak poziomego overflow na 320, 390, 768 i 1440 px.
 
 ## M06 — Interaktywność
-- [ ] Planer rodzinnej wizyty.
-- [ ] Dropdown pakietów.
-- [ ] Kalendarz dnia wizyty.
-- [ ] Liczniki uczestników według potwierdzonych grup taryfowych/ulgowych.
-- [ ] Logika cen zależna od danych i dnia.
-- [ ] Walidacja, stany błędów i brak danych.
-- [ ] Przekierowanie do oficjalnej kasy, bez płatności własnych.
+- [x] Planer rodzinnej wizyty.
+- [x] Dropdown pakietów.
+- [x] Kalendarz dnia wizyty.
+- [x] Liczniki uczestników według potwierdzonych grup taryfowych/ulgowych.
+- [x] Logika cen zależna od danych i dnia.
+- [x] Walidacja, stany błędów i brak danych.
+- [x] Przekierowanie do oficjalnej kasy, bez płatności własnych.
 
 ## M07 — Motion i responsywność
 - [ ] Filmowe wejście Hero.

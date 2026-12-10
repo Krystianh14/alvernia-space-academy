@@ -1,0 +1,112 @@
+import { ActionLink } from "@/components/ui/action-link";
+import { landingCopy } from "@/data/landing-copy";
+import type { PublishedRate } from "@/data/offer";
+import type { TicketQuote } from "@/features/ticket-calculator/ticket-calculator";
+
+const money = new Intl.NumberFormat("pl-PL", {
+  style: "currency",
+  currency: "PLN",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+const asPln = (grosz: number) => money.format(grosz / 100);
+
+const tierLabels = {
+  regular: "Normalny",
+  reduced: "Ulgowy",
+  free: "Wstęp bezpłatny",
+  unspecified: "Taryfa nieokreślona",
+};
+
+const days = ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."];
+
+function rateLabel(rate: PublishedRate) {
+  const weekdays = rate.weekdays?.map((day) => days[day - 1]).join(", ");
+  return [tierLabels[rate.tier], weekdays].filter(Boolean).join(" · ");
+}
+
+export function TicketSummary({
+  quote,
+  removalNotice,
+}: {
+  quote: TicketQuote;
+  removalNotice: string;
+}) {
+  const copy = landingCopy.expedition;
+  const messages = {
+    "choose-product": "Wybierz pakiet, aby rozpocząć wycenę.",
+    "choose-date": "Wybierz dzień wizyty, aby sprawdzić stawki.",
+    "invalid-date":
+      "Wybrany dzień jest poza okresem kampanii lub data jest nieprawidłowa.",
+    "no-participants": "Dodaj co najmniej jednego uczestnika.",
+    "ineligible-participants":
+      "Sprawdź, czy wszyscy uczestnicy mogą skorzystać z wybranego pakietu.",
+    "unpaired-companions":
+      "Dodaj osoby, którym towarzyszą opiekunowie lub asystenci.",
+    "needs-child-guardian": "Dodaj opiekuna dla dziecka poniżej 3 lat.",
+    "missing-rate": copy.priceUnavailable,
+  };
+  const estimate = quote.status === "estimate" ? asPln(quote.totalGrosz) : null;
+
+  return (
+    <div className="expedition-summary">
+      <p className="eyebrow">{copy.estimateLabel}</p>
+      <p className="sr-only" role="status" aria-atomic="true">
+        Uczestnicy: {quote.participantCount}.{" "}
+        {quote.status === "estimate"
+          ? `Koszt orientacyjny: ${estimate}.`
+          : messages[quote.status]}{" "}
+        {removalNotice}
+      </p>
+      <h3>
+        {estimate ??
+          (quote.status === "missing-rate"
+            ? "Sprawdź cenę w kasie"
+            : "Podsumowanie")}
+      </h3>
+      <p className="ticket-total">
+        Uczestnicy: <strong>{quote.participantCount}</strong>
+      </p>
+      {quote.status === "estimate" ? (
+        <dl className="ticket-breakdown">
+          {quote.lines.map(({ tier, count, unitPriceGrosz, subtotalGrosz }) => (
+            <div key={tier}>
+              <dt>
+                {tierLabels[tier]}{" "}
+                <small>
+                  {count} × {asPln(unitPriceGrosz)}
+                </small>
+              </dt>
+              <dd>{asPln(subtotalGrosz)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <>
+          <p className="section-description">{messages[quote.status]}</p>
+          {quote.referenceRates.length > 0 && (
+            <div className="ticket-reference">
+              <h4>Opublikowane ceny referencyjne</h4>
+              <dl className="ticket-breakdown">
+                {quote.referenceRates.map((rate, index) => (
+                  <div key={index}>
+                    <dt>{rateLabel(rate)}</dt>
+                    <dd>{asPln(rate.amountGrosz)} / os.</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </>
+      )}
+      <p className="form-note">
+        {quote.status === "estimate"
+          ? copy.estimateNote
+          : "Wybór dnia pomaga w planowaniu. Cenę i dostępność potwierdzisz w oficjalnej kasie."}
+      </p>
+      <ActionLink href={copy.action.href} arrow="external">
+        {copy.action.label}
+      </ActionLink>
+    </div>
+  );
+}

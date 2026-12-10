@@ -1163,3 +1163,166 @@ fieldset legend {
     padding-inline: 0;
   }
 }
+
+/* M06: visit planning and ticket calculation */
+.planner-result {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.planner-result h4 {
+  font: 700 1.35rem/1.2 var(--heading);
+}
+
+.planner-result .action,
+.planner-submit .action {
+  justify-self: start;
+  text-align: left;
+}
+
+.plan-duration,
+.ticket-total {
+  color: var(--white);
+  font-weight: 750;
+}
+
+.plan-timeline {
+  display: grid;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.plan-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  font-size: 0.87rem;
+}
+
+.plan-timeline li:not(:last-child)::after {
+  position: absolute;
+  top: calc(50% + 13px);
+  bottom: calc(-50% + 13px);
+  left: 13px;
+  border-left: 1px solid var(--line);
+  content: "";
+}
+
+.plan-index {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font: 400 0.75rem/1 var(--mono);
+}
+
+.plan-timeline small {
+  color: var(--muted);
+}
+
+.form-feedback {
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--gold);
+  color: var(--white);
+}
+
+.expedition-date-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.participant-tier,
+.ticket-breakdown dt small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.ticket-eligibility {
+  border-block: 1px solid var(--line);
+}
+
+.ticket-eligibility summary {
+  align-content: center;
+  min-height: 44px;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.ticket-eligibility dl {
+  display: grid;
+  gap: 9px;
+  margin-block: 12px;
+  font-size: 0.82rem;
+}
+
+.ticket-eligibility dd {
+  color: var(--muted);
+}
+
+.ticket-eligibility a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ticket-eligibility > p:last-child {
+  padding-bottom: 12px;
+}
+
+.ticket-total {
+  margin-top: 13px;
+}
+
+.ticket-breakdown {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.ticket-breakdown > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 12px;
+  align-items: center;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.ticket-breakdown dd,
+.ticket-total strong,
+.stepper output {
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-reference h4 {
+  margin-top: 17px;
+  font: 700 1rem/1.3 var(--heading);
+}
+
+.stepper button {
+  transition:
+    background-color 140ms var(--ease),
+    transform 110ms var(--ease);
+}
+
+.stepper button:active:not(:disabled, :focus-visible) {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepper button:active:not(:disabled, :focus-visible) {
+    transform: none;
+  }
+}

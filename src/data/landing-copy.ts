@@ -61,7 +61,7 @@ export const landingCopy = {
     interestsLabel: "Co chcecie odkryć?",
     action: "Pokaż plan wizyty",
     emptyState:
-      "Nie znaleźliśmy planu dla tych ustawień. Zmień czas wizyty lub sprawdź atrakcje bezpośrednio u organizatora.",
+      "Nie znaleźliśmy planu dla tych ustawień. Wydłuż wizytę, wybierz inne zainteresowania lub zapytaj organizatora o atrakcje dla wieku dziecka.",
     agesUnverified:
       "Przed wyborem pakietu sprawdź warunki udziału najmłodszych u organizatora.",
   },

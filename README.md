@@ -49,6 +49,10 @@ npm run test:e2e
 
 Tryb obserwowania zmian uruchomisz poleceniem `npm run test:watch`. Raport HTML pokrycia jest dostępny w `coverage/index.html`. Playwright uruchamia serwer na `127.0.0.1:3100` i sprawdza stronę w Chromium na desktopie oraz przy mobilnej szerokości 320 px. GitHub Actions uruchamia E2E po produkcyjnym buildzie.
 
+## Planer wizyty i bilety (M06)
+
+Wybierz czas, wiek najmłodszego dziecka i zainteresowania, aby zobaczyć orientacyjny plan. Pakiet z planu można przenieść do kalkulatora. Kalkulator pokazuje sumę, gdy dla każdej wybranej taryfy są dane, oraz kieruje do oficjalnej kasy. Zasady wyceny i ograniczenia opisuje [rejestr oferty](docs/OFFER.md).
+
 ## Dokumentacja
 - [Roadmapa](docs/ROADMAP.md)
 - [Wymagania](docs/REQUIREMENTS.md)
