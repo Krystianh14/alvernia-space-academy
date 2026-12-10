@@ -83,10 +83,10 @@ export const landingCopy = {
   },
   passport: {
     title: "Paszport odkrywcy",
-    body: "Trzy misje, trzy miejsca na stemple. W planowanym paszporcie załoga będzie mogła dodać pseudonim i zdjęcie, a potem zachować pamiątkę do wydruku.",
-    status: "Zapowiedź funkcji projektu",
+    body: "Trzy misje, trzy miejsca na stemple. Dodaj portret i pseudonim, a potem zabierz na misję własny paszport do wydruku.",
+    status: "Pamiątka z ekspedycji",
     privacy:
-      "Zdjęcie i pseudonim pozostaną w przeglądarce przy tworzeniu paszportu.",
+      "Kreator przetwarza portret i pseudonim lokalnie. Pobrany PDF zapisujesz na swoim urządzeniu.",
     stampNote:
       "Wzór paszportu przewiduje miejsca na stemple. Projekt nie potwierdza punktów stemplowania na miejscu.",
   },
@@ -145,7 +145,7 @@ export const landingCopy = {
       {
         question: "Czy mogę już wyrobić paszport?",
         answer:
-          "Paszport jest zapowiedzią funkcji w tym projekcie. Jego wersja demonstracyjna powstanie w osobnym etapie.",
+          "Paszport możesz stworzyć w kreatorze na tej stronie. Gotowy PDF pobierzesz lub otworzysz do samodzielnego wydruku.",
       },
     ],
   },

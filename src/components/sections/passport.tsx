@@ -1,5 +1,6 @@
+import { PassportCreator } from "@/features/passport/passport-creator";
 import Image from "next/image";
-import { Fingerprint } from "lucide-react";
+import { Fingerprint, House, Printer } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { landingCopy } from "@/data/landing-copy";
 
@@ -38,8 +39,31 @@ export function Passport() {
             {privacy}
           </p>
           <p className="form-note">{stampNote}</p>
+          <div className="passport-visit-options">
+            <div>
+              <House size={18} aria-hidden="true" />
+              <div>
+                <h3>Przygotuj paszport w domu</h3>
+                <p>
+                  Stwórz własny paszport, wydrukuj go i zabierz ze sobą na
+                  kosmiczną przygodę.
+                </p>
+              </div>
+            </div>
+            <div>
+              <Printer size={18} aria-hidden="true" />
+              <div>
+                <h3>Stwórz paszport na miejscu</h3>
+                <p>
+                  Na miejscu będzie dostępne stanowisko, na którym zrobisz
+                  zdjęcie i wydrukujesz swój paszport.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      <PassportCreator />
     </section>
   );
 }

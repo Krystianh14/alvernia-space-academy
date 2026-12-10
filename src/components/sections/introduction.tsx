@@ -8,7 +8,7 @@ export function Introduction() {
         <div>
           <p className="eyebrow">O Akademii</p>
           <h2 id="intro-title">
-            Tej zimy zwykłe ferie zamieniamy w niezwykłą ekspedycję.
+            Tej zimy zwykłe ferie zamieniamy w niezwykłą ekspedycję
           </h2>
         </div>
         <p>{landingCopy.introduction.body}</p>
