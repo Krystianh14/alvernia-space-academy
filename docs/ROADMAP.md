@@ -37,7 +37,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Udokumentować ograniczenia Gstack i tymczasowe odroczenie ESLint 10.
 - [x] Przegląd kodu i dokumentacji PR #19; status scalenia potwierdza [Pull Request #19](https://github.com/Krystianh14/alvernia-space-academy/pull/19).
 - [x] Vitest, Playwright i konfiguracja CI (#5), zweryfikowane lokalnie.
-- [ ] Zweryfikować pierwszy przebieg GitHub Actions dla #5.
+- [x] Zweryfikować GitHub Actions dla #5: instalacja Chromium na Ubuntu 24.04 oraz udane przebiegi dla [push](https://github.com/Krystianh14/alvernia-space-academy/actions/runs/48559785987) i [pull requesta](https://github.com/Krystianh14/alvernia-space-academy/actions/runs/48559799719).
 
 ## M04 — Materiały i treści
 - [ ] Pozyskać zdjęcia obiektu i atrakcji z prawem do użycia.
