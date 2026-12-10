@@ -55,8 +55,8 @@ export function Passport() {
               <div>
                 <h3>Stwórz paszport na miejscu</h3>
                 <p>
-                  W ramach koncepcji wydarzenia przewidujemy stanowisko, na
-                  którym zrobisz zdjęcie i wydrukujesz swój paszport.
+                  Na miejscu będzie dostępne stanowisko, na którym zrobisz
+                  zdjęcie i wydrukujesz swój paszport.
                 </p>
               </div>
             </div>
