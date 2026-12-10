@@ -303,3 +303,69 @@ test("repositions the cropped portrait on both axes with a pointer", async ({
   await expect(page.getByLabel("Położenie w poziomie")).not.toHaveValue("0");
   await expect(page.getByLabel("Położenie w pionie")).not.toHaveValue("0");
 });
+
+test("enlarges the passport in a zoomable modal without resetting personalization", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?passport=kiosk", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Astronauta", exact: true }).click();
+  await page.getByLabel("Skala", { exact: true }).press("ArrowRight");
+  await page.getByLabel("Położenie w pionie").press("ArrowUp");
+  await page.getByLabel("Tło portretu").selectOption("space");
+  await page.getByRole("checkbox", { name: "Nałóż hełm astronauty" }).check();
+  await page.getByRole("button", { name: "Dalej" }).click();
+  await page.getByLabel("Imię lub pseudonim").fill("Łucja Żółć");
+  await page.getByLabel("Data ekspedycji").fill("2027-01-21");
+
+  const trigger = page.getByRole("button", {
+    name: "Powiększ podgląd paszportu",
+  });
+  const image = (node: HTMLCanvasElement) => node.toDataURL();
+  const thumbnail = await trigger.locator("canvas").evaluate(image);
+  await trigger.press("Enter");
+  const modal = page.getByRole("dialog", {
+    name: "Powiększony podgląd paszportu",
+  });
+  const close = modal.getByRole("button", { name: "Zamknij podgląd" });
+  await expect(close).toBeFocused();
+  await expect(modal.getByText("Łucja Żółć", { exact: true })).toBeVisible();
+  await expect(modal.getByText("21.01.2027", { exact: true })).toBeVisible();
+  await expect
+    .poll(() => modal.locator("canvas").evaluate(image))
+    .toBe(thumbnail);
+  const initialWidth = (await modal.locator(".passport-sheet").boundingBox())!
+    .width;
+  await modal.getByRole("slider", { name: /Powiększenie/ }).press("End");
+  await expect(modal.getByText("250%", { exact: true })).toBeVisible();
+  expect(
+    (await modal.locator(".passport-sheet").boundingBox())!.width,
+  ).toBeGreaterThan(initialWidth * 2);
+  await modal.getByRole("button", { name: "Okładki" }).click();
+  await expect(
+    modal.getByAltText("Okładki paszportu z emblematem kopuł"),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(page.getByLabel("Imię lub pseudonim")).toHaveValue("Łucja Żółć");
+  await expect(page.getByLabel("Data ekspedycji")).toHaveValue("2027-01-21");
+
+  await page
+    .getByRole("button", { name: "Podgląd paszportu", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Okładki", exact: true }).click();
+  await trigger.click();
+  await expect(
+    modal.getByAltText("Okładki paszportu z emblematem kopuł"),
+  ).toBeVisible();
+  await close.click();
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  if (isMobile) await page.touchscreen.tap(3, 3);
+  else await page.mouse.click(3, 3);
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
