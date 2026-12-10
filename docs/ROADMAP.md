@@ -10,16 +10,16 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Zakres funkcjonalności, paszport na końcu.
 - [x] Zatwierdzenie kierunku artystycznego.
 
-## M02 — UI/UX (w toku)
+## M02 — UI/UX (zakończona: akceptacja koncepcji)
 - [x] Wstępny design system.
 - [x] Wstępny wireframe.
 - [x] Pierwszy projekt Figma.
 - [x] Zaakceptować Hero i nawigację V1 (decyzja autora; dynamiczne odliczanie w M05).
-- [x] Zaakceptować pozostałe sekcje V1 z wyjątkiem wyboru ekspedycji.
-- [ ] Wybór ekspedycji: dropdown pakietu, prosty kalendarz, liczniki uczestników według rzeczywistych grup taryfowych/ulgowych, równe odstępy.
-- [ ] Przygotować desktop, tablet i mobile.
+- [x] Zaakceptować pozostałe sekcje V1 wraz z uzgodnionymi zmianami wyboru ekspedycji.
+- [x] Zatwierdzić sposób poprawienia wyboru ekspedycji: dropdown pakietu, prosty kalendarz, liczniki uczestników według rzeczywistych grup taryfowych/ulgowych, równe odstępy.
+- [x] Uzgodnić realizację i weryfikację desktop, tablet i mobile w M07 (nie oznacza wykonania widoków).
 - [x] Zatwierdzić projekt wizualny V1 i zapisać [link do Figmy](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0).
-- [ ] Zatwierdzić poprawioną sekcję wyboru ekspedycji.
+- [x] Zatwierdzić uzgodnione zmiany wyboru ekspedycji; implementacja w #10, kontrola wizualna w #12. Plik Figma pozostaje bez zmian.
 
 ## M03 — Środowisko
 - [x] Repozytorium i dokumentacja startowa.
@@ -67,7 +67,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [ ] Przejścia kolorystyczne sekcji.
 - [ ] Mikrointerakcje.
 - [ ] prefers-reduced-motion.
-- [ ] Weryfikacja mobile/tablet i płynności.
+- [ ] Weryfikacja mobile/tablet/desktop, odstępów i wyrównania wyboru ekspedycji oraz płynności.
 
 ## M08 — Paszport odkrywcy (dopiero po M05–M07)
 - [ ] Projekt dokumentu i układu druku.

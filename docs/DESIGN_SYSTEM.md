@@ -10,4 +10,4 @@ Rozbudowany efekt WOW: warstwowy Hero, trasa ekspedycji, odsłanianie fotografii
 ## Materiały
 Prawdziwe zdjęcia + autorskie wizualizacje AI, udokumentowane prawa i źródła. Nie przedstawiać AI jako autentycznej fotografii obiektu.
 ## Zatwierdzony projekt V1
-[Figma](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) — akceptacja autora z wyjątkiem wyboru ekspedycji; poprawki i kontrola responsywności pozostają otwarte.
+[Figma](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) — akceptacja autora wraz z uzgodnionymi zmianami wyboru ekspedycji. Poprawki będą wykonane w Next.js; kontrola responsywności pozostaje otwarta.
