@@ -8,7 +8,9 @@ test("recommends an age-compatible plan and transfers its package into the calcu
   const planner = page.getByRole("region", {
     name: "Ułóż plan dla swojej załogi",
   });
-  const age = planner.getByRole("combobox", { name: "Wiek dzieci" });
+  const age = planner.getByRole("combobox", {
+    name: "Wiek najmłodszego uczestnika",
+  });
   await planner
     .getByRole("combobox", { name: "Ile macie czasu?" })
     .selectOption("60");
@@ -123,4 +125,33 @@ test("clears forbidden participants and only displays applicable reference rates
       await page.locator("html").evaluate((element) => element.scrollWidth),
     ).toBe(320);
   }
+});
+
+test("shows standalone prices and compact practical conditions for an unpriced bundle", async ({
+  page,
+}) => {
+  await page.goto("/#ekspedycja", { waitUntil: "domcontentloaded" });
+  const product = page.getByRole("combobox", { name: "Pakiet", exact: true });
+  await product.selectOption("filmworldAndCinema");
+  await page.getByLabel("Planowany dzień wizyty").fill("2027-01-19");
+  await expect(
+    page.getByRole("heading", { name: "Sprawdź cenę w kasie" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Normalny: 49\s+zł · Ulgowy: 39\s+zł/),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Normalny: 79\s+zł · Ulgowy: 69\s+zł/),
+  ).toBeVisible();
+  await expect(page.locator("#expedition-date-range")).toHaveCount(0);
+
+  const disclosure = page.getByText("Pokaż ważne informacje");
+  const conditions = page.getByText(/Pakiet zawiera jeden seans Kina 360/);
+  await expect(conditions).toBeHidden();
+  await disclosure.focus();
+  await disclosure.press("Enter");
+  await expect(conditions).toBeVisible();
+  expect(
+    await page.locator("html").evaluate((element) => element.scrollWidth),
+  ).toBe(await page.locator("html").evaluate((element) => element.clientWidth));
 });

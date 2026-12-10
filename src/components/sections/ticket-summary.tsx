@@ -1,6 +1,11 @@
 import { ActionLink } from "@/components/ui/action-link";
 import { landingCopy } from "@/data/landing-copy";
-import type { PublishedRate } from "@/data/offer";
+import {
+  ticketProducts,
+  type PublishedRate,
+  type TicketProduct,
+} from "@/data/offer";
+import { TicketConditions } from "./ticket-conditions";
 import type { TicketQuote } from "@/features/ticket-calculator/ticket-calculator";
 
 const money = new Intl.NumberFormat("pl-PL", {
@@ -28,9 +33,11 @@ function rateLabel(rate: PublishedRate) {
 export function TicketSummary({
   quote,
   removalNotice,
+  product,
 }: {
   quote: TicketQuote;
   removalNotice: string;
+  product?: TicketProduct;
 }) {
   const copy = landingCopy.expedition;
   const messages = {
@@ -47,6 +54,21 @@ export function TicketSummary({
     "missing-rate": copy.priceUnavailable,
   };
   const estimate = quote.status === "estimate" ? asPln(quote.totalGrosz) : null;
+
+  const rates = quote.referenceRates.filter(
+    (rate) =>
+      quote.status !== "estimate" ||
+      !quote.lines.some(
+        (line) =>
+          line.tier === rate.tier && line.unitPriceGrosz === rate.amountGrosz,
+      ),
+  );
+  const separateTickets =
+    product && product.includes.length > 1
+      ? [ticketProducts.cinema, ticketProducts.filmworld].filter((ticket) =>
+          product.includes.includes(ticket.includes[0]),
+        )
+      : [];
 
   return (
     <div className="expedition-summary">
@@ -82,28 +104,58 @@ export function TicketSummary({
           ))}
         </dl>
       ) : (
-        <>
-          <p className="section-description">{messages[quote.status]}</p>
-          {quote.referenceRates.length > 0 && (
-            <div className="ticket-reference">
-              <h4>Opublikowane ceny referencyjne</h4>
-              <dl className="ticket-breakdown">
-                {quote.referenceRates.map((rate, index) => (
-                  <div key={index}>
-                    <dt>{rateLabel(rate)}</dt>
-                    <dd>{asPln(rate.amountGrosz)} / os.</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-        </>
+        <p className="section-description">{messages[quote.status]}</p>
+      )}
+      {rates.length > 0 && (
+        <div className="ticket-reference">
+          <h4>
+            {rates.some((rate) => rate.tier === "unspecified")
+              ? "Opublikowane ceny referencyjne"
+              : "Opublikowane ceny jednostkowe"}
+          </h4>
+          <dl className="ticket-breakdown">
+            {rates.map((rate, index) => (
+              <div key={index}>
+                <dt>{rateLabel(rate)}</dt>
+                <dd>{asPln(rate.amountGrosz)} / os.</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      {separateTickets.length > 0 && quote.status !== "estimate" && (
+        <details
+          className="ticket-eligibility ticket-separate-prices"
+          open={rates.length === 0 || undefined}
+        >
+          <summary>Ceny biletów kupowanych osobno</summary>
+          <p className="form-note">
+            Opublikowane stawki pojedynczych atrakcji. Cena pakietu wymaga
+            potwierdzenia w kasie.
+          </p>
+          <dl>
+            {separateTickets.map((ticket) => (
+              <div key={ticket.name}>
+                <dt>{ticket.name}</dt>
+                <dd>
+                  {ticket.pricing.rates
+                    .map(
+                      (rate) =>
+                        `${tierLabels[rate.tier]}: ${asPln(rate.amountGrosz)}`,
+                    )
+                    .join(" · ")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       )}
       <p className="form-note">
         {quote.status === "estimate"
           ? copy.estimateNote
-          : "Wybór dnia pomaga w planowaniu. Cenę i dostępność potwierdzisz w oficjalnej kasie."}
+          : "Wybór dnia służy planowaniu wizyty. Aktualną cenę i dostępność potwierdzisz w kasie."}
       </p>
+      <TicketConditions product={product} />
       <ActionLink href={copy.action.href} arrow="external">
         {copy.action.label}
       </ActionLink>

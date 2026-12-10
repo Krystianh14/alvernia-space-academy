@@ -25,11 +25,15 @@ export function CampaignCountdown({ label }: { label: string }) {
 
   if (!days) return null;
 
+  const [number, unit] = formatDays(days).split(" ");
+
   return (
     <p className="hero-countdown">
       <Clock3 size={18} aria-hidden="true" />
-      <strong>{formatDays(days)}</strong>
-      <span>{label}</span>
+      <span className="hero-countdown-label">{label}</span>
+      <strong>
+        <span>{number}</span> {unit}
+      </strong>
     </p>
   );
 }

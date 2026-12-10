@@ -108,7 +108,7 @@ export function Planner({
                 required
               >
                 <option value="" disabled>
-                  Wiek najmłodszego dziecka
+                  Wybierz wiek
                 </option>
                 {childAgeOptions.map(({ value, label }) => (
                   <option value={value} key={value}>

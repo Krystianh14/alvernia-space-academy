@@ -70,6 +70,7 @@ test("keeps ticket counters independent and directs to the official checkout", a
     .getByRole("combobox", { name: "Pakiet", exact: true })
     .selectOption("marsAndCinema");
   await section.getByLabel("Planowany dzień wizyty").fill("2027-01-19");
+  await section.getByText("Pokaż ważne informacje").click();
   await expect(section.getByText(/Pakiet zawiera jeden seans/)).toBeVisible();
   await section
     .getByRole("button", { name: "Zwiększ liczbę: Dzieci i młodzież szkolna" })

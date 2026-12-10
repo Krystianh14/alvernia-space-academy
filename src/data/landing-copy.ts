@@ -9,7 +9,7 @@ export const landingCopy = {
       "Autorska koncepcja kampanii • proponowany termin: 18 stycznia – 28 lutego 2027",
     primaryAction: "Wybierz ekspedycję",
     secondaryAction: "Poznaj misje",
-    countdownLabel: "Do startu kampanii",
+    countdownLabel: "Do początku ferii pozostało",
     artCredit: "Wizualizacja koncepcyjna AI",
   },
   introduction: {
@@ -55,9 +55,9 @@ export const landingCopy = {
   },
   planner: {
     title: "Ułóż plan dla swojej załogi",
-    body: "Podaj czas na wizytę, wiek dzieci i to, co najbardziej was ciekawi. Zobaczysz propozycję atrakcji. Godzinę, kolejność i warunki udziału potwierdzisz u organizatora.",
+    body: "Podaj czas na wizytę, wiek najmłodszego uczestnika i to, co najbardziej was ciekawi. Zobaczysz propozycję atrakcji. Godzinę, kolejność i warunki udziału potwierdzisz u organizatora.",
     timeLabel: "Ile macie czasu?",
-    agesLabel: "Wiek dzieci",
+    agesLabel: "Wiek najmłodszego uczestnika",
     interestsLabel: "Co chcecie odkryć?",
     action: "Pokaż plan wizyty",
     emptyState:

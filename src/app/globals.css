@@ -331,11 +331,11 @@ main[tabindex="-1"]:focus {
     linear-gradient(
       90deg,
       #080d16 0%,
-      #080d16e8 16%,
-      #080d16a1 40%,
-      #080d1612 72%
+      #080d16b8 24%,
+      #080d1660 47%,
+      transparent 73%
     ),
-    linear-gradient(0deg, #080d16 0%, #080d1650 23%, transparent 58%);
+    linear-gradient(0deg, #080d16 0%, #080d1640 22%, transparent 57%);
 }
 .hero-inner {
   position: relative;
@@ -375,26 +375,37 @@ main[tabindex="-1"]:focus {
   margin-bottom: 27px;
 }
 .hero-countdown {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 9px;
+  column-gap: 12px;
+  row-gap: 4px;
   width: fit-content;
-  margin-top: 26px;
-  padding: 10px 12px;
-  background: #080d16bb;
-  border: 1px solid #e7b76a42;
-  border-radius: 5px;
-  color: var(--muted);
-  font-size: 0.78rem;
+  margin-top: 30px;
+  padding: 5px 16px;
+  border-inline-start: 2px solid var(--gold);
 }
+
+.hero-countdown-label {
+  color: #e1e8f3;
+  font-size: 0.81rem;
+  font-weight: 650;
+}
+
 .hero-countdown strong {
+  grid-column: 2;
   color: var(--gold);
-  font: 400 0.9rem/1.35 var(--mono);
+  font: 600 0.96rem/1 var(--heading);
   white-space: nowrap;
 }
+
+.hero-countdown strong span {
+  font-size: clamp(2.15rem, 3.2vw, 3.15rem);
+  font-variant-numeric: tabular-nums;
+}
+
 .hero-countdown svg {
   color: var(--gold);
-  flex: 0 0 auto;
 }
 .hero-credit {
   position: absolute;
@@ -1241,7 +1252,6 @@ fieldset legend {
   min-width: 0;
 }
 
-.participant-tier,
 .ticket-breakdown dt small {
   display: block;
   margin-top: 3px;
@@ -1324,5 +1334,59 @@ fieldset legend {
 @media (prefers-reduced-motion: reduce) {
   .stepper button:active:not(:disabled, :focus-visible) {
     transform: none;
+  }
+}
+
+.participant-band {
+  margin-top: 9px;
+}
+
+.participant-band > p {
+  margin: 0;
+  color: var(--muted);
+  font: 500 0.72rem/1.4 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.participant-band .participant-list {
+  border-block-end: 0;
+  margin-top: 4px;
+}
+
+.participant-band .participant {
+  min-width: 0;
+  padding-block: 1px;
+}
+
+.ticket-conditions {
+  margin-top: 13px;
+  border-block-end: 1px solid var(--line);
+}
+
+.ticket-conditions > p {
+  margin-bottom: 8px;
+}
+
+.ticket-conditions .ticket-eligibility {
+  border-block-end: 0;
+}
+
+.ticket-eligibility > p + p {
+  margin-top: 6px;
+}
+
+.ticket-separate-prices {
+  margin-top: 12px;
+}
+
+@media (min-width: 1140px) {
+  .participant-band .participant-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .participant-band .participant:nth-child(2) {
+    border-top: 0;
   }
 }
