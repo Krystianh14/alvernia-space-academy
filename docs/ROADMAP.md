@@ -21,7 +21,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Zatwierdzić projekt wizualny V1 i zapisać [link do Figmy](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0).
 - [x] Zatwierdzić uzgodnione zmiany wyboru ekspedycji; implementacja w #10, kontrola wizualna w #12. Plik Figma pozostaje bez zmian.
 
-## M03 — Środowisko (w toku)
+## M03 — Środowisko (wdrożone w prototypie)
 - [x] Repozytorium i dokumentacja startowa.
 - [x] Zatwierdzić decyzje techniczne M03-01.
 - [x] Next.js App Router + TS, instalacja i build potwierdzone.
@@ -39,7 +39,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Vitest, Playwright i konfiguracja CI (#5), zweryfikowane lokalnie.
 - [x] Zweryfikować GitHub Actions dla #5: instalacja Chromium na Ubuntu 24.04 oraz udane przebiegi dla [push](https://github.com/Krystianh14/alvernia-space-academy/actions/runs/48559785987) i [pull requesta](https://github.com/Krystianh14/alvernia-space-academy/actions/runs/48559799719).
 
-## M04 — Materiały i treści
+## M04 — Materiały i treści (wdrożone w prototypie)
 - [ ] Pozyskać zdjęcia obiektu i atrakcji z prawem do użycia.
 - [x] Przygotować i oznaczyć wizualizacje AI Hero i paszportu.
 - [x] Przygotować trzy emblematy misji.
@@ -51,7 +51,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Zoptymalizować wygenerowane grafiki i zapisać [rejestr źródeł i altów](ASSETS.md).
 - [ ] Po uzyskaniu zgód zoptymalizować zdjęcia rzeczywiste i sprawdzić ich alty.
 
-## M05 — Landing page
+## M05 — Landing page (wdrożone w prototypie)
 - [x] Tokeny design systemu i komponenty bazowe.
 - [x] Nawigacja desktop/mobile.
 - [x] Hero.
@@ -66,7 +66,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Warstwa wizualna planera i wyboru ekspedycji. Logika planu i wyceny w M06.
 - [x] Porównanie kompozycji w Figmie i zrzuty Chromium [desktop 1440](screenshots/m05-desktop-1440.jpg) / [mobile 390](screenshots/m05-mobile-390.jpg). Brak poziomego overflow na 320, 390, 768 i 1440 px.
 
-## M06 — Interaktywność
+## M06 — Interaktywność (wdrożone w prototypie)
 - [x] Planer rodzinnej wizyty.
 - [x] Dropdown pakietów.
 - [x] Kalendarz dnia wizyty.
@@ -75,7 +75,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Walidacja, stany błędów i brak danych.
 - [x] Przekierowanie do oficjalnej kasy, bez płatności własnych.
 
-## M07 — Motion i responsywność
+## M07 — Motion i responsywność (wdrożone w prototypie)
 - [x] Filmowe wejście Hero.
 - [x] Parallax i cząsteczki.
 - [x] Animowana trasa misji.
@@ -85,7 +85,7 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [x] Weryfikacja przy 320, 390, 768, 1024, 1440 i 1920 px, łącznie z trzema silnikami, dotykiem, wyrównaniem formularzy oraz pomiarem płynności.
 - [Raport, zrzuty i wyniki M07](MOTION.md).
 
-## M08 — Paszport odkrywcy
+## M08 — Paszport odkrywcy (wdrożone w prototypie)
 - [x] Projekt dokumentu i układu druku.
 - [x] Projekt kreatora.
 - [x] Upload zdjęcia.
@@ -101,16 +101,15 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 - [Specyfikacja i weryfikacja M08](PASSPORT.md).
 
 ## M09 — QA i wydanie
-- [ ] Testy jednostkowe.
-- [ ] Testy E2E.
-- [ ] Testy przeglądarek i urządzeń.
-- [ ] Audyt dostępności.
-- [ ] Lighthouse: cel 95+ w czterech kategoriach.
-- [ ] SEO, Open Graph i oznaczenie prototypu.
-- [ ] Review kodu.
-- [ ] Vercel — dopiero po zgodzie na publikację.
-- [ ] Finalne README z instrukcją uruchomienia.
-- [ ] Scenariusz prezentacji rekrutacyjnej.
+
+- [x] Skupiony przegląd kodu, prywatności, zależności i zwalniania zasobów.
+- [x] Pomiar Lighthouse mobile i desktop przed zmianami i po nich. Wyniki i odstępstwa w [raporcie audytu](FINAL_AUDIT.md).
+- [x] SEO prototypu, Open Graph, favicon i reguły indeksowania.
+- [x] README i [scenariusz prezentacji](DEMO.md).
+- [ ] Pełna regresja na ostatnim PR M09.
+- [ ] Potwierdzenie praw do oficjalnych fotografii oraz aktualności szczegółów oferty przed publikacją.
+- [ ] Fizyczny wydruk i złożenie paszportu na docelowej drukarce.
+- [ ] Zgoda autora, wdrożenie Vercel i smoke test po wdrożeniu.
 
 ## Workflow
 Backlog → Ready → In progress → Review → Done. Maksymalnie 1–2 zadania aktywne. Gałęzie feature/Mxx-nazwa, conventional commits; PR z checklistą, testami i screenami. Po ukończeniu aktualizować roadmapę i Issues. Milestone'y M01–M09 są logiczne, nie oznaczają natywnych obiektów GitHub Milestones.

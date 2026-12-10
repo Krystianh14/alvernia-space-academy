@@ -52,3 +52,7 @@ M07 utrzymało p95 i CLS w tym scenariuszu, kosztem dodatkowej pracy wątku gł�
 ## Przegląd i testy
 
 Przegląd objął odmontowanie i zmianę preferencji podczas aktywnej sekwencji, wejście przez kotwicę, sterowanie klawiaturą i dotykiem oraz szybkie zmiany stanu. Gstack Browse otworzył kalkulator przez kotwicę, odczytał kontrolki i nie wykazał błędów konsoli. Playwright w Chromium: 23 zaliczone, jedno celowe pominięcie testu mobilnego w projekcie desktopowym. Vitest: 24 zaliczone. Typecheck, format i build przeszły.
+
+## Aktualizacja M09
+
+Wejście Hero wykonuje CSS. GSAP ładuje się dopiero przy przewijaniu lub otwarciu linku do sekcji, aby odciążyć pierwsze renderowanie. Zobacz [audyt M09](FINAL_AUDIT.md).
