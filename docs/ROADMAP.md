@@ -24,16 +24,18 @@ Stan początkowy: 10.12.2026. Zadania poniżej są checklistą zakresu; GitHub I
 ## M03 — Środowisko (w toku)
 - [x] Repozytorium i dokumentacja startowa.
 - [x] Zatwierdzić decyzje techniczne M03-01.
-- [ ] Zainicjalizować Next.js App Router + TS; szkielet na gałęzi feature/M03-01-project-setup, instalacja i build do weryfikacji.
-- [ ] Tailwind, Motion, GSAP i Lucide.
-- [ ] Pełna lokalna instalacja skilli i zasobów UI/UX Pro Max dla Codexa.
-- [ ] Pełna lokalna instalacja skilli i zasobów Emil Kowalski Skills dla Codexa.
-- [ ] Pełna lokalna instalacja skilli i zasobów gstack dla Codexa.
-- [ ] Weryfikacja wykrycia, wersji i kompletności skilli oraz próbne zadanie sprawdzające współpracę; koordynacja w AGENTS.md.
+- [x] Next.js App Router + TS, instalacja i build potwierdzone.
+- [x] Tailwind, Motion, GSAP i Lucide — zależności zainstalowane.
+- [x] UI/UX Pro Max: 7 skilli i działająca wyszukiwarka.
+- [x] Emil Kowalski Skills: 22 skille.
+- [x] Gstack full global, działające narzędzia z checkoutu; ograniczenia opisane w SETUP.md.
+- [x] Wykrycie i próbne zadanie trzech zestawów; koordynacja w AGENTS.md. Ograniczenia pełnej weryfikacji i wykonawczego QA opisane w SETUP.md.
 - [x] Pierwsza lokalna instalacja i commit package-lock.json; potwierdzony build na Node 26.11.1.
 - [x] Zatwierdzony standard Node.js 26 LTS (26.x) i aktualizacja deklaracji runtime.
-- [ ] Najnowsza poprawka Node 26 LTS; aktualizacja kompatybilnych zależności i typów Node/TS; ponowny lockfile i weryfikacja.
-- [ ] Lokalny lint, typecheck, format, build, smoke test i PR.
+- [x] Node 26.15.0, npm 11.21.3, TS 6.0.3 i zaktualizowany lockfile.
+- [x] Lokalny lint, typecheck, format, build i smoke test (potwierdzenie autora).
+- [x] Udokumentować ograniczenia Gstack i tymczasowe odroczenie ESLint 10.
+- [ ] Review i merge PR #19.
 - [ ] Vitest, Playwright i CI.
 
 ## M04 — Materiały i treści

@@ -13,13 +13,13 @@ Autorska koncepcja sezonowej kampanii Alvernia Planet, przygotowywana w ramach z
 Next.js App Router, TypeScript, Tailwind CSS, Motion, GSAP, Lucide, Vitest, Playwright; planowane wdrożenie Vercel.
 
 ## Stan
-Koncepcja oraz [projekt wizualny Figma V1](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) zatwierdzone wraz z uzgodnionymi zmianami wyboru ekspedycji, które zostaną wykonane bezpośrednio w Next.js. Dynamiczne odliczanie dni w Hero zaplanowano na etap implementacji. M03-01 w toku: przygotowano szkielet aplikacji; autor potwierdził instalację, uruchomienie, lint, typecheck i build na Node 26.11.1; lockfile zapisano. Po aktualizacji do bieżącego wydania 26 LTS i zależności należy powtórzyć weryfikację. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
+Koncepcja oraz [projekt wizualny Figma V1](https://www.figma.com/design/OD5U8O5Q7ZwZCK7Jd2wxpk/Ferie-nie-z-tej-planety?node-id=2-129&t=3Cu2LSh87SngEpBf-0) zatwierdzone wraz z uzgodnionymi zmianami wyboru ekspedycji, które zostaną wykonane bezpośrednio w Next.js. Dynamiczne odliczanie dni w Hero zaplanowano na etap implementacji. M03-01: szkielet aplikacji i środowisko zweryfikowane lokalnie przez autora na Node 26.15.0, npm 11.21.3, Next.js 16.5.1 i TypeScript 6.0.3. Potwierdzono npm ci, lint, typecheck, format:check, build i uruchomienie produkcyjne (potwierdzenie autora). Lockfile zapisany; trzy zestawy skilli zainstalowane, próba współpracy zaliczona na poziomie planowania, ograniczenia wykonawcze Gstack opisano w docs/SETUP.md. Testy automatyczne i CI pozostają w #5. Kreator paszportu realizujemy po ukończeniu pozostałej części landing page.
 
 ## Uruchomienie lokalne (M03-01)
-Wymagany Node.js 26 LTS i npm, Git oraz VS Code. Na pierwszej instalacji:
+Wymagany Node.js 26 LTS i npm, Git oraz VS Code. Instalacja z zapisanego lockfile:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -34,7 +34,7 @@ npm run build
 npm run start
 ```
 
-Sprawdź stronę produkcyjną lokalnie. Dodaj wygenerowany package-lock.json do gałęzi; kolejne instalacje wykonuj przez npm ci. Nie publikuj bez zgody. Szczegóły integracji narzędzi: [M03-01](docs/SETUP.md).
+Sprawdź stronę produkcyjną lokalnie. Po świadomej aktualizacji zależności zapisuj package.json i package-lock.json razem. Nie publikuj bez zgody. Szczegóły integracji narzędzi: [M03-01](docs/SETUP.md).
 
 ## Dokumentacja
 - [Roadmapa](docs/ROADMAP.md)

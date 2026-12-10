@@ -31,6 +31,10 @@ Zainstaluj lokalnie komplet skilli i wymaganych zasobów przeznaczonych dla Code
 - Używaj odpowiednich skilli do konkretnego zadania, nie uruchamiaj wszystkich bez potrzeby. Weryfikuj wyniki samodzielnie; nie podawaj skilli jako użytych, jeśli nie zostały rzeczywiście załadowane.
 - Zapisz wersje/commity, listę dostępnych skilli, sposób ich odkrycia przez Codexa i wyniki próbnego zadania (bez prywatnych ścieżek/sekretów). Braki lub niekompatybilność odnotuj i uzgodnij przed zamknięciem #4.
 
+## Praktyczny workflow lokalny
+
+Wersje, inwentaryzacja i wyniki: docs/SETUP.md. Wykorzystuj globalne skille, a wykonawcze narzędzia Gstack z checkoutu ~/gstack, jeśli globalny runtime nie zawiera helpera. Zachowuj Workspace i proś o zgodę na konkretną operację, gdy Python/Bun są niedostępne. Nie zmieniaj zabezpieczeń ani nie przyznawaj ogólnych uprawnień. Gdy pełny workflow nie działa, zgłoś ograniczenie i wykonaj jawny przegląd lub poproś o test w zwykłym terminalu. W PowerShell używaj npm.cmd, jeśli npm.ps1 blokuje polityka. Nie wymuszaj migracji ESLint 10 przy niekompatybilnych pluginach.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

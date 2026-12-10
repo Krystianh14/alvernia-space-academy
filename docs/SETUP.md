@@ -1,32 +1,55 @@
 # M03-01 — środowisko lokalne
-Gałąź: feature/M03-01-project-setup. Kod startowy, nie docelowy landing page.
 
-## Weryfikacja
-1. Sprawdź node --version (linia 26 LTS, najnowsza poprawka bezpieczeństwa) i npm --version.
-2. npm install — wygeneruj package-lock.json i zachowaj go w repozytorium. Sprawdź peer dependencies oraz npm audit; nie używaj --force ani --legacy-peer-deps jako obejścia.
-3. npm run format (pierwsza normalizacja), npm run lint, npm run typecheck, npm run format:check, npm run build.
-4. npm run dev lub npm run start po buildzie; sprawdź http://localhost:3000 i konsolę.
-5. Zapisz wyniki, dodaj lockfile, zaktualizuj checklistę i PR. Testy automatyczne oraz CI w #5.
+Kod startowy, nie docelowy landing page. Stan weryfikacji: 10.12.2026.
 
-## Narzędzia Codexa
-W poprzednim projekcie użytkownika przygotowano wspólny plik instrukcji w lokalnym katalogu projektu. Odnajdź go i przeczytaj; nie zapisuj prywatnej ścieżki w repozytorium. Poprzednio potwierdzono lokalną wyszukiwarkę UI/UX Pro Max, nie pełną instalację wszystkich trzech repozytoriów. Zweryfikuj obecny stan, instrukcje i licencje przed instalacją lub kopiowaniem. Nie uruchamiaj niezweryfikowanych skryptów.
-- UI/UX Pro Max: projekt i audyt interfejsu — https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-- Emil Kowalski Skills: motion i mikrointerakcje — https://github.com/emilkowalski/skills
-- gstack: plan, review i QA — https://github.com/garrytan/gstack
-### Plan pełnej instalacji (zatwierdzony)
-1. Sprawdź bieżące środowisko Codex, system, istniejące skille i poprzedni wspólny zestaw instrukcji. Sprawdź oficjalne README/instalatory trzech repozytoriów, ich licencje, zależności i obsługę Codexa; sklonuj źródła do oddzielnego katalogu narzędzi w razie potrzeby.
-2. Zainstaluj komplet skilli i zasobów zgodnych z Codexem z UI/UX Pro Max, Emil Kowalski Skills i gstack według ich oficjalnych metod. Nie instaluj elementów przeznaczonych wyłącznie dla innych agentów. Nie uruchamiaj niesprawdzonych skryptów, nie nadpisuj konfiguracji ani nie instaluj globalnych zależności bez uzasadnienia.
-3. Uruchom nową sesję Codexa, jeśli wymaga tego mechanizm odkrywania skilli. Sprawdź rzeczywiste wykrycie wszystkich oczekiwanych skilli; zinwentaryzuj nazwy, wersje/commity i ewentualne braki. Sprawdź kolizje nazw.
-4. Przeprowadź próbę na bezpiecznym zadaniu projektowym (plan dostępnego przycisku CTA, rekomendacja UI i animacji, review bez zmiany kodu produkcyjnego). Zweryfikuj udział każdego zestawu na podstawie rzeczywiście załadowanych skilli i wyników, nie samych deklaracji.
-5. Udokumentuj wyniki i ewentualne ograniczenia; nie commituj prywatnych ścieżek, konfiguracji lub sekretów. Narzędzia instalujemy lokalnie, poza zależnościami aplikacji. Jeśli pełna zgodna instalacja nie jest możliwa, pozostaw #4 otwarte i opisz problem.
+## Uruchomienie
 
-Koordynacja narzędzi jest w AGENTS.md. Nie uznawaj instalacji za wykonaną na podstawie samych linków, instrukcji lub sklonowanych repozytoriów.
+Node.js 26.x LTS, npm, Git, VS Code. Zweryfikowane wersje: Node 26.15.0, npm 11.21.3, Next.js 16.5.1, TypeScript 6.0.3, @types/node 26.6.11. Lockfile jest w repozytorium.
 
-## Stan weryfikacji
-Autor potwierdził lokalne npm install, uruchomienie strony, lint, typecheck, format i build Next.js 16.5.1 na Node 26.11.1; lockfile znajduje się w repozytorium. Zaktualizowano deklarowany runtime do 26.x, w tym metadane engines w lockfile (bez zmiany rozwiązanych wersji). Instalacja najnowszej poprawki Node 26, aktualizacja pakietów, ponowne testy, smoke test i integracja skilli pozostają otwarte. Nie uznawać #4 za ukończone.
+```bash
+npm ci
+npm run dev
+# po zatrzymaniu serwera:
+npm run lint
+npm run typecheck
+npm run format:check
+npm run build
+npm run start
+```
 
-## Aktualizacja zależności
-- Node.js 26 LTS, aktualna poprawka bezpieczeństwa (26.15.0 wg wydania z 09.12.2026), Vercel wspiera 26.x. Źródła: https://nodejs.org/en/blog/release/v26.15.0/ oraz https://vercel.com/changelog/node-js-26-lts-is-now-generally-available-on-vercel.
-- Po synchronizacji gałęzi i aktualizacji lokalnego Node uruchom npm outdated, npm update, npm install -D @types/node@26 typescript@~6.0.0, npm ls --depth=0, npm audit. Są to kroki do wykonania i sprawdzenia lokalnie, nie wykonane aktualizacje.
-- Nie wymuszaj majorów. W bieżącym lockfile eslint-config-next 16.5.1 i typescript-eslint 8.75.0 deklarują TypeScript <6.1.0; eslint-plugin-react 7.37.5, eslint-plugin-import 2.32.0 i eslint-plugin-jsx-a11y 6.10.2 nie deklarują ESLint 10. TypeScript 7 i ESLint 10 pozostają poza zakresem, dopóki rzeczywiste zależności ich nie wspierają. Po npm update sprawdź ponownie peer dependencies; jeśli aktualizacja TS 6 wymaga migracji, wykonaj ją i zweryfikuj przed zatwierdzeniem.
-- Bez --force, --legacy-peer-deps i npm audit fix --force. Po aktualizacji npm ci, format, lint, typecheck, format:check, build i smoke test; commit package.json i package-lock.json razem. Nie deklaruj pomyślnych testów bez wykonania.
+Otwórz http://localhost:3000 i sprawdź konsolę przeglądarki. W PowerShell z AllSigned używaj npm.cmd zamiast npm.ps1. Nie zmieniaj polityki zabezpieczeń. Formatowanie: npm run format. Aktualizacje: npm outdated, npm update, sprawdzenie peer dependencies i npm audit; nie używać --force, --legacy-peer-deps ani npm audit fix --force.
+
+## Wyniki weryfikacji
+
+Autor potwierdził npm ci (377 audytowanych pakietów, 0 wykrytych podatności), format, lint, typecheck, format:check i produkcyjny build po aktualizacji. Końcowe uporządkowanie drzewa roboczego i smoke test potwierdził w rozmowie; bez niezależnego pomiaru w tym środowisku. Nieśledzony plik o nietypowej nazwie przeniesiono poza repozytorium według instrukcji. Git na Windows: ustawienie core.autocrlf input lokalnie, bez zmiany globalnej. CI oraz automatyczne testy w #5.
+
+## Narzędzia Codexa — lokalna instalacja
+
+| Zestaw | Wersja / rewizja | Wynik |
+|---|---|---|
+| UI/UX Pro Max | CLI 2.15.0; Python 3.12.10 | 7 skilli w ~/.agents/skills; wyszukiwarka działa także po zatwierdzeniu polecenia w Codexie |
+| Emil Kowalski Skills | 5feb47473c2b4f0b160c7d82f5361e0669e6864f (raport lokalnego locka) | 22 skille, wszystkie z SKILL.md |
+| Gstack | 1.110.1.0; HEAD beea6d41d9c3f5e0e3c0c3be8487d89be72acfaa wg raportu; Bun 1.4.5 | full global, 12 katalogów wejściowych w ~/.codex/skills; 51 odnośników wg instalatora |
+| find-skills | vercel-labs/skills | dodatkowy skill, nie należy do zestawu Emila |
+
+Codex CLI w zwykłym terminalu: 0.175.0. Raport rozszerzenia wskazał 0.176.0-alpha.10. Nie zakładać, że wersje są identyczne.
+
+Źródła i metody instalacji: [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (uipro init --ai codex --global), [Emil](https://github.com/emilkowalski/skills) (npx skills@latest add emilkowalski/skills --skill '*' --agent codex --global), [Gstack](https://github.com/garrytan/gstack) (checkout ~/gstack, ./setup --host codex). Przed ponowną instalacją sprawdzić aktualne oficjalne instrukcje, licencje i skrypty; nie nadpisywać istniejących skilli. Narzędzia nie są zależnościami produkcyjnymi.
+
+## Wykryte skille i test współpracy
+
+UI/UX: banner-design, brand, design, design-system, slides, ui-styling, ui-ux-pro-max.
+Emil: animate, animate-expo, animation-performance, animation-vocabulary, apple-design, ask-emil, ask-sonner, break-ui, choreograph, emil-design-eng, find-animation-opportunities, fix-layout-shift, gestures, improve-animations, interrupt-ui, learn-taste, mobile-native, pick-ui-library, prototype, remove-animations, review-animations, write-swift.
+Gstack: gstack, gstack-autoplan, gstack-careful, gstack-freeze, gstack-office-hours, gstack-plan-ceo-review, gstack-plan-eng-review, gstack-qa, gstack-review, gstack-ship, gstack-unfreeze, gstack-upgrade.
+
+Próba planistyczna CTA: Codex odczytał i zastosował Gstack plan-eng-review i review, ui-ux-pro-max, Emil animate i review-animations. Zaproponował semantyczny link, stabilny obszar interakcji, widoczny focus, reduced motion i testy responsywności. To plan i ręczny przegląd, nie implementacja ani pełne wykonawcze QA. Nie zmieniono zatwierdzonej Figmy. Brak kolizji między zestawami wg raportu. W Gstack występują powtórzone nazwy office-hours i gstack-upgrade; preferować jawnie globalne katalogi wejściowe ~/.codex/skills/gstack-office-hours oraz ~/.codex/skills/gstack-upgrade, sprawdzić instrukcje przed użyciem. Pełne porównanie zasobów upstream i rewizja UI/UX niepotwierdzone.
+
+## Uprawnienia i ograniczenia
+
+- Zachować Workspace (Ask for approval). Python, Bun i Codex z AppData nie były dostępne w sandboxie bez zatwierdzenia. Po jednorazowym zatwierdzeniu konkretnych poleceń wszystkie trzy uruchomiły się, wyszukiwarka UI/UX zwróciła wyniki. Nie zmieniać ACL, nie wyłączać sandboxa ani nie przyznawać szerokiej zgody na Python/Bash.
+- Gstack: globalne skille do instrukcji, narzędzia wykonawcze z checkoutu ~/gstack (np. ~/gstack/bin/gstack-doctor, ~/gstack/bin/gstack-codex-probe). Globalna ścieżka nie zawierała scripts/resolve-codex-generation-model.ts; w checkout plik istnieje i probe działa. Nie kopiować plików w ciemno. W sandboxie używać konkretnych zatwierdzonych operacji albo poprosić autora o uruchomienie w zwykłym terminalu.
+- W zwykłym terminalu live doctor: 13 OK, 0 warn, 0 fail, 2 opcje nieskonfigurowane (Claude Code i artifacts sync, niewymagane). Powtórzenie z katalogu aplikacji: 13 OK, 0 warn, 0 fail, wynik modelu z cache. W sesji Codexa z zatwierdzeniami globalny doctor miał 11 OK i 1 fail (brak helpera). Pełny wykonawczy workflow globalnego runtime niepotwierdzony; dodatkowy wpis project unregistered dotyczy checkoutu i nie został naprawiony.
+- ESLint 9.39.5 jest niewspierany, ale przechodzi lint. Tymczasowo zachowujemy zgodność: eslint-plugin-react 7.37.5, eslint-plugin-import 2.32.0 i eslint-plugin-jsx-a11y 6.10.2 nie deklarują ESLint 10. Monitorować kompatybilność podczas przyszłych aktualizacji, nie wymuszać majorów. Jest to dług techniczny, nie stwierdzenie pełnego wsparcia bezpieczeństwa.
+- W razie problemu zgłoś konkretny blocker i zastosuj udokumentowane obejście. Nie deklaruj automatyzacji ani zaliczonych testów, których nie wykonano.
+
+[Issue #4](https://github.com/Krystianh14/alvernia-space-academy/issues/4) · [PR #19](https://github.com/Krystianh14/alvernia-space-academy/pull/19).

@@ -19,3 +19,6 @@
 
 - Zatwierdzono pełną lokalną instalację wszystkich funkcjonalności trzech zestawów kompatybilnych z Codexem; nie dodajemy ich jako zależności produkcyjnych. Weryfikacja wykrycia i próba współpracy są wymagane przed zamknięciem #4.
 - Polityka aktualizacji: najnowsze stabilne kompatybilne wersje, nie wersje beta/canary i nie wymuszać konfliktów. Aktualny lockfile pozostaje punktem wyjścia, a nowe wersje potwierdzamy testami.
+
+- Praktyczny workflow skilli: globalne instrukcje, Gstack wykonawczo z ~/gstack, konkretne zatwierdzenia w Workspace, bez wyłączania sandboxa. Próba CTA zaliczona na poziomie planu; pełna automatyzacja i rewizja UI/UX niepotwierdzone. Zob. docs/SETUP.md.
+- ESLint 9.39.5 pozostaje tymczasowo z uwagi na peer dependencies; migracja do wspieranej wersji po uzyskaniu kompatybilności, nie wymuszać instalacji.
